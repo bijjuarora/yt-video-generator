@@ -96,7 +96,7 @@ def main(args: list) -> int:
             at = autopilot.slot_at(args[1])
             record = autopilot.run(at, upload="test" not in args[2:])
             print(json.dumps(record, ensure_ascii=False, indent=1))
-            ok = record.get("status") in ("uploaded", "made (test, not uploaded)") and not record.get("error")
+            ok = record.get("status") in ("uploaded", "scheduled", "made (test, not uploaded)") and not record.get("error")
             return 0 if ok else 1
         if command == "status":
             if mailer.ready():

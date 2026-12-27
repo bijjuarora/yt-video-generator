@@ -749,57 +749,53 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
 
 SETTINGS_BODY = """
 <h1>Settings</h1>
-{% if saved %}<p class="ok">Saved. GitHub uses the new settings from its next check (within 15 minutes).</p>{% endif %}
-{% if cleaned == '1' %}<p class="ok">Clean-up started on GitHub: old data is gone in about 2 minutes.</p>
+{% if saved %}<p class="ok">✅ Saved. The new settings start within 15 minutes.</p>{% endif %}
+{% if cleaned == '1' %}<p class="ok">✅ Cleaning started. Old data is gone in about 2 minutes.</p>
 {% elif cleaned %}<p class="bad">The clean-up could not be started ({{ cleaned }}). The GITHUB_TOKEN needs "Actions: Read and write".</p>{% endif %}
 {% if error %}<p class="bad">{{ error }}</p>{% endif %}
 {% if not s.read_ok %}<p class="bad">The saved schedule could not be read from GitHub; showing the default.
 {% if s.why %}<br>Reason: {{ s.why }}{% endif %}</p>{% endif %}
 <form method="post" class="card">
-  <h2>Videos a day: <span id="count">{{ s.times | length }}</span></h2>
-  <p class="mute">One video goes online at each time, India time (IST), on YouTube, Facebook and Instagram.
-  Each video is made a little before its time (see below), so leave at least 20 minutes between two times. YouTube allows about 6 uploads a day.</p>
+  <h2>🕒 Videos a day: <span id="count">{{ s.times | length }}</span></h2>
+  <p class="mute">At each time one video goes online on YouTube, Facebook and Instagram (India time).
+  Keep 20 minutes or more between two times. Up to 6 a day is safe for YouTube.</p>
   <div id="times">{% for t in s.times %}<div class="row"><input type="time" name="time" value="{{ t }}" required>
   <button type="button" class="alt" onclick="drop(this)" aria-label="Remove {{ t }}">Remove</button></div>{% endfor %}</div>
   <button type="button" class="alt" onclick="add()" style="margin-top:6px">+ Add a time</button>
-  <h2 style="margin-top:18px">Which videos</h2>
+  <h2 style="margin-top:18px">🎯 What the videos are about</h2>
   <label class="opt"><input type="radio" name="mode" value="random" {% if s.mode != 'categories' %}checked{% endif %} onchange="mode()">
-    <span><b>Random</b><br><span class="mute">The latest top news of India, whatever it is about.</span></span></label>
+    <span><b>Any top news</b><br><span class="mute">The biggest news in India right now, on any subject.</span></span></label>
   <label class="opt"><input type="radio" name="mode" value="categories" {% if s.mode == 'categories' %}checked{% endif %} onchange="mode()">
-    <span><b>From my categories</b><br><span class="mute">For each video the latest news of every category below is fetched,
-    and the video is about the category with the most hyped story right now. Each video can be about a different one,
-    and the next video prefers another category than the one before. Up to 20 categories, separated by commas.</span></span></label>
+    <span><b>News on my subjects</b><br><span class="mute">Each video picks the hottest news from your subjects below.
+    Videos take turns between subjects. Write them with commas in between.</span></span></label>
   <div id="cats" style="margin:8px 0 0 28px">
     <input name="categories" id="catbox" value="{{ s.categories }}" maxlength="1300" placeholder="cricket, technology, space, human behavior" style="width:100%">
-    <div style="margin-top:8px">{% for c in ['cricket', 'technology', 'space', 'human behavior', 'business', 'Bollywood', 'health', 'science', 'world news', 'mysteries'] %}
+    <div style="margin-top:8px">{% for c in ['cricket', 'IPL', 'esports', 'BGMI', 'football', 'Free Fire', 'Valorant', 'chess', 'technology', 'Bollywood', 'science', 'world news'] %}
       <button type="button" class="alt chip" onclick="addCat('{{ c }}')">+ {{ c }}</button>{% endfor %}</div>
   </div>
   <label class="opt"><input type="radio" name="mode" value="content" {% if s.mode == 'content' %}checked{% endif %} onchange="mode()">
-    <span><b>Content from my niche</b> (not news)<br><span class="mute">For each video a fresh, specific topic is found in your
-    niche categories below, taking them in turn: a surprising fact, a story, a mystery, a new discovery. Every topic ever
-    used is remembered, so no topic is ever repeated. Mythology is told as respectful storytelling.</span></span></label>
+    <span><b>Facts and stories</b> (not news)<br><span class="mute">Each video is a fresh fact, story or mystery from your
+    subjects below. A topic is never used twice.</span></span></label>
   <div style="margin:8px 0 0 28px">
     <input name="content" id="contentbox" value="{{ s.content }}" maxlength="1300" placeholder="mythology, amazing facts, science, technology, AI" style="width:100%"
       oninput="document.querySelector('input[name=mode][value=content]').checked=true;mode()">
   </div>
-  <h2 style="margin-top:18px">Make each video early</h2>
-  <p class="mute">Making starts this long before its upload time; the finished video waits and goes online exactly on time.
-  Earlier is safer when GitHub starts late; later means fresher news. GitHub allows at most 5 hours.</p>
+  <details style="margin-top:18px"><summary><b>More settings</b> <span class="mute">(you can leave these as they are)</span></summary>
+  <h2 style="margin-top:14px">How early to make each video</h2>
+  <p class="mute">The video is made this long before its time and goes online exactly on time. 2 hours is good.</p>
   <select name="lead">{% for h in range(1, 6) %}<option value="{{ h }}" {% if h == s.lead %}selected{% endif %}>{{ h }} hour{{ 's' if h > 1 }} before</option>{% endfor %}</select>
-  <h2 style="margin-top:18px">Keep old data for</h2>
-  <p class="mute">Every night, run records, GitHub run logs and test videos older than this are deleted.
-  Videos on YouTube, Facebook and Instagram are never deleted.</p>
-  <select name="keep">{% for d in range(1, 8) %}<option value="{{ d }}" {% if d == s.keep %}selected{% endif %}>{{ d }} day{{ 's' if d > 1 }}</option>{% endfor %}</select>
-  <p style="margin-top:16px"><button {% if not s.editable %}disabled title="Needs GITHUB_TOKEN"{% endif %}>Save</button></p>
+  <h2 style="margin-top:18px">Delete old records after</h2>
+  <p class="mute">Old records are cleaned every night. Your videos on YouTube, Facebook and Instagram are never deleted.</p>
+  <select name="keep">{% for d in range(1, 8) %}<option value="{{ d }}" {% if d == s.keep %}selected{% endif %}>{{ d }} day{{ 's' if d > 1 }}</option>{% endfor %}</select></details>
+  <p style="margin-top:16px"><button style="min-width:160px" {% if not s.editable %}disabled title="Needs GITHUB_TOKEN"{% endif %}>💾 Save</button></p>
   {% if not s.editable %}<p class="mute">To save from here, add <b>GITHUB_TOKEN</b> in Render → this service → Environment: a GitHub
   fine-grained token for {{ repo }} with the repository permission <b>Variables: Read and write</b>.</p>{% endif %}
 </form>
-<form method="post" action="/cleanup" class="card" onsubmit="return confirm('Delete run records, GitHub logs and test videos older than {{ s.keep }} day(s) now? Uploaded videos stay.')">
-  <h2>Clear old data now</h2>
-  <p class="mute">Deletes, right now, everything older than {{ s.keep }} day{{ 's' if s.keep > 1 }} (the setting above): run records,
-  GitHub run logs and test videos. It also happens by itself every night after the daily report.</p>
-  <button class="alt" {% if not s.editable %}disabled{% endif %}>Clear old data now</button>
-</form>
+<details class="card"><summary><b>Clean up now</b> <span class="mute">(not needed, it happens by itself)</span></summary>
+<form method="post" action="/cleanup" onsubmit="return confirm('Delete run records, GitHub logs and test videos older than {{ s.keep }} day(s) now? Uploaded videos stay.')">
+  <p class="mute">Deletes records older than {{ s.keep }} day{{ 's' if s.keep > 1 }} right now. Uploaded videos stay.</p>
+  <button class="alt" {% if not s.editable %}disabled{% endif %}>Clean up now</button>
+</form></details>
 <script>
 function useCats(){document.querySelector('input[name=mode][value=categories]').checked=true;mode()}
 function mode(){const on=document.querySelector('input[name=mode][value=categories]').checked;
@@ -824,14 +820,14 @@ LAYOUT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 {% if refresh %}<meta http-equiv="refresh" content="120">{% endif %}<title>{{ title }} · News videos</title>
 <script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t})()</script>
 <style>
-:root,[data-theme=dark]{--bg:#0f1117;--card:#181b24;--line:#2a2f3d;--text:#e6e8ee;--mute:#9aa1b2;--soft:#0b0d12;--nav:#141720;
- --green:#2fbf71;--yellow:#e6b422;--red:#e5484d;--grey:#6b7280;--accent:#7aa2ff;--on-accent:#0b0d12}
-[data-theme=light]{--bg:#f4f6fa;--card:#ffffff;--line:#e2e6ee;--text:#151a26;--mute:#5d6678;--soft:#f6f8fb;--nav:#ffffff;
- --green:#16884d;--yellow:#a86f00;--red:#cc2f35;--grey:#7b8494;--accent:#2f5fe0;--on-accent:#ffffff}
+:root,[data-theme=dark]{--bg:#0e1016;--card:#171a23;--line:#272c3a;--text:#eceef4;--mute:#9aa1b2;--soft:#0b0d12;--nav:#13161e;
+ --green:#34d399;--yellow:#fbbf24;--red:#f87171;--grey:#6b7280;--accent:#8b7bff;--accent2:#ff6fa8;--on-accent:#ffffff}
+[data-theme=light]{--bg:#f5f3ff;--card:#ffffff;--line:#e6e2f3;--text:#1b1730;--mute:#625d78;--soft:#f8f7fd;--nav:#ffffff;
+ --green:#059669;--yellow:#b45309;--red:#dc2626;--grey:#7b8494;--accent:#6d4aff;--accent2:#e8457f;--on-accent:#ffffff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,'Nirmala UI',sans-serif}
 nav{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line)}
 .navin{max-width:1180px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto}
-.brand{font-weight:700;margin-right:14px;white-space:nowrap;padding:14px 0}.brand .dot{margin-right:6px}
+.brand{font-weight:800;margin-right:14px;white-space:nowrap;padding:14px 0;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}.brand .dot{-webkit-text-fill-color:initial}.brand .dot{margin-right:6px}
 nav a.tab{color:var(--mute);text-decoration:none;padding:15px 12px;border-bottom:2px solid transparent;white-space:nowrap}
 nav a.tab:hover{color:var(--text)}nav a.tab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
 .badge{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:11px;padding:1px 7px;margin-left:4px}
@@ -839,7 +835,8 @@ nav a.tab:hover{color:var(--text)}nav a.tab.on{color:var(--text);border-bottom-c
 .theme{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;cursor:pointer;font:13px system-ui;white-space:nowrap}
 main{max-width:1180px;margin:auto;padding:18px 16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 10px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 1px 3px rgba(20,10,60,.06)}
+.ico{display:none}.bnav{display:none}.mlinks{display:none}
 .mute{color:var(--mute)}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
 .green{background:var(--green)}.yellow{background:var(--yellow)}.red{background:var(--red)}.grey{background:var(--grey)}
 .big{font-size:26px;font-weight:700}table{width:100%;border-collapse:collapse}
@@ -853,25 +850,54 @@ a{color:var(--accent)}.pill{padding:2px 8px;border-radius:999px;font-size:12px;b
 pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);padding:8px;border-radius:8px;max-height:280px;overflow:auto;font-size:12px}
 details summary{cursor:pointer}.kv td:first-child{color:var(--mute);width:48%}
 input,select{background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
-button,.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 14px;font:600 13px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);border:0;border-radius:8px;padding:8px 14px;font:600 13px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
 button.alt,.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}button.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
 button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
 .opt{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}.opt input{margin-top:5px}
 .chip{padding:4px 10px;font-size:13px;margin:0 4px 6px 0;border-radius:999px}.row{display:flex;gap:8px;align-items:center;margin:6px 0}.ok{color:var(--green)}.bad{color:var(--red)}.note{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);margin-top:12px}
+@media (max-width:720px){
+ body{font-size:15px;padding-bottom:76px}main{padding:12px 12px}h1{font-size:22px}
+ nav a.tab{display:none}.navin{padding:0 12px}.brand{font-size:16px}
+ .mlinks{display:flex;gap:6px;margin-left:auto}.mlinks a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;white-space:nowrap}
+ .mlinks a.on{border-color:var(--accent);color:var(--accent)}.spacer{display:none}
+ .theme{padding:6px 10px}.tlabel{display:none}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--nav);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:11px;padding:4px 0;border-radius:12px;position:relative}
+ .bnav a .i{font-size:21px;line-height:1}.bnav a.on{color:var(--accent);background:var(--soft);font-weight:700}
+ .bnav .badge{position:absolute;top:0;right:18%;margin:0}
+ .grid{grid-template-columns:1fr}.card{border-radius:18px;padding:14px}[style*="grid-column:span 2"]{grid-column:auto!important}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%!important}
+ table.stack tr:first-child:has(th){display:none}
+ table.stack tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:var(--soft)}
+ table.stack td{border:0;padding:3px 0;white-space:normal!important}
+ button,.btn{min-height:44px;padding:11px 16px;font-size:15px;border-radius:12px}
+ input,select,textarea{font-size:16px!important;min-height:44px;width:100%}input[type=radio],input[type=checkbox]{width:auto;min-height:0}
+ .row{flex-wrap:nowrap}.row input{flex:1;width:auto}.row button{flex:0 0 auto}
+ form[style*="display:flex"]{flex-wrap:wrap;width:100%}form[style*="display:flex"] input{flex:1 1 180px}
+ .wthumb,.wthumb img,.wthumb .btn{flex:1 1 100%!important;width:100%!important}
+}
 </style></head><body>
 <nav><div class="navin">
  <span class="brand"><span class="dot {{ d.health }}"></span>News videos</span>
- <a class="tab {{ 'on' if tab == 'overview' }}" href="/">Overview</a>
- <a class="tab {{ 'on' if tab == 'create' }}" href="/create">Create</a>
- <a class="tab {{ 'on' if tab == 'videos' }}" href="/videos">Videos</a>
- <a class="tab {{ 'on' if tab == 'waiting' }}" href="/waiting">Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
- <a class="tab {{ 'on' if tab == 'errors' }}" href="/errors">Errors{% if d.errors %}<span class="badge red">{{ d.errors | length }}</span>{% endif %}</a>
- <a class="tab {{ 'on' if tab == 'system' }}" href="/system">System</a>
- <a class="tab {{ 'on' if tab == 'settings' }}" href="/settings">Settings</a>
+ <a class="tab {{ 'on' if tab == 'overview' }}" href="/">🏠 Today</a>
+ <a class="tab {{ 'on' if tab == 'create' }}" href="/create">➕ Create</a>
+ <a class="tab {{ 'on' if tab == 'videos' }}" href="/videos">🎬 Videos</a>
+ <a class="tab {{ 'on' if tab == 'waiting' }}" href="/waiting">⏳ Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
+ <a class="tab {{ 'on' if tab == 'settings' }}" href="/settings">⚙️ Settings</a>
+ <a class="tab {{ 'on' if tab == 'errors' }}" href="/errors" style="margin-left:10px;font-size:13px">Problems{% if d.errors %}<span class="badge red">{{ d.errors | length }}</span>{% endif %}</a>
+ <a class="tab {{ 'on' if tab == 'system' }}" href="/system" style="font-size:13px">Technical</a>
  <span class="spacer"></span>
- <form method="post" action="/logout" style="margin:0 6px 0 0"><button class="theme" type="submit">Log out</button></form>
- <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)" aria-label="Switch light or dark theme">◐ Theme</button>
+ <span class="mlinks"><a class="{{ 'on' if tab == 'errors' }}" href="/errors">⚠️{% if d.errors %} {{ d.errors | length }}{% endif %}</a><a class="{{ 'on' if tab == 'system' }}" href="/system">🖥️</a></span>
+ <form method="post" action="/logout" style="margin:0 6px 0 6px"><button class="theme" type="submit" aria-label="Log out">🚪<span class="tlabel"> Log out</span></button></form>
+ <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)" aria-label="Switch light or dark theme">◐<span class="tlabel"> Theme</span></button>
 </div></nav>
+<div class="bnav" role="navigation" aria-label="Main">
+ <a class="{{ 'on' if tab == 'overview' }}" href="/"><span class="i">🏠</span>Today</a>
+ <a class="{{ 'on' if tab == 'create' }}" href="/create"><span class="i">➕</span>Create</a>
+ <a class="{{ 'on' if tab == 'videos' }}" href="/videos"><span class="i">🎬</span>Videos</a>
+ <a class="{{ 'on' if tab == 'waiting' }}" href="/waiting"><span class="i">⏳</span>Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
+ <a class="{{ 'on' if tab == 'settings' }}" href="/settings"><span class="i">⚙️</span>Settings</a>
+</div>
 <main>
 {% for p in d.problems %}<p class="bad">{{ p }}</p>{% endfor %}
 %%BODY%%
@@ -880,70 +906,68 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
 </main></body></html>"""
 
 CREATE = """
-<h1>Create a video</h1>
-<p class="mute" style="margin:0">Your own topic, made and uploaded by the same system (about 25 minutes to make).</p>
+<h1>➕ Make your own video</h1>
+<p class="mute" style="margin:0">Type a topic. The video is made for you in about 25 minutes.</p>
 {% if msg %}<div class="note">{{ msg }}</div>{% endif %}
 <form method="post" class="card" style="max-width:760px">
-  <h2>Topic</h2>
-  <input name="topic" required maxlength="300" placeholder="e.g. Why Saturn's rings are disappearing" style="width:100%">
-  <h2 style="margin-top:16px">Kind of video</h2>
-  <label class="opt"><input type="radio" name="kind" value="content" checked><span><b>Content</b><br><span class="mute">Facts, a story or an explanation about the topic.</span></span></label>
-  <label class="opt"><input type="radio" name="kind" value="news"><span><b>Latest news</b><br><span class="mute">What the news of the last days says about the topic, with the news photos.</span></span></label>
-  <h2 style="margin-top:16px">Your instructions (optional)</h2>
-  <textarea name="instructions" rows="3" maxlength="3000" placeholder="Points to include, an ending, a tone... or your own full script" style="width:100%;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit"></textarea>
-  <h2 style="margin-top:16px">When it goes online</h2>
-  {% if slots %}<label class="opt"><input type="radio" name="when" value="slot"><span><b>In place of a scheduled video</b>
+  <h2>What is it about?</h2>
+  <input name="topic" required maxlength="300" placeholder="e.g. Virat Kohli's best match ever" style="width:100%">
+  <h2 style="margin-top:16px">Type</h2>
+  <label class="opt"><input type="radio" name="kind" value="content" checked><span><b>Facts or story</b><br><span class="mute">Interesting facts or a story about it.</span></span></label>
+  <label class="opt"><input type="radio" name="kind" value="news"><span><b>Latest news</b><br><span class="mute">What happened in the last few days, with news photos.</span></span></label>
+  <h2 style="margin-top:16px">Anything to add? (optional)</h2>
+  <textarea name="instructions" rows="3" maxlength="3000" placeholder="Points to say, how to end it... or your own full script" style="width:100%;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit"></textarea>
+  <h2 style="margin-top:16px">When should it go online?</h2>
+  {% if slots %}<label class="opt"><input type="radio" name="when" value="slot"><span><b>Instead of a planned video</b>
     <select name="slot" style="margin-left:6px" onclick="this.closest('label').querySelector('input').checked=true">{% for i, label in slots %}<option value="{{ i }}">{{ label }}</option>{% endfor %}</select><br>
-    <span class="mute">The auto video of that time is skipped. YouTube's daily limit stays safe.</span></span></label>{% endif %}
-  <label class="opt"><input type="radio" name="when" value="now" checked><span><b>Now</b> (extra video, online in about 25 minutes)</span></label>
-  <label class="opt"><input type="radio" name="when" value="at"><span><b>At a time</b> (extra video)
+    <span class="mute">Your video takes that time; the planned one is not made.</span></span></label>{% endif %}
+  <label class="opt"><input type="radio" name="when" value="now" checked><span><b>As soon as it is ready</b> (about 25 minutes)</span></label>
+  <label class="opt"><input type="radio" name="when" value="at"><span><b>At a time I choose</b>
     <input type="datetime-local" name="at" style="margin-left:6px" onclick="this.closest('label').querySelector('input').checked=true"></span></label>
-  <label class="opt"><input type="radio" name="when" value="keep"><span><b>Keep it in Waiting</b><br><span class="mute">I watch it first and upload or schedule it from the Waiting tab.</span></span></label>
-  <p class="mute" style="font-size:12px">Extra videos count toward YouTube's limit of about 6 uploads a day, which the 5 scheduled videos already use most of.
-  Times are India time (IST).</p>
-  <p><button>Create video</button></p>
+  <label class="opt"><input type="radio" name="when" value="keep"><span><b>Let me watch it first</b><br><span class="mute">It waits in the Waiting tab until you post it.</span></span></label>
+  <p class="mute" style="font-size:12px">Tip: YouTube takes about 6 videos a day, and the planned videos use most of them. Times are India time.</p>
+  <p><button style="min-width:180px">🎬 Make video</button></p>
 </form>
 """
 
 OVERVIEW = """
-<h1>Overview</h1>
+<h1>🏠 Today</h1>
 <p class="mute" style="margin:0">{{ d.why }}{% if d.next %} Next video goes online {{ when(d.next) }} IST.{% endif %}</p>
 <div class="grid">
-  <div class="card"><h2>Last 7 days</h2><div class="big">{{ d.week.uploaded }} / {{ d.week.total }}</div>
-    <div class="mute">uploaded · {{ d.week.failed }} failed{% if d.week.avg_make_min %} · {{ d.week.avg_make_min }} min to make on average{% endif %}</div>
+  <div class="card"><h2>📈 Last 7 days</h2><div class="big">{{ d.week.uploaded }} / {{ d.week.total }}</div>
+    <div class="mute">videos posted · {{ d.week.failed }} failed</div>
     <div style="margin-top:8px">{% for p, n in d.week.platforms.items() %}<span class="pill">{{ PLATFORMS[p] }} {{ n }}</span> {% endfor %}</div></div>
-  <div class="card" style="grid-column:span 2;min-width:0"><h2>Today (IST) · {{ d.settings.times | length }} videos a day <a href="/settings" style="font-size:12px;font-weight:400">change</a></h2>
-   <table>{% for s in d.slots %}<tr><td style="width:60px"><b>{{ s.time }}</b></td>
+  <div class="card" style="grid-column:span 2;min-width:0"><h2>📅 Today's videos <a href="/settings" style="font-size:12px;font-weight:400">change times</a></h2>
+   <table class="stack">{% for s in d.slots %}<tr><td style="width:60px"><b>{{ s.time }}</b></td>
     <td><span class="tag t-{{ s.info.tone }}">{{ s.info.label }}</span>{% if s.info.detail %}<div class="mute" style="font-size:12px">{{ s.info.detail }}</div>{% endif %}</td>
     <td>{% if s.rec %}{{ s.rec.title or s.rec.story or '' }}{% endif %}</td>
     <td style="white-space:nowrap">{% if s.rec %}{% for p, u in (s.rec.links or {}).items() %}{% if safe(u) %}<a href="{{ safe(u) }}" rel="noreferrer">{{ PLATFORMS.get(p, p) }}</a> {% endif %}{% endfor %}{% endif %}
      {% if (not s.rec and s.at > d.now + 1500) or (s.rec and s.rec.status == 'skipped') %}<form method="post" action="/skip/{{ s.at | int }}" style="display:inline">
       <button class="alt" style="padding:3px 10px;font-size:12px">{{ 'Unskip' if s.rec else 'Skip' }}</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
 </div>
-{% if waiting_count %}<div class="note">{{ waiting_count }} finished video{{ 's' if waiting_count > 1 }} waiting to go online. <a href="/waiting">See them</a></div>{% endif %}
+{% if waiting_count %}<div class="note">⏳ {{ waiting_count }} ready video{{ 's' if waiting_count > 1 }} waiting to go online. <a href="/waiting">See</a></div>{% endif %}
 """
 
 VIDEOS = """
-<h1>Videos</h1><p class="mute" style="margin:0">Every video of the last days, newest first.</p>
-<div class="card"><table><tr><th>Time (IST)</th><th>Video</th><th>Status</th><th>Links</th></tr>
+<h1>🎬 My videos</h1><p class="mute" style="margin:0">Newest first.</p>
+<div class="card"><table class="stack"><tr><th>Time</th><th>Video</th><th>Status</th><th>Watch</th></tr>
 {% for r in d.records %}<tr><td style="white-space:nowrap">{{ r.slot }}{% if r.test %} <span class="pill">test</span>{% endif %}</td>
 <td><b>{{ r.title or r.story or '-' }}</b>{% if r.category %} <span class="pill">{{ r.category }}</span>{% endif %}
 {% if r.description %}<div style="margin-top:4px">{{ r.description[:300] }}</div>{% endif %}
-{% if r.why %}<div class="mute" style="font-size:12px">Why this story: {{ r.why }}</div>{% endif %}
+
 {% if safe(r.story_url) %}<div class="mute" style="font-size:12px"><a href="{{ safe(r.story_url) }}" rel="noreferrer">{{ r.source or 'news source' }}</a></div>{% endif %}</td>
 <td><span class="tag t-{{ r.info.tone }}">{{ r.info.label }}</span><div class="mute" style="font-size:12px">{{ r.info.detail }}</div>
-{% if r.made and r.started %}<div class="mute" style="font-size:12px">made in {{ ((r.made - r.started) / 60) | round(1) }} min</div>{% endif %}</td>
+</td>
 <td style="white-space:nowrap">{% for p, u in (r.links or {}).items() %}{% if safe(u) %}<a href="{{ safe(u) }}" rel="noreferrer">{{ PLATFORMS.get(p, p) }}</a><br>{% endif %}{% endfor %}</td></tr>
 {% else %}<tr><td colspan="4" class="mute">No videos yet.</td></tr>{% endfor %}</table></div>
 """
 
 WAITING = """
-<h1>Waiting to go online</h1>
-<p class="mute" style="margin:0">Finished videos that are not online yet. Each goes online by itself at its time; you can watch it,
-upload it now, give it another time, or delete it.</p>
+<h1>⏳ Ready, not posted yet</h1>
+<p class="mute" style="margin:0">These go online by themselves at their time. You can also post now, change the time, or delete.</p>
 {% if msg %}<div class="note">{{ msg }}</div>{% endif %}
 {% for v in items %}<div class="card" style="display:flex;gap:16px;flex-wrap:wrap">
- <div style="flex:0 0 180px">{% if v.thumb %}<img src="/media/{{ v.thumb }}" alt="" style="width:180px;border-radius:10px;border:1px solid var(--line)">{% endif %}
+ <div class="wthumb" style="flex:0 0 180px">{% if v.thumb %}<img src="/media/{{ v.thumb }}" alt="" style="width:180px;border-radius:10px;border:1px solid var(--line)">{% endif %}
   <a class="btn alt" href="/media/{{ v.video }}" target="_blank" rel="noreferrer" style="margin-top:8px;width:180px;text-align:center">▶ Watch ({{ v.size_mb }} MB)</a></div>
  <div style="flex:1;min-width:260px">
   <div class="mute" style="font-size:12px">{{ v.record.slot or v.id }}{% if v.record.category %} · {{ v.record.category }}{% endif %}</div>
@@ -951,24 +975,24 @@ upload it now, give it another time, or delete it.</p>
   <span class="tag t-{{ v.info.tone }}">{{ v.info.label }}</span> <span class="mute" style="font-size:12px">{{ v.info.detail }}</span>
   {% if v.description %}<div style="margin:8px 0;white-space:pre-wrap">{{ v.description[:600] }}</div>{% endif %}
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
-   <form method="post" action="/waiting/{{ v.id }}/upload" onsubmit="return confirm('Upload this video now to YouTube, Instagram and Facebook?')"><button>⬆ Upload now</button></form>
+   <form method="post" action="/waiting/{{ v.id }}/upload" onsubmit="return confirm('Upload this video now to YouTube, Instagram and Facebook?')"><button>⬆ Post now</button></form>
    <form method="post" action="/waiting/{{ v.id }}/reschedule" style="display:flex;gap:6px;align-items:center">
-    <input type="datetime-local" name="when" required aria-label="New upload time (IST)"><button class="alt">Reschedule</button></form>
+    <input type="datetime-local" name="when" required aria-label="New upload time (IST)"><button class="alt">🕒 Change time</button></form>
    <form method="post" action="/waiting/{{ v.id }}/delete" onsubmit="return confirm('Delete this video? It will never be uploaded.')"><button class="danger">🗑 Delete</button></form>
   </div>
   <div class="mute" style="font-size:12px;margin-top:6px">Times are India time (IST).</div>
  </div></div>
-{% else %}<div class="card mute">No finished video is waiting. Videos appear here from the moment they are made until they are online.</div>{% endfor %}
+{% else %}<div class="card mute">Nothing waiting. 👍</div>{% endfor %}
 """
 
 ERRORS = """
-<h1>Errors</h1><p class="mute" style="margin:0">Errors of the last 7 days, with their logs. Each one was also mailed to you.</p>
+<h1>⚠️ Problems</h1><p class="mute" style="margin:0">Problems of the last 7 days. Each one was also sent to your email.</p>
 <div class="card">{% for e in d.errors %}<details style="padding:6px 0;border-bottom:1px solid var(--line)"><summary><span class="bad">{{ when(e.time) }}</span> · {{ e.area }} · {{ e.message }}</summary>
-<p class="mute">Video: {{ e.run }} · {{ e.story }}</p>{% if e.detail %}<pre>{{ e.detail }}</pre>{% endif %}</details>{% else %}<p class="mute">No errors.</p>{% endfor %}</div>
+<p class="mute">Video: {{ e.run }} · {{ e.story }}</p>{% if e.detail %}<pre>{{ e.detail }}</pre>{% endif %}</details>{% else %}<p class="mute">No problems. 👍</p>{% endfor %}</div>
 """
 
 SYSTEM = """
-<h1>System</h1><p class="mute" style="margin:0">The machines that make the videos, and what they used.</p>
+<h1>🖥️ Technical details</h1><p class="mute" style="margin:0">For checking problems. You do not need this page day to day.</p>
 {% set m = d.latest.metrics if d.latest else None %}{% set w = d.latest.render_worker if d.latest else None %}
 <div class="grid">
   <div class="card"><h2>Last run's machine (GitHub)</h2>{% if m %}<table class="kv">
@@ -992,7 +1016,7 @@ SYSTEM = """
   {% set total = m.steps | sum(attribute='seconds') %}
   <div class="bar">{% for s in m.steps %}<span title="{{ s.name }}: {{ s.seconds }} s" style="width:{{ (100 * s.seconds / (total or 1)) | round(2) }}%;background:hsl({{ loop.index * 47 % 360 }},55%,52%)"></span>{% endfor %}</div>
   <table style="margin-top:8px">{% for s in m.steps %}<tr><td><span class="dot" style="background:hsl({{ loop.index * 47 % 360 }},55%,52%)"></span> {{ s.name }}</td><td>{{ (s.seconds / 60) | round(1) }} min</td></tr>{% endfor %}</table></div>{% endif %}
-<div class="card"><h2>GitHub runs</h2><table><tr><th>Started (IST)</th><th>What it is doing</th><th>Result</th><th>Minutes</th></tr>
+<div class="card"><h2>GitHub runs</h2><table class="stack"><tr><th>Started (IST)</th><th>What it is doing</th><th>Result</th><th>Minutes</th></tr>
 {% for r in d.runs %}<tr><td style="white-space:nowrap">{{ when(r.started) }}</td><td>{{ r.doing or r.event }}</td>
 <td class="s-{{ r.conclusion or r.status }}">{% if r.url %}<a href="{{ r.url }}" rel="noreferrer">{{ r.conclusion or r.status }}</a>{% else %}{{ r.conclusion or r.status }}{% endif %}</td><td>{{ r.minutes }}</td></tr>
 {% else %}<tr><td colspan="4" class="mute">No runs yet.</td></tr>{% endfor %}</table></div>
