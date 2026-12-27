@@ -355,8 +355,8 @@ _tries: dict = {}  # address -> [failed login times], to slow down password gues
 
 @app.before_request
 def guard():
-    if request.path in ("/healthz", "/login"):
-        return None
+    if request.path in ("/healthz", "/login", "/manifest.webmanifest", "/sw.js", "/offline") or request.path.startswith("/static/"):
+        return None  # the app files a phone needs to install the dashboard; they hold no data
     if not PASSWORD:
         return Response("Set DASHBOARD_PASSWORD in Render's environment settings to open the dashboard.", 503)
     if not REPO:
@@ -460,6 +460,43 @@ def cleanup_now():
                         headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"},
                         json={"ref": "main", "inputs": {"slot": "00:00", "mode": "cleanup"}})
     return redirect(f"/settings?cleaned={'1' if res.status_code == 204 else res.status_code}", 303)
+
+
+PWA_HEAD = """<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#6d4aff">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="News videos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})</script>"""
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    data = {"name": "News videos", "short_name": "News videos", "start_url": "/", "scope": "/", "display": "standalone",
+            "background_color": "#0e1016", "theme_color": "#6d4aff", "description": "Your automatic video channel",
+            "icons": [{"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                      {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+    return Response(json.dumps(data), mimetype="application/manifest+json")
+
+
+SW_JS = """const C='nv-1';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/offline','/static/icon-192.png'])));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/offline')))});"""
+
+
+@app.get("/sw.js")
+def service_worker():  # pages always come fresh from the server; only the "no internet" page is kept
+    return Response(SW_JS, mimetype="text/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/offline")
+def offline():
+    return Response("""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No internet</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#0e1016;color:#eceef4;font:16px system-ui;text-align:center">
+<div><img src="/static/icon-192.png" width="72" alt="" style="border-radius:18px"><h2>No internet</h2>
+<p style="color:#9aa1b2">Your videos keep going online by themselves.<br>Connect to the internet to see them.</p>
+<button onclick="location.reload()" style="background:#6d4aff;color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 15px system-ui">Try again</button></div>""",
+                    mimetype="text/html")
 
 
 @app.get("/healthz")
@@ -715,7 +752,7 @@ def skip_slot(rid: str):
 
 
 LOGIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Log in · News videos</title>
+<title>Log in · News videos</title>%%PWA%%
 <script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t})()</script>
 <style>
 :root,[data-theme=dark]{--bg:#0f1117;--card:#181b24;--line:#2a2f3d;--text:#e6e8ee;--mute:#9aa1b2;--soft:#0b0d12;--red:#e5484d;--accent:#7aa2ff;--on-accent:#0b0d12}
@@ -755,6 +792,10 @@ SETTINGS_BODY = """
 {% if error %}<p class="bad">{{ error }}</p>{% endif %}
 {% if not s.read_ok %}<p class="bad">The saved schedule could not be read from GitHub; showing the default.
 {% if s.why %}<br>Reason: {{ s.why }}{% endif %}</p>{% endif %}
+<div class="card" id="appcard"><h2>📲 Use it like an app</h2>
+  <p class="mute" style="margin:0">Android (Chrome): tap <b>Install app</b> at the top, or menu ⋮ → <b>Add to Home screen</b>.<br>
+  iPhone (Safari): tap Share <b>⬆</b> → <b>Add to Home Screen</b>.</p></div>
+<script>if(matchMedia('(display-mode: standalone)').matches)document.getElementById('appcard').hidden=true</script>
 <form method="post" class="card">
   <h2>🕒 Videos a day: <span id="count">{{ s.times | length }}</span></h2>
   <p class="mute">At each time one video goes online on YouTube, Facebook and Instagram (India time).
@@ -817,7 +858,7 @@ function add(){if(document.querySelectorAll('#times input').length>={{ max_times
 
 
 LAYOUT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{% if refresh %}<meta http-equiv="refresh" content="120">{% endif %}<title>{{ title }} · News videos</title>
+{% if refresh %}<meta http-equiv="refresh" content="120">{% endif %}<title>{{ title }} · News videos</title>%%PWA%%
 <script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t})()</script>
 <style>
 :root,[data-theme=dark]{--bg:#0e1016;--card:#171a23;--line:#272c3a;--text:#eceef4;--mute:#9aa1b2;--soft:#0b0d12;--nav:#13161e;
@@ -889,6 +930,7 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
  <span class="spacer"></span>
  <span class="mlinks"><a class="{{ 'on' if tab == 'errors' }}" href="/errors">⚠️{% if d.errors %} {{ d.errors | length }}{% endif %}</a><a class="{{ 'on' if tab == 'system' }}" href="/system">🖥️</a></span>
  <form method="post" action="/logout" style="margin:0 6px 0 6px"><button class="theme" type="submit" aria-label="Log out">🚪<span class="tlabel"> Log out</span></button></form>
+ <button class="theme" id="install" type="button" hidden aria-label="Install the app">📲<span class="tlabel"> Install app</span></button>
  <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)" aria-label="Switch light or dark theme">◐<span class="tlabel"> Theme</span></button>
 </div></nav>
 <div class="bnav" role="navigation" aria-label="Main">
@@ -903,7 +945,10 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
 %%BODY%%
 <p class="mute" style="margin-top:18px;font-size:12px">{{ when(d.now) }} IST{% if refresh %} · refreshes every 2 min{% endif %} ·
  <a href="https://github.com/{{ repo }}/actions" rel="noreferrer">GitHub Actions</a></p>
-</main></body></html>"""
+</main>
+<script>let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;document.getElementById('install').hidden=false});
+document.getElementById('install').onclick=()=>{if(ask){ask.prompt();ask=null;document.getElementById('install').hidden=true}};</script>
+</body></html>"""
 
 CREATE = """
 <h1>➕ Make your own video</h1>
@@ -1021,6 +1066,8 @@ SYSTEM = """
 <td class="s-{{ r.conclusion or r.status }}">{% if r.url %}<a href="{{ r.url }}" rel="noreferrer">{{ r.conclusion or r.status }}</a>{% else %}{{ r.conclusion or r.status }}{% endif %}</td><td>{{ r.minutes }}</td></tr>
 {% else %}<tr><td colspan="4" class="mute">No runs yet.</td></tr>{% endfor %}</table></div>
 """
+
+LAYOUT, LOGIN_PAGE = LAYOUT.replace("%%PWA%%", PWA_HEAD), LOGIN_PAGE.replace("%%PWA%%", PWA_HEAD)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", 8090)))
