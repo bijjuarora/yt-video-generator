@@ -91,6 +91,8 @@ Sources aur unke matbhed bhi usi file mein likhe hain. Bina video banaye dekhna 
 
 ## Fully automatic news channel (free, PC ki zaroorat nahi)
 
+> Naye maalik ya naye channel ke liye poora setup: **[SETUP.md](SETUP.md)**.
+
 - **GitHub Actions** roz 5 news videos banata aur upload karta hai: **5:00, 6:00, 17:00, 18:00, 18:35 (India time)**.
   Har run time se ~55 min pehle shuru hota hai, top news mein se AI sabse dekhne layak *nayi* story chunta hai
   (pichhle 4 din wali nahi), video banata hai (render Hugging Face Space par; wo na chale to GitHub ki machine par),

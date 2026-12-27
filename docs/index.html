@@ -1,12 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YtuploadTrimmer</title>
+<title>Auto news video uploader</title>
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#222}a{color:#2456c9}</style>
 </head><body>
-<h1>YtuploadTrimmer</h1>
-<p>YtuploadTrimmer is a personal tool that makes short news videos and uploads them to its owner's own YouTube channel,
+<h1>Auto news video uploader</h1>
+<p>Auto news video uploader is a personal tool that makes short news videos and uploads them to its owner's own YouTube channel,
 Facebook Page and Instagram account. It is not offered to other users.</p>
 <p>It uses the YouTube Data API only to upload videos and thumbnails to the owner's channel and to read that channel's own
 video statistics.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/thnkxgod/yt-video-generator">Source code</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a class="repo" href="https://github.com/">Source code</a></p>
+<script>
+// owner.github.io/repo/ -> github.com/owner/repo, so these pages work for every copy of the project
+var o = location.hostname.split('.')[0], r = location.pathname.split('/')[1];
+if (location.hostname.endsWith('github.io') && r) document.querySelectorAll('a.repo').forEach(function (a) {
+  a.href = 'https://github.com/' + o + '/' + r + (a.dataset.path || ''); });
+</script>
 </body></html>

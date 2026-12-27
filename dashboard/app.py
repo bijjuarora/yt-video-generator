@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 import requests
 from flask import Flask, Response, jsonify, redirect, render_template_string, request, session
 
-REPO = os.environ.get("GITHUB_REPO", "thnkxgod/yt-video-generator")
+REPO = os.environ.get("GITHUB_REPO", "").strip()  # owner/name of the repo that makes the videos (set on Render)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PASSWORD = os.environ.get("DASHBOARD_PASSWORD", "")
 DEFAULT_TIMES = os.environ.get("AUTO_NEWS_TIMES", "05:00,06:00,17:00,18:00,18:35")
@@ -359,6 +359,8 @@ def guard():
         return None
     if not PASSWORD:
         return Response("Set DASHBOARD_PASSWORD in Render's environment settings to open the dashboard.", 503)
+    if not REPO:
+        return Response("Set GITHUB_REPO (your-github-name/your-repo) in Render's environment settings.", 503)
     if session.get("ok"):
         return None
     if request.method == "GET":

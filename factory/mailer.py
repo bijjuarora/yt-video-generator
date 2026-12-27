@@ -14,6 +14,7 @@ from email.message import EmailMessage
 from . import config, keys, logs, store
 
 IST = timezone(timedelta(hours=5, minutes=30))
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "").strip()  # repo variable: the Render dashboard's address
 GAP_SEC = 10 * 60          # errors that come close together go out in one mail
 _pending: list = []
 _lock = threading.Lock()
@@ -305,7 +306,7 @@ def daily_html(day: datetime) -> str:
   {f'<div style="font-size:15px;font-weight:700;color:#111827;margin:16px 0 10px">Errors and logs</div>{error_rows}' if error_rows else ''}
   <div style="font-size:13px;color:#6b7280;margin-top:16px;border-top:1px solid #e5e7eb;padding-top:12px">
    Tomorrow's upload times (IST): <b>{escape(', '.join(planned))}</b><br>
-   Dashboard: <a href="https://yt-news-dashboard.onrender.com" style="color:#2563eb">yt-news-dashboard.onrender.com</a></div>
+   {f'Dashboard: <a href="{escape(DASHBOARD_URL)}" style="color:#2563eb">{escape(DASHBOARD_URL.split("//")[-1])}</a>' if DASHBOARD_URL.startswith("https://") else ''}</div>
  </div></div></body></html>"""
 
 
