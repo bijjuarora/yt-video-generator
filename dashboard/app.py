@@ -770,6 +770,12 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
 .go{width:100%;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:11px;font:600 15px system-ui;cursor:pointer}
 .err{border:1px solid var(--red);color:var(--red);border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:14px}
 .theme{position:fixed;top:14px;right:14px;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;cursor:pointer;font:13px system-ui}
+#load{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,8,25,.35);backdrop-filter:blur(2px)}
+#load.on{display:flex}#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;padding:16px 20px;display:flex;gap:12px;align-items:center;font:600 15px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(140,120,255,.25);border-top-color:#8b7bff;animation:sp .8s linear infinite}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:51;background:linear-gradient(90deg,#6d4aff,#e8457f);transition:width 8s cubic-bezier(.1,.7,.3,1)}#bar.on{width:85%}
+button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)">◐ Theme</button>
 <form class="box" method="post">
@@ -781,7 +787,18 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
   <button type="button" onclick="var i=document.getElementById('pw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button></div>
  <label class="remember"><input type="checkbox" name="remember" checked> Keep me logged in for 14 days</label>
  <button class="go">Log in</button>
-</form></body></html>"""
+</form><div id="bar"></div><div id="load" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="loadtext">Loading…</span></div></div>
+<script>(function(){var bar=document.getElementById('bar'),box=document.getElementById('load'),txt=document.getElementById('loadtext'),t;
+function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},250)}
+function hide(){clearTimeout(t);bar.classList.remove('on');box.classList.remove('on');document.querySelectorAll('button.busy').forEach(function(b){b.classList.remove('busy')})}
+addEventListener('pageshow',hide);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ var u=new URL(a.href,location.href);if(a.target==='_blank'||u.origin!==location.origin||u.pathname.indexOf('/media/')===0||(u.hash&&u.pathname===location.pathname))return;show()});
+document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var b=e.submitter||e.target.querySelector('button:not([type=button])');
+ if(b)b.classList.add('busy');var m=(b&&b.textContent||'').toLowerCase();
+ show(/post|upload/.test(m)?'Posting…':/delete/.test(m)?'Deleting…':/save/.test(m)?'Saving…':/make|create/.test(m)?'Starting…':/log in/.test(m)?'Logging in…':'Please wait…')});
+})()</script>
+</body></html>"""
 
 
 SETTINGS_BODY = """
@@ -917,6 +934,12 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
  form[style*="display:flex"]{flex-wrap:wrap;width:100%}form[style*="display:flex"] input{flex:1 1 180px}
  .wthumb,.wthumb img,.wthumb .btn{flex:1 1 100%!important;width:100%!important}
 }
+#load{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,8,25,.35);backdrop-filter:blur(2px)}
+#load.on{display:flex}#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;padding:16px 20px;display:flex;gap:12px;align-items:center;font:600 15px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(140,120,255,.25);border-top-color:#8b7bff;animation:sp .8s linear infinite}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:51;background:linear-gradient(90deg,#6d4aff,#e8457f);transition:width 8s cubic-bezier(.1,.7,.3,1)}#bar.on{width:85%}
+button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <nav><div class="navin">
  <span class="brand"><span class="dot {{ d.health }}"></span>News videos</span>
@@ -948,6 +971,17 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
 </main>
 <script>let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;document.getElementById('install').hidden=false});
 document.getElementById('install').onclick=()=>{if(ask){ask.prompt();ask=null;document.getElementById('install').hidden=true}};</script>
+<div id="bar"></div><div id="load" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="loadtext">Loading…</span></div></div>
+<script>(function(){var bar=document.getElementById('bar'),box=document.getElementById('load'),txt=document.getElementById('loadtext'),t;
+function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},250)}
+function hide(){clearTimeout(t);bar.classList.remove('on');box.classList.remove('on');document.querySelectorAll('button.busy').forEach(function(b){b.classList.remove('busy')})}
+addEventListener('pageshow',hide);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ var u=new URL(a.href,location.href);if(a.target==='_blank'||u.origin!==location.origin||u.pathname.indexOf('/media/')===0||(u.hash&&u.pathname===location.pathname))return;show()});
+document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var b=e.submitter||e.target.querySelector('button:not([type=button])');
+ if(b)b.classList.add('busy');var m=(b&&b.textContent||'').toLowerCase();
+ show(/post|upload/.test(m)?'Posting…':/delete/.test(m)?'Deleting…':/save/.test(m)?'Saving…':/make|create/.test(m)?'Starting…':/log in/.test(m)?'Logging in…':'Please wait…')});
+})()</script>
 </body></html>"""
 
 CREATE = """
