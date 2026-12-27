@@ -151,6 +151,10 @@ def main(args: list) -> int:
             indent=1), encoding="utf-8")
         print(f"go {rid}")
         return 0
+    if args and args[0] == "remove":  # "Delete" on the dashboard for a video already scheduled online
+        record = _record(folder, args[1])
+        print(f"remove {args[1]}" if record and record.get("status") != "deleted" else "skip")
+        return 0
     if args and args[0] == "take":  # "Upload now" on the dashboard: this run uploads the finished video at once
         record = _record(folder, args[1])
         if not record or record.get("status") in ("uploaded", "deleted") or not record.get("backup"):

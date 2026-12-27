@@ -41,6 +41,7 @@ env:
   AUTO_NEWS_TIMES: ${{ vars.AUTO_NEWS_TIMES || '05:00,06:00,17:00,18:00,18:35' }}
   AUTO_NEWS_TOPIC: ${{ vars.AUTO_NEWS_TOPIC }}
   AUTO_NEWS_MODE: ${{ vars.AUTO_NEWS_MODE }}
+  AUTO_NEWS_WHEN: ${{ vars.AUTO_NEWS_WHEN }}
   DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
   AUTO_CONTENT_CATEGORIES: ${{ vars.AUTO_CONTENT_CATEGORIES }}
   AUTO_NEWS_LEAD_HOURS: ${{ vars.AUTO_NEWS_LEAD_HOURS || '2' }}
@@ -87,6 +88,7 @@ jobs:
             case "$WANT" in
               next) ANSWER=$(python3 -m factory.claim next "$AUTO_NEWS_TIMES") ;;
               rescue:*) ANSWER=$(python3 -m factory.claim take "${WANT#rescue:}") ;;   # "Upload now" on the dashboard
+              remove:*) ANSWER=$(python3 -m factory.claim remove "${WANT#remove:}") ;;  # "Delete" for a scheduled video
               custom:*) ANSWER=$(python3 -m factory.claim custom "${WANT#custom:}") ;;  # "Create" on the dashboard
               *) ANSWER=$(python3 -m factory.claim "$WANT") ;;
             esac
@@ -95,6 +97,8 @@ jobs:
               echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
             case "$ANSWER" in
+              remove*) echo "slot=remove" >> "$GITHUB_OUTPUT"; echo "remove=${ANSWER#remove }" >> "$GITHUB_OUTPUT"
+                       echo "go=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
               rescue*) RESCUE="${ANSWER#rescue }"; SLOT="rescue" ;;
               *) RESCUE=""; SLOT="${ANSWER#go }" ;;
             esac
@@ -151,7 +155,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}   # keeps a backup copy of the finished video until it is online
           CUSTOM_JOB: ${{ inputs.job }}
         run: |
-          if [ -n "${{ steps.claim.outputs.rescue }}" ]; then
+          if [ -n "${{ steps.claim.outputs.remove }}" ]; then
+            python -m factory.autorun remove "${{ steps.claim.outputs.remove }}"
+          elif [ -n "${{ steps.claim.outputs.rescue }}" ]; then
             python -m factory.autorun rescue "${{ steps.claim.outputs.rescue }}"
           elif [ -n "$CUSTOM_JOB" ]; then
             python -m factory.autorun custom "${{ steps.claim.outputs.slot }}"

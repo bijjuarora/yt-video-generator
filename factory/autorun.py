@@ -38,6 +38,8 @@ def setup() -> None:
         if os.environ.get(env, "").strip():
             changes[key] = os.environ[env].strip()
     changes["auto_mode"] = "content" if os.environ.get("AUTO_NEWS_MODE", "").strip() == "content" else "news"
+    when = os.environ.get("AUTO_NEWS_WHEN", "").strip()
+    changes["news_window"] = when if when in ("recent", "today", "upcoming", "all") else "recent"
     config.save_settings(changes)
     print("Settings ready. Render:", changes["render_mode"], "| email to:", "set" if mailer.recipient() else "NOT SET")
 
@@ -111,6 +113,11 @@ def main(args: list) -> int:
             record = autopilot.run_custom(args[1], spec)
             print(json.dumps({k: record.get(k) for k in ("slot", "status", "title", "links", "error")}, ensure_ascii=False, indent=1))
             return 0 if record.get("status") in ("uploaded", "scheduled", "made") else 1
+        if command == "remove":
+            from . import autopilot
+            record = autopilot.remove(args[1])
+            print(json.dumps({k: record.get(k) for k in ("slot", "status", "stage", "links")}, ensure_ascii=False, indent=1))
+            return 0
         if command == "rescue":
             from . import autopilot
             record = autopilot.rescue(args[1])

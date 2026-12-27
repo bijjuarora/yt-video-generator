@@ -11,7 +11,9 @@ from . import config, keys, store
 
 REDIRECT = "http://127.0.0.1:5050/oauth/callback"
 TOKEN_FILE = config.DATA / "youtube_token.json"
-SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+# youtube: also lets the dashboard delete a scheduled video you did not like (needs Connect YouTube once more)
+SCOPES = ("https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly "
+          "https://www.googleapis.com/auth/youtube")
 API = "https://www.googleapis.com/youtube/v3"
 _states = set()
 
@@ -59,6 +61,19 @@ def _headers() -> dict:
         token.update(fresh, expires_at=time.time() + fresh["expires_in"] - 60)
         TOKEN_FILE.write_text(json.dumps(token), encoding="utf-8")
     return {"Authorization": f"Bearer {token['access_token']}"}
+
+
+def delete(video_id: str) -> None:
+    """Removes one of the channel's videos (a scheduled one the owner did not like)."""
+    res = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": video_id},
+                          headers=_headers(), timeout=60)
+    if res.status_code == 404:
+        return  # already gone
+    if res.status_code == 403:
+        raise RuntimeError("YouTube did not allow deleting it: connect YouTube once more (Settings -> Connect YouTube) "
+                           "so the app may delete videos, or delete it in YouTube Studio.")
+    if not res.ok:
+        raise RuntimeError(f"YouTube did not delete it ({res.status_code}).")
 
 
 class UploadCancelled(RuntimeError):

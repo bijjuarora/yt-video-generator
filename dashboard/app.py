@@ -121,6 +121,7 @@ def settings() -> dict:
     return {"content": content,"times": parse_times(times) if times else parse_times(DEFAULT_TIMES), "topic": topic, "mode": mode,
             "categories": cats, "lead": _number(_variable("AUTO_NEWS_LEAD_HOURS"), 2, 1, 5),
             "keep": _number(_variable("AUTO_NEWS_KEEP_DAYS"), 3, 1, 7),
+            "when": (_variable("AUTO_NEWS_WHEN") or "recent") if (_variable("AUTO_NEWS_WHEN") or "recent") in NEWS_WHEN else "recent",
             "editable": bool(TOKEN), "read_ok": times is not None, "why": why}
 
 
@@ -132,6 +133,10 @@ def _number(text, default: int, low: int, high: int) -> int:
 
 
 MAX_CATEGORIES = 20
+NEWS_WHEN = {"recent": ("Last few days + today", "The newest news of the past week (default)."),
+             "today": ("Only today", "Only news from the last 24 hours."),
+             "upcoming": ("Today + what is coming", "Today's news about upcoming matches, launches, releases and events."),
+             "all": ("Any time", "Anything up to a month old, if it is still hot.")}
 
 
 def clean_categories(text: str) -> str:
@@ -243,6 +248,21 @@ def explain(rec: dict, now: float, at: float = 0, lead_h: float = 2) -> dict:
     return {"label": label, "tone": "blue", "detail": detail}
 
 
+STEPS = [("Picking", 8), ("Searching", 8), ("Writing", 22), ("music", 32), ("photos", 40), ("voice", 50),
+         ("motion", 62), ("Rendering", 72), ("thumbnail", 86), ("Video ready", 90), ("Uploading", 94)]
+ACTIVE = ("claimed", "making", "made", "uploading", "rescuing")
+
+
+def progress(rec: dict) -> int:
+    """How far a video is, 0-100, from the step its run last reported."""
+    if rec.get("status") in ("uploaded", "scheduled", "waiting"):
+        return 100
+    if rec.get("status") == "claimed":
+        return 4
+    stage = str(rec.get("stage") or "")
+    return max([pct for word, pct in STEPS if word.lower() in stage.lower()] or [6])
+
+
 def _slots_today(records: list, now: float, times: list, lead_h: float = 2) -> list:
     today = datetime.fromtimestamp(now, IST).date()
     out = []
@@ -279,9 +299,13 @@ def _own_machine() -> dict:
     return info
 
 
+_started: list = []  # Create requests sent to GitHub, until their run shows up
+
+
 def data() -> dict:
     with _lock:
-        if _cache["data"] and time.time() - _cache["at"] < TTL:
+        busy = _cache["data"] and (_cache["data"].get("making") or _cache["data"].get("started"))
+        if _cache["data"] and time.time() - _cache["at"] < (30 if busy else TTL):
             return _cache["data"]
         problems: list = []
         now = time.time()
@@ -308,6 +332,12 @@ def data() -> dict:
         slots = _slots_today(records, now, conf["times"], conf["lead"])
         for r in records:
             r["info"] = explain(r, now, r.get("slot_at", 0), conf["lead"])
+            r["pct"] = progress(r)
+        # videos being made now (auto and your own), plus Create requests GitHub has not started yet
+        making = [r for r in records if r.get("status") in ACTIVE and not r.get("test")
+                  and now - r.get("stage_at", r.get("started", now)) < 3 * 3600]
+        started = [x for x in _started if now - x["at"] < 900
+                   and not any(str(r.get("id", "")).startswith("custom-") and r.get("started", 0) >= x["at"] - 120 for r in records)]
         by_run = {}
         for r in records:
             for key in ("run", "rescue_run"):
@@ -334,7 +364,7 @@ def data() -> dict:
         upcoming = [s["at"] for s in slots if s["at"] > now] or [s["at"] + 86400 for s in slots]
         result = {
             "health": health, "why": why, "problems": problems, "now": now, "next": min(upcoming) if upcoming else 0,
-            "slots": slots, "records": records[:40], "runs": runs, "errors": errors[:30],
+            "slots": slots, "records": records[:40], "runs": runs, "errors": errors[:30], "making": making, "started": started,
             "week": {"total": len(week), "uploaded": sum(r.get("status") == "uploaded" for r in week),
                      "failed": sum(r.get("status") == "failed" for r in week),
                      "avg_make_min": round(sum(r["made"] - r["started"] for r in made) / len(made) / 60, 1) if made else None,
@@ -417,6 +447,7 @@ def save_settings():
     topic = cats if mode == "categories" else ""  # what the GitHub runs read
     lead = _number(request.form.get("lead"), 2, 1, 5)
     keep = _number(request.form.get("keep"), 3, 1, 7)
+    when = request.form.get("when") if request.form.get("when") in NEWS_WHEN else "recent"
     error = ""
     if not TOKEN:
         error = "Add a GITHUB_TOKEN on Render (see the note below) so the dashboard can save."
@@ -439,12 +470,13 @@ def save_settings():
             _set_variable("AUTO_NEWS_TOPIC", topic)
             _set_variable("AUTO_NEWS_LEAD_HOURS", str(lead))
             _set_variable("AUTO_NEWS_KEEP_DAYS", str(keep))
+            _set_variable("AUTO_NEWS_WHEN", when)
             with _lock:
                 _cache["at"] = 0  # the next page shows the new schedule
             return redirect("/settings?saved=1", 303)
         except (RuntimeError, requests.RequestException) as exc:
             error = str(exc)
-    return _page("settings", SETTINGS_BODY, "Settings", s={"times": times, "topic": topic, "mode": mode, "categories": cats, "content": content,
+    return _page("settings", SETTINGS_BODY, "Settings", s={"times": times, "topic": topic, "mode": mode, "categories": cats, "content": content, "when": when,
                  "lead": lead, "keep": keep, "editable": bool(TOKEN), "read_ok": True},
                  saved="", error=error, max_times=MAX_TIMES, cleaned=""), 400
 
@@ -516,12 +548,12 @@ def _page(tab: str, body: str, title: str, **ctx):
     if waiting is None:
         waiting = len(pending()) if TOKEN else 0
     return render_template_string(LAYOUT.replace("%%BODY%%", body), tab=tab, title=title, d=d, when=_when, safe=_safe,
-                                  PLATFORMS=PLATFORMS, repo=REPO, waiting_count=waiting, **ctx)
+                                  PLATFORMS=PLATFORMS, NEWS_WHEN=NEWS_WHEN, repo=REPO, waiting_count=waiting, **ctx)
 
 
 @app.get("/")
 def home():
-    return _page("overview", OVERVIEW, "Overview", refresh=True)
+    return _page("overview", OVERVIEW, "Overview", refresh=True, msg=request.args.get("msg", ""))
 
 
 @app.get("/videos")
@@ -646,6 +678,15 @@ def waiting_action(rid: str, action: str):
                    json={"ref": "main", "inputs": {"slot": f"rescue:{rid}", "mode": "upload"}})
         msg = ("Upload started: it is online in about 3 minutes." if res.status_code == 204
                else f"GitHub did not start the upload ({res.status_code}).")
+    elif action == "delete" and (item.get("record") or {}).get("links"):
+        # already scheduled on YouTube / Facebook: a GitHub run takes it off there (it holds the logins)
+        res = _api("POST", f"/actions/workflows/{WORKFLOW}/dispatches",
+                   json={"ref": "main", "inputs": {"slot": f"remove:{rid}", "mode": "upload"}})
+        for key in ("video", "thumb"):
+            if item.get(key) and res.status_code == 204:
+                _api("DELETE", f"/releases/assets/{item[key]}")
+        msg = ("Deleting it from YouTube and Facebook (about 1 minute). It will not be posted on Instagram."
+               if res.status_code == 204 else f"GitHub did not start the delete ({res.status_code}).")
     elif action == "delete":
         ok = _update_record(rid, status="deleted", stage="Deleted from the dashboard, never uploaded")
         for key in ("video", "thumb"):
@@ -720,11 +761,12 @@ def create_video():
     if res.status_code != 204:
         return redirect(f"/create?msg={requests.utils.quote(f'GitHub did not start it ({res.status_code}).')}", 303)
     with _lock:
+        _started.append({"topic": topic, "at": time.time()})
         _cache["at"] = 0
     msg = {"slot": "Started: it replaces that scheduled video and goes online at its time.",
            "at": "Started: it goes online at the time you chose.", "keep": "Started: it appears in the Waiting tab in about 25 minutes.",
            }.get(when, "Started: it goes online in about 25 minutes.")
-    return redirect(f"/create?msg={requests.utils.quote(msg)}", 303)
+    return redirect(f"/?msg={requests.utils.quote(msg)}", 303)
 
 
 @app.post("/skip/<rid>")
@@ -837,6 +879,9 @@ SETTINGS_BODY = """
     <div style="margin-top:8px">{% for c in ['cricket', 'IPL', 'esports', 'BGMI', 'football', 'Free Fire', 'Valorant', 'chess', 'technology', 'Bollywood', 'science', 'world news'] %}
       <button type="button" class="alt chip" onclick="addCat('{{ c }}')">+ {{ c }}</button>{% endfor %}</div>
   </div>
+  <div style="margin:12px 0 0 28px"><b>News from</b>
+   <div style="display:grid;gap:6px;margin-top:6px">{% for k, v in NEWS_WHEN.items() %}<label class="opt" style="margin:0">
+    <input type="radio" name="when" value="{{ k }}" {% if s.when == k %}checked{% endif %}><span><b>{{ v[0] }}</b><br><span class="mute">{{ v[1] }}</span></span></label>{% endfor %}</div></div>
   <label class="opt"><input type="radio" name="mode" value="content" {% if s.mode == 'content' %}checked{% endif %} onchange="mode()">
     <span><b>Facts and stories</b> (not news)<br><span class="mute">Each video is a fresh fact, story or mystery from your
     subjects below. A topic is never used twice.</span></span></label>
@@ -881,7 +926,7 @@ function add(){if(document.querySelectorAll('#times input').length>={{ max_times
 
 
 LAYOUT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{% if refresh %}<meta http-equiv="refresh" content="120">{% endif %}<title>{{ title }} · News videos</title>%%PWA%%
+{% if refresh %}<meta http-equiv="refresh" content="{{ 30 if (d.making or d.started) else 120 }}">{% endif %}<title>{{ title }} · News videos</title>%%PWA%%
 <script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t})()</script>
 <style>
 :root,[data-theme=dark]{--bg:#0e1016;--card:#171a23;--line:#272c3a;--text:#eceef4;--mute:#9aa1b2;--soft:#0b0d12;--nav:#13161e;
@@ -952,6 +997,9 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
 button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}h1 .ic{color:var(--accent);width:1em;height:1em}h2 .ic{color:var(--accent)}button .ic,.btn .ic{vertical-align:-.22em}.bnav a .i .ic{width:22px;height:22px}nav a.tab .ic{opacity:.85}.mlinks a .ic{width:17px;height:17px}
+.mk{padding:10px 0;border-top:1px solid var(--line)}.mk:first-of-type{border-top:0}.mk-top{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.pbar{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.pbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d4aff,#e8457f);transition:width .6s ease}
 </style></head><body>
 <nav><div class="navin">
  <a href="/" style="display:flex;align-items:center;margin-right:8px"><img src="/static/logo.png" alt="" width="32" height="32" style="border-radius:9px;display:block"></a>
@@ -979,7 +1027,7 @@ button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display
 <main>
 {% for p in d.problems %}<p class="bad">{{ p }}</p>{% endfor %}
 %%BODY%%
-<p class="mute" style="margin-top:18px;font-size:12px">{{ when(d.now) }} IST{% if refresh %} · refreshes every 2 min{% endif %} ·
+<p class="mute" style="margin-top:18px;font-size:12px">{{ when(d.now) }} IST{% if refresh %} · refreshes every {{ '30 seconds' if (d.making or d.started) else '2 min' }}{% endif %} ·
  <a href="https://github.com/{{ repo }}/actions" rel="noreferrer">GitHub Actions</a></p>
 </main>
 <script>let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;document.getElementById('install').hidden=false});
@@ -1025,6 +1073,14 @@ CREATE = """
 OVERVIEW = """
 <h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Today</h1>
 <p class="mute" style="margin:0">{{ d.why }}{% if d.next %} Next video goes online {{ when(d.next) }} IST.{% endif %}</p>
+{% if msg %}<div class="note">{{ msg }}</div>{% endif %}
+{% if d.making or d.started %}<div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Making now</h2>
+ {% for x in d.started %}<div class="mk"><div class="mk-top"><b>{{ x.topic }}</b><span class="tag t-blue">Starting</span></div>
+  <div class="pbar"><span style="width:3%"></span></div><div class="mute" style="font-size:12px">Waiting for GitHub to start it (about 1 minute)…</div></div>{% endfor %}
+ {% for r in d.making %}<div class="mk"><div class="mk-top"><b>{{ r.title or r.story or 'Choosing the story…' }}</b><span class="tag t-{{ r.info.tone }}">{{ r.info.label }}</span></div>
+  <div class="pbar"><span style="width:{{ r.pct }}%"></span></div>
+  <div class="mute" style="font-size:12px">{{ r.pct }}% · {{ r.info.detail }}{% if r.kind == 'custom' %} · your video{% else %} · for {{ r.slot }}{% endif %}</div></div>{% endfor %}
+</div>{% endif %}
 <div class="grid">
   <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Last 7 days</h2><div class="big">{{ d.week.uploaded }} / {{ d.week.total }}</div>
     <div class="mute">videos posted · {{ d.week.failed }} failed</div>
@@ -1070,7 +1126,7 @@ WAITING = """
    <form method="post" action="/waiting/{{ v.id }}/upload" onsubmit="return confirm('Upload this video now to YouTube, Instagram and Facebook?')"><button><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Post now</button></form>
    <form method="post" action="/waiting/{{ v.id }}/reschedule" style="display:flex;gap:6px;align-items:center">
     <input type="datetime-local" name="when" required aria-label="New upload time (IST)"><button class="alt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Change time</button></form>
-   <form method="post" action="/waiting/{{ v.id }}/delete" onsubmit="return confirm('Delete this video? It will never be uploaded.')"><button class="danger"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Delete</button></form>
+   <form method="post" action="/waiting/{{ v.id }}/delete" onsubmit="return confirm('Delete this video? It is also removed from YouTube and Facebook if it is already scheduled there, and it is never posted.')"><button class="danger"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Delete</button></form>
   </div>
   <div class="mute" style="font-size:12px;margin-top:6px">Times are India time (IST).</div>
  </div></div>

@@ -43,6 +43,12 @@ def _account(platform: str) -> tuple:
     return target, token
 
 
+def delete_facebook(video_id: str) -> None:
+    """Removes a (scheduled) video from the Page."""
+    _page, token = _account("facebook")
+    _send("DELETE", f"{GRAPH}/{video_id}", "Facebook did not delete the video", headers={"Authorization": f"Bearer {token}"})
+
+
 def _send(method: str, url: str, what: str, **options) -> dict:
     try:
         res = requests.request(method, url, timeout=options.pop("timeout", 60), **options)

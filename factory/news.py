@@ -125,14 +125,26 @@ def _read(story: dict) -> dict:
     return story
 
 
+WINDOWS = {"recent": 7, "today": 1, "upcoming": 2, "all": 30}  # setting -> oldest story kept, in days
+
+
+def window() -> str:
+    """recent: the last days and today; today: only the last 24 hours; upcoming: today's news about what is
+    coming next (matches, launches, releases, events); all: anything up to a month old."""
+    value = str(config.settings().get("news_window") or "recent")
+    return value if value in WINDOWS else "recent"
+
+
 def _fresh_unique(found: list) -> list:
-    fresh = time.time() - MAX_AGE_DAYS * 86400
+    days = WINDOWS[window()]
+    fresh = time.time() - days * 86400
+    need_date = days <= 2  # "only today" must not let undated stories through
     seen, stories = set(), []
     for story in found:
         key = re.sub(r"\W+", "", story["title"].lower())[:60]
         if SOCIAL.search(story.get("source") or ""):  # posts, not reporting
             continue
-        if story["title"] and key not in seen and (not story["time"] or story["time"] >= fresh):
+        if story["title"] and key not in seen and (story["time"] >= fresh if (story["time"] or need_date) else True):
             seen.add(key)
             stories.append(story)
     return stories
