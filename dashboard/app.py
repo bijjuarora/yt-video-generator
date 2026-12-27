@@ -463,7 +463,7 @@ def cleanup_now():
 
 
 PWA_HEAD = """<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#6d4aff">
-<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/static/logo.png"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="News videos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})</script>"""
@@ -472,14 +472,14 @@ PWA_HEAD = """<link rel="manifest" href="/manifest.webmanifest"><meta name="them
 @app.get("/manifest.webmanifest")
 def manifest():
     data = {"name": "News videos", "short_name": "News videos", "start_url": "/", "scope": "/", "display": "standalone",
-            "background_color": "#0e1016", "theme_color": "#6d4aff", "description": "Your automatic video channel",
+            "background_color": "#ffffff", "theme_color": "#6d4aff", "description": "Your automatic video channel",
             "icons": [{"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
                       {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
     return Response(json.dumps(data), mimetype="application/manifest+json")
 
 
-SW_JS = """const C='nv-1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/offline','/static/icon-192.png'])));self.skipWaiting()});
+SW_JS = """const C='nv-2';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/offline','/static/logo.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/offline')))});"""
 
@@ -493,7 +493,7 @@ def service_worker():  # pages always come fresh from the server; only the "no i
 def offline():
     return Response("""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No internet</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#0e1016;color:#eceef4;font:16px system-ui;text-align:center">
-<div><img src="/static/icon-192.png" width="72" alt="" style="border-radius:18px"><h2>No internet</h2>
+<div><img src="/static/logo.png" width="72" alt="" style="border-radius:18px"><h2>No internet</h2>
 <p style="color:#9aa1b2">Your videos keep going online by themselves.<br>Connect to the internet to see them.</p>
 <button onclick="location.reload()" style="background:#6d4aff;color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 15px system-ui">Try again</button></div>""",
                     mimetype="text/html")
@@ -785,6 +785,7 @@ button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display
 <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Theme</button>
 <form class="box" method="post">
  <div class="logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+ <img src="/static/logo.png" alt="" width="64" height="64" style="border-radius:16px;display:block;margin:0 auto 10px">
  <h1>Auto news videos</h1><p class="mute">Admin dashboard. Enter the dashboard password to continue.</p>
  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
  <label for="pw">Password</label>
@@ -953,6 +954,7 @@ button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}h1 .ic{color:var(--accent);width:1em;height:1em}h2 .ic{color:var(--accent)}button .ic,.btn .ic{vertical-align:-.22em}.bnav a .i .ic{width:22px;height:22px}nav a.tab .ic{opacity:.85}.mlinks a .ic{width:17px;height:17px}
 </style></head><body>
 <nav><div class="navin">
+ <a href="/" style="display:flex;align-items:center;margin-right:8px"><img src="/static/logo.png" alt="" width="32" height="32" style="border-radius:9px;display:block"></a>
  <span class="brand"><span class="dot {{ d.health }}"></span>News videos</span>
  <a class="tab {{ 'on' if tab == 'overview' }}" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Today</a>
  <a class="tab {{ 'on' if tab == 'create' }}" href="/create"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg> Create</a>
