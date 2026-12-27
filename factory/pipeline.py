@@ -464,7 +464,8 @@ def publish(job_id: str) -> None:
                 result = {"url": f"https://youtu.be/{video_id}", **({"scheduled_at": publish_at} if publish_at else {})}
             elif platform == "facebook":
                 url = social.upload_facebook(job_dir / "video.mp4", job["title"], job.get("description", ""),
-                                             publish_at=publish_at, cancel_check=is_cancelled)
+                                             publish_at=publish_at, cancel_check=is_cancelled,
+                                             thumbnail=job_dir / "thumb.jpg")
                 result = {"url": url, **({"scheduled_at": publish_at} if publish_at else {})}
             else:
                 def ig_progress(frac: float, msg: str) -> None:
@@ -474,7 +475,7 @@ def publish(job_id: str) -> None:
 
                 result = {"url": social.upload_instagram(job_dir / "video.mp4", job["title"],
                                                          job.get("description", ""), cancel_check=is_cancelled,
-                                                         on_progress=ig_progress)}
+                                                         on_progress=ig_progress, thumbnail=job_dir / "thumb.jpg")}
         except youtube.UploadCancelled:
             cancelled = True
             logs.add(f"upload {platform}", "Upload stopped by user", job=job_id, level="info")

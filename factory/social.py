@@ -68,7 +68,8 @@ def caption(title: str, description: str) -> str:
     return f"{title}\n\n{description}".strip()[:2100] + f"\n\n{AI_NOTE}"
 
 
-def upload_facebook(video: Path, title: str, description: str, publish_at: float = 0.0, cancel_check=None) -> str:
+def upload_facebook(video: Path, title: str, description: str, publish_at: float = 0.0, cancel_check=None,
+                    thumbnail: Path = None) -> str:
     """Posts the video on the Page (or schedules it when publish_at is set). Returns its address."""
     if cancel_check and cancel_check():
         raise UploadCancelled("Upload cancelled.")
@@ -82,11 +83,25 @@ def upload_facebook(video: Path, title: str, description: str, publish_at: float
             raise RuntimeError("Facebook scheduled time cannot be more than 30 days in the future.")
         payload["published"] = "false"
         payload["scheduled_publish_time"] = str(int(publish_at))
-    with video.open("rb") as fh:
-        data = _send("POST", f"{GRAPH_VIDEO}/{page}/videos", "Facebook refused the upload", timeout=900,
-                     headers={"Authorization": f"Bearer {token}"},
-                     data=payload,
-                     files={"source": (video.name, _AbortFile(fh, cancel_check), "video/mp4")})
+    def send(with_thumb: bool) -> dict:
+        with video.open("rb") as fh:
+            files = {"source": (video.name, _AbortFile(fh, cancel_check), "video/mp4")}
+            if with_thumb:
+                files["thumb"] = ("thumb.jpg", thumbnail.read_bytes(), "image/jpeg")  # the video's designed cover
+            return _send("POST", f"{GRAPH_VIDEO}/{page}/videos", "Facebook refused the upload", timeout=900,
+                         headers={"Authorization": f"Bearer {token}"}, data=payload, files=files)
+
+    use_thumb = bool(thumbnail and Path(thumbnail).is_file())
+    try:
+        data = send(use_thumb)
+    except UploadCancelled:
+        raise
+    except RuntimeError as exc:
+        if not use_thumb:
+            raise
+        logs.add("upload facebook", f"Facebook did not take the cover picture; sending the video without it: {exc}",
+                 level="warning")
+        data = send(False)
     return f"https://www.facebook.com/{page}/videos/{data['id']}"
 
 
@@ -437,7 +452,29 @@ def _check_ig_length(media_id: str, token: str, expected: float) -> None:
                  "Please delete this Reel on Instagram and post the video again (the API cannot delete it).")
 
 
-def upload_instagram(video: Path, title: str, description: str, cancel_check=None, on_progress=None) -> str:
+COVER_SECONDS = 0.15  # the designed thumbnail at the start of the Instagram copy: its cover (API Reels use a frame)
+
+
+def _encode_with_cover(video: Path, thumb: Path, out: Path) -> Path:
+    """Instagram's copy: the thumbnail for a blink, then the video, in Instagram's format (1080p H.264, AAC)."""
+    probe = subprocess.run([motion._ffmpeg(), "-i", str(video)], capture_output=True, text=True, errors="replace").stderr
+    size = re.search(r"Video:.*?(\d{3,5})x(\d{3,5})", probe)
+    w, h = (int(size[1]), int(size[2])) if size else (1080, 1920)
+    if max(w, h) > 1920:  # Instagram's limit; keeps the shape
+        w, h = (1080, round(1080 * h / w / 2) * 2) if w < h else (round(1080 * w / h / 2) * 2, 1080)
+    graph = (f"[0:v]scale={w}:{h},format=yuv420p[c];anullsrc=r=48000:cl=stereo,atrim=0:{COVER_SECONDS}[s];"
+             f"[1:v]scale={w}:{h},format=yuv420p[v];[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a];"
+             f"[c][s][v][a]concat=n=2:v=1:a=1[ov][oa]")
+    subprocess.run([motion._ffmpeg(), "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-t", str(COVER_SECONDS),
+                    "-i", str(thumb), "-i", str(video), "-filter_complex", graph, "-map", "[ov]", "-map", "[oa]",
+                    "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "18", "-maxrate", "6000k",
+                    "-bufsize", "12000k", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", str(out)], check=True)
+    return out
+
+
+def upload_instagram(video: Path, title: str, description: str, cancel_check=None, on_progress=None,
+                     thumbnail: Path = None) -> str:
     """Publishes the video as a Reel. It is first made into Instagram's own format, then sent straight to Instagram's
     upload server (resumable). The tunnel way, where Instagram downloads the file itself, lost the end of videos."""
     user, token = _account("instagram")
@@ -449,16 +486,26 @@ def upload_instagram(video: Path, title: str, description: str, cancel_check=Non
     with tempfile.TemporaryDirectory(prefix="ig_upload_") as td:
         if on_progress:
             on_progress(0.0, "Preparing the video for Instagram (1080p)")
-        try:
-            ready = _encode_1080p(video, Path(td) / "reel_1080p.mp4", crf=18, max_kbps=6000, audio_kbps=192)
-        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
-            logs.add("upload instagram", f"Could not prepare the video, sending it as it is: {exc}", level="warning")
-            ready = video
+        ready, cover = None, False
+        if thumbnail and Path(thumbnail).is_file():
+            try:
+                ready, cover = _encode_with_cover(video, Path(thumbnail), Path(td) / "reel_cover.mp4"), True
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                logs.add("upload instagram", f"Could not put the thumbnail first; the first frame is the cover: {exc}",
+                         level="warning")
+        if ready is None:
+            try:
+                ready = _encode_1080p(video, Path(td) / "reel_1080p.mp4", crf=18, max_kbps=6000, audio_kbps=192)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                logs.add("upload instagram", f"Could not prepare the video, sending it as it is: {exc}", level="warning")
+                ready = video
         box_id = ""
         for attempt in range(3):  # each try is a new container: a failed one cannot be reused
             try:
                 box = _send("POST", f"{GRAPH}/{user}/media", "Instagram refused the upload", headers=auth,
-                            data={"media_type": "REELS", "upload_type": "resumable", "caption": text})
+                            data={"media_type": "REELS", "upload_type": "resumable", "caption": text,
+                                  # the cover is the frame this many milliseconds in: the thumbnail when it was added
+                                  "thumb_offset": str(int(COVER_SECONDS * 500)) if cover else "0"})
                 _upload_ig_chunks(box["uri"], token, ready, cancel_check=cancel_check, on_progress=on_progress)
                 if on_progress:
                     on_progress(1.0, "Waiting for Instagram to process the video")
