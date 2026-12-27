@@ -770,16 +770,21 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
 .go{width:100%;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:11px;font:600 15px system-ui;cursor:pointer}
 .err{border:1px solid var(--red);color:var(--red);border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:14px}
 .theme{position:fixed;top:14px;right:14px;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;cursor:pointer;font:13px system-ui}
-#load{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,8,25,.35);backdrop-filter:blur(2px)}
-#load.on{display:flex}#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;padding:16px 20px;display:flex;gap:12px;align-items:center;font:600 15px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(140,120,255,.25);border-top-color:#8b7bff;animation:sp .8s linear infinite}
+#load{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(12,8,30,.45);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+#load.on{opacity:1;visibility:visible}
+#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:22px;padding:26px 34px;
+ display:flex;flex-direction:column;gap:14px;align-items:center;font:700 16px system-ui;box-shadow:0 18px 50px rgba(30,10,80,.35);transform:scale(.94);transition:transform .18s ease}
+#load.on .box{transform:scale(1)}
+.spin{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25%,#6d4aff 55%,#e8457f);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));animation:sp .9s linear infinite}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:51;background:linear-gradient(90deg,#6d4aff,#e8457f);transition:width 8s cubic-bezier(.1,.7,.3,1)}#bar.on{width:85%}
 button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
-<button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)">◐ Theme</button>
+<button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Theme</button>
 <form class="box" method="post">
- <div class="logo">▶</div>
+ <div class="logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
  <h1>Auto news videos</h1><p class="mute">Admin dashboard. Enter the dashboard password to continue.</p>
  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
  <label for="pw">Password</label>
@@ -789,7 +794,7 @@ button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display
  <button class="go">Log in</button>
 </form><div id="bar"></div><div id="load" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="loadtext">Loading…</span></div></div>
 <script>(function(){var bar=document.getElementById('bar'),box=document.getElementById('load'),txt=document.getElementById('loadtext'),t;
-function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},250)}
+function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},60)}
 function hide(){clearTimeout(t);bar.classList.remove('on');box.classList.remove('on');document.querySelectorAll('button.busy').forEach(function(b){b.classList.remove('busy')})}
 addEventListener('pageshow',hide);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -803,24 +808,24 @@ document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var 
 
 SETTINGS_BODY = """
 <h1>Settings</h1>
-{% if saved %}<p class="ok">✅ Saved. The new settings start within 15 minutes.</p>{% endif %}
-{% if cleaned == '1' %}<p class="ok">✅ Cleaning started. Old data is gone in about 2 minutes.</p>
+{% if saved %}<p class="ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Saved. The new settings start within 15 minutes.</p>{% endif %}
+{% if cleaned == '1' %}<p class="ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Cleaning started. Old data is gone in about 2 minutes.</p>
 {% elif cleaned %}<p class="bad">The clean-up could not be started ({{ cleaned }}). The GITHUB_TOKEN needs "Actions: Read and write".</p>{% endif %}
 {% if error %}<p class="bad">{{ error }}</p>{% endif %}
 {% if not s.read_ok %}<p class="bad">The saved schedule could not be read from GitHub; showing the default.
 {% if s.why %}<br>Reason: {{ s.why }}{% endif %}</p>{% endif %}
-<div class="card" id="appcard"><h2>📲 Use it like an app</h2>
+<div class="card" id="appcard"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg> Use it like an app</h2>
   <p class="mute" style="margin:0">Android (Chrome): tap <b>Install app</b> at the top, or menu ⋮ → <b>Add to Home screen</b>.<br>
-  iPhone (Safari): tap Share <b>⬆</b> → <b>Add to Home Screen</b>.</p></div>
+  iPhone (Safari): tap Share <b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></b> → <b>Add to Home Screen</b>.</p></div>
 <script>if(matchMedia('(display-mode: standalone)').matches)document.getElementById('appcard').hidden=true</script>
 <form method="post" class="card">
-  <h2>🕒 Videos a day: <span id="count">{{ s.times | length }}</span></h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Videos a day: <span id="count">{{ s.times | length }}</span></h2>
   <p class="mute">At each time one video goes online on YouTube, Facebook and Instagram (India time).
   Keep 20 minutes or more between two times. Up to 6 a day is safe for YouTube.</p>
   <div id="times">{% for t in s.times %}<div class="row"><input type="time" name="time" value="{{ t }}" required>
   <button type="button" class="alt" onclick="drop(this)" aria-label="Remove {{ t }}">Remove</button></div>{% endfor %}</div>
   <button type="button" class="alt" onclick="add()" style="margin-top:6px">+ Add a time</button>
-  <h2 style="margin-top:18px">🎯 What the videos are about</h2>
+  <h2 style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> What the videos are about</h2>
   <label class="opt"><input type="radio" name="mode" value="random" {% if s.mode != 'categories' %}checked{% endif %} onchange="mode()">
     <span><b>Any top news</b><br><span class="mute">The biggest news in India right now, on any subject.</span></span></label>
   <label class="opt"><input type="radio" name="mode" value="categories" {% if s.mode == 'categories' %}checked{% endif %} onchange="mode()">
@@ -845,7 +850,7 @@ SETTINGS_BODY = """
   <h2 style="margin-top:18px">Delete old records after</h2>
   <p class="mute">Old records are cleaned every night. Your videos on YouTube, Facebook and Instagram are never deleted.</p>
   <select name="keep">{% for d in range(1, 8) %}<option value="{{ d }}" {% if d == s.keep %}selected{% endif %}>{{ d }} day{{ 's' if d > 1 }}</option>{% endfor %}</select></details>
-  <p style="margin-top:16px"><button style="min-width:160px" {% if not s.editable %}disabled title="Needs GITHUB_TOKEN"{% endif %}>💾 Save</button></p>
+  <p style="margin-top:16px"><button style="min-width:160px" {% if not s.editable %}disabled title="Needs GITHUB_TOKEN"{% endif %}><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> Save</button></p>
   {% if not s.editable %}<p class="mute">To save from here, add <b>GITHUB_TOKEN</b> in Render → this service → Environment: a GitHub
   fine-grained token for {{ repo }} with the repository permission <b>Variables: Read and write</b>.</p>{% endif %}
 </form>
@@ -934,34 +939,40 @@ button:disabled{opacity:.45;cursor:default}input[type=time]{width:140px}
  form[style*="display:flex"]{flex-wrap:wrap;width:100%}form[style*="display:flex"] input{flex:1 1 180px}
  .wthumb,.wthumb img,.wthumb .btn{flex:1 1 100%!important;width:100%!important}
 }
-#load{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,8,25,.35);backdrop-filter:blur(2px)}
-#load.on{display:flex}#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;padding:16px 20px;display:flex;gap:12px;align-items:center;font:600 15px system-ui;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(140,120,255,.25);border-top-color:#8b7bff;animation:sp .8s linear infinite}
+#load{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(12,8,30,.45);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+#load.on{opacity:1;visibility:visible}
+#load .box{background:var(--card,#171a23);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:22px;padding:26px 34px;
+ display:flex;flex-direction:column;gap:14px;align-items:center;font:700 16px system-ui;box-shadow:0 18px 50px rgba(30,10,80,.35);transform:scale(.94);transition:transform .18s ease}
+#load.on .box{transform:scale(1)}
+.spin{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25%,#6d4aff 55%,#e8457f);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));animation:sp .9s linear infinite}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:51;background:linear-gradient(90deg,#6d4aff,#e8457f);transition:width 8s cubic-bezier(.1,.7,.3,1)}#bar.on{width:85%}
 button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}h1 .ic{color:var(--accent);width:1em;height:1em}h2 .ic{color:var(--accent)}button .ic,.btn .ic{vertical-align:-.22em}.bnav a .i .ic{width:22px;height:22px}nav a.tab .ic{opacity:.85}.mlinks a .ic{width:17px;height:17px}
 </style></head><body>
 <nav><div class="navin">
  <span class="brand"><span class="dot {{ d.health }}"></span>News videos</span>
- <a class="tab {{ 'on' if tab == 'overview' }}" href="/">🏠 Today</a>
- <a class="tab {{ 'on' if tab == 'create' }}" href="/create">➕ Create</a>
- <a class="tab {{ 'on' if tab == 'videos' }}" href="/videos">🎬 Videos</a>
- <a class="tab {{ 'on' if tab == 'waiting' }}" href="/waiting">⏳ Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
- <a class="tab {{ 'on' if tab == 'settings' }}" href="/settings">⚙️ Settings</a>
+ <a class="tab {{ 'on' if tab == 'overview' }}" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Today</a>
+ <a class="tab {{ 'on' if tab == 'create' }}" href="/create"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg> Create</a>
+ <a class="tab {{ 'on' if tab == 'videos' }}" href="/videos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> Videos</a>
+ <a class="tab {{ 'on' if tab == 'waiting' }}" href="/waiting"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
+ <a class="tab {{ 'on' if tab == 'settings' }}" href="/settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg> Settings</a>
  <a class="tab {{ 'on' if tab == 'errors' }}" href="/errors" style="margin-left:10px;font-size:13px">Problems{% if d.errors %}<span class="badge red">{{ d.errors | length }}</span>{% endif %}</a>
  <a class="tab {{ 'on' if tab == 'system' }}" href="/system" style="font-size:13px">Technical</a>
  <span class="spacer"></span>
- <span class="mlinks"><a class="{{ 'on' if tab == 'errors' }}" href="/errors">⚠️{% if d.errors %} {{ d.errors | length }}{% endif %}</a><a class="{{ 'on' if tab == 'system' }}" href="/system">🖥️</a></span>
- <form method="post" action="/logout" style="margin:0 6px 0 6px"><button class="theme" type="submit" aria-label="Log out">🚪<span class="tlabel"> Log out</span></button></form>
- <button class="theme" id="install" type="button" hidden aria-label="Install the app">📲<span class="tlabel"> Install app</span></button>
- <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)" aria-label="Switch light or dark theme">◐<span class="tlabel"> Theme</span></button>
+ <span class="mlinks"><a class="{{ 'on' if tab == 'errors' }}" href="/errors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>{% if d.errors %} {{ d.errors | length }}{% endif %}</a><a class="{{ 'on' if tab == 'system' }}" href="/system"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></a></span>
+ <form method="post" action="/logout" style="margin:0 6px 0 6px"><button class="theme" type="submit" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span class="tlabel"> Log out</span></button></form>
+ <button class="theme" id="install" type="button" hidden aria-label="Install the app"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span class="tlabel"> Install app</span></button>
+ <button class="theme" type="button" onclick="var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)" aria-label="Switch light or dark theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="tlabel"> Theme</span></button>
 </div></nav>
 <div class="bnav" role="navigation" aria-label="Main">
- <a class="{{ 'on' if tab == 'overview' }}" href="/"><span class="i">🏠</span>Today</a>
- <a class="{{ 'on' if tab == 'create' }}" href="/create"><span class="i">➕</span>Create</a>
- <a class="{{ 'on' if tab == 'videos' }}" href="/videos"><span class="i">🎬</span>Videos</a>
- <a class="{{ 'on' if tab == 'waiting' }}" href="/waiting"><span class="i">⏳</span>Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
- <a class="{{ 'on' if tab == 'settings' }}" href="/settings"><span class="i">⚙️</span>Settings</a>
+ <a class="{{ 'on' if tab == 'overview' }}" href="/"><span class="i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Today</a>
+ <a class="{{ 'on' if tab == 'create' }}" href="/create"><span class="i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>Create</a>
+ <a class="{{ 'on' if tab == 'videos' }}" href="/videos"><span class="i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span>Videos</a>
+ <a class="{{ 'on' if tab == 'waiting' }}" href="/waiting"><span class="i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Waiting{% if waiting_count %}<span class="badge">{{ waiting_count }}</span>{% endif %}</a>
+ <a class="{{ 'on' if tab == 'settings' }}" href="/settings"><span class="i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span>Settings</a>
 </div>
 <main>
 {% for p in d.problems %}<p class="bad">{{ p }}</p>{% endfor %}
@@ -973,7 +984,7 @@ button.busy{opacity:.8;pointer-events:none}button.busy::after{content:"";display
 document.getElementById('install').onclick=()=>{if(ask){ask.prompt();ask=null;document.getElementById('install').hidden=true}};</script>
 <div id="bar"></div><div id="load" role="status" aria-live="polite"><div class="box"><span class="spin"></span><span id="loadtext">Loading…</span></div></div>
 <script>(function(){var bar=document.getElementById('bar'),box=document.getElementById('load'),txt=document.getElementById('loadtext'),t;
-function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},250)}
+function show(msg){txt.textContent=msg||'Loading…';bar.classList.add('on');clearTimeout(t);t=setTimeout(function(){box.classList.add('on')},60)}
 function hide(){clearTimeout(t);bar.classList.remove('on');box.classList.remove('on');document.querySelectorAll('button.busy').forEach(function(b){b.classList.remove('busy')})}
 addEventListener('pageshow',hide);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -985,7 +996,7 @@ document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var 
 </body></html>"""
 
 CREATE = """
-<h1>➕ Make your own video</h1>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg> Make your own video</h1>
 <p class="mute" style="margin:0">Type a topic. The video is made for you in about 25 minutes.</p>
 {% if msg %}<div class="note">{{ msg }}</div>{% endif %}
 <form method="post" class="card" style="max-width:760px">
@@ -1005,18 +1016,18 @@ CREATE = """
     <input type="datetime-local" name="at" style="margin-left:6px" onclick="this.closest('label').querySelector('input').checked=true"></span></label>
   <label class="opt"><input type="radio" name="when" value="keep"><span><b>Let me watch it first</b><br><span class="mute">It waits in the Waiting tab until you post it.</span></span></label>
   <p class="mute" style="font-size:12px">Tip: YouTube takes about 6 videos a day, and the planned videos use most of them. Times are India time.</p>
-  <p><button style="min-width:180px">🎬 Make video</button></p>
+  <p><button style="min-width:180px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Make video</button></p>
 </form>
 """
 
 OVERVIEW = """
-<h1>🏠 Today</h1>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Today</h1>
 <p class="mute" style="margin:0">{{ d.why }}{% if d.next %} Next video goes online {{ when(d.next) }} IST.{% endif %}</p>
 <div class="grid">
-  <div class="card"><h2>📈 Last 7 days</h2><div class="big">{{ d.week.uploaded }} / {{ d.week.total }}</div>
+  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Last 7 days</h2><div class="big">{{ d.week.uploaded }} / {{ d.week.total }}</div>
     <div class="mute">videos posted · {{ d.week.failed }} failed</div>
     <div style="margin-top:8px">{% for p, n in d.week.platforms.items() %}<span class="pill">{{ PLATFORMS[p] }} {{ n }}</span> {% endfor %}</div></div>
-  <div class="card" style="grid-column:span 2;min-width:0"><h2>📅 Today's videos <a href="/settings" style="font-size:12px;font-weight:400">change times</a></h2>
+  <div class="card" style="grid-column:span 2;min-width:0"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Today's videos <a href="/settings" style="font-size:12px;font-weight:400">change times</a></h2>
    <table class="stack">{% for s in d.slots %}<tr><td style="width:60px"><b>{{ s.time }}</b></td>
     <td><span class="tag t-{{ s.info.tone }}">{{ s.info.label }}</span>{% if s.info.detail %}<div class="mute" style="font-size:12px">{{ s.info.detail }}</div>{% endif %}</td>
     <td>{% if s.rec %}{{ s.rec.title or s.rec.story or '' }}{% endif %}</td>
@@ -1024,11 +1035,11 @@ OVERVIEW = """
      {% if (not s.rec and s.at > d.now + 1500) or (s.rec and s.rec.status == 'skipped') %}<form method="post" action="/skip/{{ s.at | int }}" style="display:inline">
       <button class="alt" style="padding:3px 10px;font-size:12px">{{ 'Unskip' if s.rec else 'Skip' }}</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
 </div>
-{% if waiting_count %}<div class="note">⏳ {{ waiting_count }} ready video{{ 's' if waiting_count > 1 }} waiting to go online. <a href="/waiting">See</a></div>{% endif %}
+{% if waiting_count %}<div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> {{ waiting_count }} ready video{{ 's' if waiting_count > 1 }} waiting to go online. <a href="/waiting">See</a></div>{% endif %}
 """
 
 VIDEOS = """
-<h1>🎬 My videos</h1><p class="mute" style="margin:0">Newest first.</p>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> My videos</h1><p class="mute" style="margin:0">Newest first.</p>
 <div class="card"><table class="stack"><tr><th>Time</th><th>Video</th><th>Status</th><th>Watch</th></tr>
 {% for r in d.records %}<tr><td style="white-space:nowrap">{{ r.slot }}{% if r.test %} <span class="pill">test</span>{% endif %}</td>
 <td><b>{{ r.title or r.story or '-' }}</b>{% if r.category %} <span class="pill">{{ r.category }}</span>{% endif %}
@@ -1042,36 +1053,36 @@ VIDEOS = """
 """
 
 WAITING = """
-<h1>⏳ Ready, not posted yet</h1>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Ready, not posted yet</h1>
 <p class="mute" style="margin:0">These go online by themselves at their time. You can also post now, change the time, or delete.</p>
 {% if msg %}<div class="note">{{ msg }}</div>{% endif %}
 {% for v in items %}<div class="card" style="display:flex;gap:16px;flex-wrap:wrap">
  <div class="wthumb" style="flex:0 0 180px">{% if v.thumb %}<img src="/media/{{ v.thumb }}" alt="" style="width:180px;border-radius:10px;border:1px solid var(--line)">{% endif %}
-  <a class="btn alt" href="/media/{{ v.video }}" target="_blank" rel="noreferrer" style="margin-top:8px;width:180px;text-align:center">▶ Watch ({{ v.size_mb }} MB)</a></div>
+  <a class="btn alt" href="/media/{{ v.video }}" target="_blank" rel="noreferrer" style="margin-top:8px;width:180px;text-align:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> Watch ({{ v.size_mb }} MB)</a></div>
  <div style="flex:1;min-width:260px">
   <div class="mute" style="font-size:12px">{{ v.record.slot or v.id }}{% if v.record.category %} · {{ v.record.category }}{% endif %}</div>
   <div style="font-size:16px;font-weight:700;margin:2px 0 6px">{{ v.title }}</div>
   <span class="tag t-{{ v.info.tone }}">{{ v.info.label }}</span> <span class="mute" style="font-size:12px">{{ v.info.detail }}</span>
   {% if v.description %}<div style="margin:8px 0;white-space:pre-wrap">{{ v.description[:600] }}</div>{% endif %}
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
-   <form method="post" action="/waiting/{{ v.id }}/upload" onsubmit="return confirm('Upload this video now to YouTube, Instagram and Facebook?')"><button>⬆ Post now</button></form>
+   <form method="post" action="/waiting/{{ v.id }}/upload" onsubmit="return confirm('Upload this video now to YouTube, Instagram and Facebook?')"><button><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Post now</button></form>
    <form method="post" action="/waiting/{{ v.id }}/reschedule" style="display:flex;gap:6px;align-items:center">
-    <input type="datetime-local" name="when" required aria-label="New upload time (IST)"><button class="alt">🕒 Change time</button></form>
-   <form method="post" action="/waiting/{{ v.id }}/delete" onsubmit="return confirm('Delete this video? It will never be uploaded.')"><button class="danger">🗑 Delete</button></form>
+    <input type="datetime-local" name="when" required aria-label="New upload time (IST)"><button class="alt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Change time</button></form>
+   <form method="post" action="/waiting/{{ v.id }}/delete" onsubmit="return confirm('Delete this video? It will never be uploaded.')"><button class="danger"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Delete</button></form>
   </div>
   <div class="mute" style="font-size:12px;margin-top:6px">Times are India time (IST).</div>
  </div></div>
-{% else %}<div class="card mute">Nothing waiting. 👍</div>{% endfor %}
+{% else %}<div class="card mute">Nothing waiting.</div>{% endfor %}
 """
 
 ERRORS = """
-<h1>⚠️ Problems</h1><p class="mute" style="margin:0">Problems of the last 7 days. Each one was also sent to your email.</p>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Problems</h1><p class="mute" style="margin:0">Problems of the last 7 days. Each one was also sent to your email.</p>
 <div class="card">{% for e in d.errors %}<details style="padding:6px 0;border-bottom:1px solid var(--line)"><summary><span class="bad">{{ when(e.time) }}</span> · {{ e.area }} · {{ e.message }}</summary>
-<p class="mute">Video: {{ e.run }} · {{ e.story }}</p>{% if e.detail %}<pre>{{ e.detail }}</pre>{% endif %}</details>{% else %}<p class="mute">No problems. 👍</p>{% endfor %}</div>
+<p class="mute">Video: {{ e.run }} · {{ e.story }}</p>{% if e.detail %}<pre>{{ e.detail }}</pre>{% endif %}</details>{% else %}<p class="mute">No problems.</p>{% endfor %}</div>
 """
 
 SYSTEM = """
-<h1>🖥️ Technical details</h1><p class="mute" style="margin:0">For checking problems. You do not need this page day to day.</p>
+<h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Technical details</h1><p class="mute" style="margin:0">For checking problems. You do not need this page day to day.</p>
 {% set m = d.latest.metrics if d.latest else None %}{% set w = d.latest.render_worker if d.latest else None %}
 <div class="grid">
   <div class="card"><h2>Last run's machine (GitHub)</h2>{% if m %}<table class="kv">
