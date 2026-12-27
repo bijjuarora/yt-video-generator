@@ -38,6 +38,12 @@ def setup() -> None:
         if os.environ.get(env, "").strip():
             changes[key] = os.environ[env].strip()
     changes["auto_mode"] = "content" if os.environ.get("AUTO_NEWS_MODE", "").strip() == "content" else "news"
+    try:  # video length chosen on the dashboard, 30 s to 2 min
+        seconds = int(os.environ.get("AUTO_VIDEO_SECONDS", "") or 0)
+        if 30 <= seconds <= 120:
+            changes["duration_sec"] = seconds
+    except ValueError:
+        pass
     when = os.environ.get("AUTO_NEWS_WHEN", "").strip()
     changes["news_window"] = when if when in ("recent", "today", "upcoming", "all") else "recent"
     config.save_settings(changes)

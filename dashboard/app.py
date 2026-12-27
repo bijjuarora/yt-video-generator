@@ -121,6 +121,7 @@ def settings() -> dict:
     return {"content": content,"times": parse_times(times) if times else parse_times(DEFAULT_TIMES), "topic": topic, "mode": mode,
             "categories": cats, "lead": _number(_variable("AUTO_NEWS_LEAD_HOURS"), 2, 1, 5),
             "keep": _number(_variable("AUTO_NEWS_KEEP_DAYS"), 3, 1, 7),
+            "length": _number(_variable("AUTO_VIDEO_SECONDS"), DEFAULT_LENGTH, 30, 120),
             "when": (_variable("AUTO_NEWS_WHEN") or "recent") if (_variable("AUTO_NEWS_WHEN") or "recent") in NEWS_WHEN else "recent",
             "editable": bool(TOKEN), "read_ok": times is not None, "why": why}
 
@@ -133,6 +134,14 @@ def _number(text, default: int, low: int, high: int) -> int:
 
 
 MAX_CATEGORIES = 20
+LENGTHS = [30, 40, 50, 60, 75, 90, 105, 120]  # seconds, up to 2 minutes
+DEFAULT_LENGTH = 35
+
+
+def length_label(sec: int) -> str:
+    return f"{sec} seconds" if sec < 60 else (f"{sec // 60} min" + (f" {sec % 60} s" if sec % 60 else ""))
+
+
 NEWS_WHEN = {"recent": ("Last few days + today", "The newest news of the past week (default)."),
              "today": ("Only today", "Only news from the last 24 hours."),
              "upcoming": ("Today + what is coming", "Today's news about upcoming matches, launches, releases and events."),
@@ -448,6 +457,7 @@ def save_settings():
     lead = _number(request.form.get("lead"), 2, 1, 5)
     keep = _number(request.form.get("keep"), 3, 1, 7)
     when = request.form.get("when") if request.form.get("when") in NEWS_WHEN else "recent"
+    length = _number(request.form.get("length"), DEFAULT_LENGTH, 30, 120)
     error = ""
     if not TOKEN:
         error = "Add a GITHUB_TOKEN on Render (see the note below) so the dashboard can save."
@@ -471,12 +481,13 @@ def save_settings():
             _set_variable("AUTO_NEWS_LEAD_HOURS", str(lead))
             _set_variable("AUTO_NEWS_KEEP_DAYS", str(keep))
             _set_variable("AUTO_NEWS_WHEN", when)
+            _set_variable("AUTO_VIDEO_SECONDS", str(length))
             with _lock:
                 _cache["at"] = 0  # the next page shows the new schedule
             return redirect("/settings?saved=1", 303)
         except (RuntimeError, requests.RequestException) as exc:
             error = str(exc)
-    return _page("settings", SETTINGS_BODY, "Settings", s={"times": times, "topic": topic, "mode": mode, "categories": cats, "content": content, "when": when,
+    return _page("settings", SETTINGS_BODY, "Settings", s={"times": times, "topic": topic, "mode": mode, "categories": cats, "content": content, "when": when, "length": length,
                  "lead": lead, "keep": keep, "editable": bool(TOKEN), "read_ok": True},
                  saved="", error=error, max_times=MAX_TIMES, cleaned=""), 400
 
@@ -548,7 +559,7 @@ def _page(tab: str, body: str, title: str, **ctx):
     if waiting is None:
         waiting = len(pending()) if TOKEN else 0
     return render_template_string(LAYOUT.replace("%%BODY%%", body), tab=tab, title=title, d=d, when=_when, safe=_safe,
-                                  PLATFORMS=PLATFORMS, NEWS_WHEN=NEWS_WHEN, repo=REPO, waiting_count=waiting, **ctx)
+                                  PLATFORMS=PLATFORMS, NEWS_WHEN=NEWS_WHEN, LENGTHS=LENGTHS, length_label=length_label, repo=REPO, waiting_count=waiting, **ctx)
 
 
 @app.get("/")
@@ -755,7 +766,8 @@ def create_video():
     elif when == "keep":
         upload_at = -1
     job = {"topic": topic, "kind": "news" if request.form.get("kind") == "news" else "content",
-           "instructions": str(request.form.get("instructions") or "")[:3000], "upload_at": upload_at}
+           "instructions": str(request.form.get("instructions") or "")[:3000], "upload_at": upload_at,
+           "duration": _number(request.form.get("length"), 60, 30, 120)}
     res = _api("POST", f"/actions/workflows/{WORKFLOW}/dispatches",
                json={"ref": "main", "inputs": {"slot": f"custom:{rid}", "mode": "upload", "job": json.dumps(job, ensure_ascii=False)}})
     if res.status_code != 204:
@@ -868,6 +880,9 @@ SETTINGS_BODY = """
   <div id="times">{% for t in s.times %}<div class="row"><input type="time" name="time" value="{{ t }}" required>
   <button type="button" class="alt" onclick="drop(this)" aria-label="Remove {{ t }}">Remove</button></div>{% endfor %}</div>
   <button type="button" class="alt" onclick="add()" style="margin-top:6px">+ Add a time</button>
+  <h2 style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> How long each video is</h2>
+  <p class="mute">From 30 seconds to 2 minutes. Longer videos take a little longer to make.</p>
+  <select name="length">{% for sec in LENGTHS %}<option value="{{ sec }}" {% if sec == s.length %}selected{% endif %}>{{ length_label(sec) }}</option>{% endfor %}{% if s.length not in LENGTHS %}<option value="{{ s.length }}" selected>{{ length_label(s.length) }}</option>{% endif %}</select>
   <h2 style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> What the videos are about</h2>
   <label class="opt"><input type="radio" name="mode" value="random" {% if s.mode != 'categories' %}checked{% endif %} onchange="mode()">
     <span><b>Any top news</b><br><span class="mute">The biggest news in India right now, on any subject.</span></span></label>
@@ -1055,6 +1070,8 @@ CREATE = """
   <h2 style="margin-top:16px">Type</h2>
   <label class="opt"><input type="radio" name="kind" value="content" checked><span><b>Facts or story</b><br><span class="mute">Interesting facts or a story about it.</span></span></label>
   <label class="opt"><input type="radio" name="kind" value="news"><span><b>Latest news</b><br><span class="mute">What happened in the last few days, with news photos.</span></span></label>
+  <h2 style="margin-top:16px">How long?</h2>
+  <select name="length">{% for sec in LENGTHS %}<option value="{{ sec }}" {% if sec == 60 %}selected{% endif %}>{{ length_label(sec) }}</option>{% endfor %}</select>
   <h2 style="margin-top:16px">Anything to add? (optional)</h2>
   <textarea name="instructions" rows="3" maxlength="3000" placeholder="Points to say, how to end it... or your own full script" style="width:100%;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit"></textarea>
   <h2 style="margin-top:16px">When should it go online?</h2>
