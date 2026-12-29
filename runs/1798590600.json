@@ -3,11 +3,11 @@
  "slot_at": 1798590600.0,
  "slot": "30 Dec 06:00 IST",
  "started": 1798583508.192419,
- "status": "making",
+ "status": "made",
  "run": "52627895119",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798583727.299554,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798583729.2448819,
  "story": "न्यूजीलैंड के खिलाफ सिडनी टेस्ट होगा स्टीव स्मिथ का आखिरी मैच! संन्यास की खबरों ने बढ़ाई ऑस्ट्रेलिया की टेंशन",
  "story_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYXZZX2tLMzZnZFJqZzNvcnhKVWlzdl9kYnFlSllsX3JVbWJWRVJLM1g0RWdUWEhQX1NZekc4dEdFQmlIcGZwUHA5RS1TMVZOcU1YV3ZlMUNZd2llY0hLWWtRc2l3dG9sclpKWm1RbFNmTFNSLVVpNVdqVVhfUTVJN0JDX1Rtb0FPaDVGT2diMnljZUxGcmMtanRsMWZHaHFZQVQ1NFpGTHJzbk5GWEFFUGFQSVFUSFHSAcQBQVVfeXFMT3BsS1hEcVRSdUo4WVhYZ1FaaGxCTmVicGE0V25DZXNpU3pEckhmaVMwTnFIOHpfdkFqZ09HdEJZaFhQLTktU3VCZVVnNkM0dXgyZTZHanc2UklTTjFaR0xEdTVqNUtyTV8zR0k1eTVMN1EtczMycUlpekZ1cHhtNW1XV3BLdXJiU0ZWa2s5TlRFdFVnZTFUVlRjSzRVTWVYdTZLSm5jZWR6UTRZalJSRW5lakZNdWt5a0tvTjlVMzQ2cmd6OA?oc=5",
  "source": "Navbharat Live",
@@ -17,5 +17,11 @@
  "job": "a63e918af6",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Sydney Test के बाद Steve Smith का retirement? Australia की बढ़ी tension!",
+ "description": "New Zealand के खिलाफ Sydney Test क्या Steve Smith का आखिरी मुकाबला होगा? India series से पहले Australian camp में मची हलचल की पूरी inside story।\n\n#SteveSmith #SydneyTest #BGT #CricketNews #TeamAustralia\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 42.6,
+ "made": 1798583729.2448688,
+ "video": "/home/runner/work/_temp/data/jobs/a63e918af6/video.mp4",
+ "backup": true
 }
