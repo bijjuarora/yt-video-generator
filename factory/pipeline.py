@@ -11,7 +11,7 @@ import threading
 import time
 import traceback
 
-from . import cloud_render, config, director, logs, models, motion, music, news, social, speed, store, upload_times, visuals, voice, writer, youtube
+from . import cloud_render, config, director, logs, models, motion, music, news, scenes, social, speed, store, upload_times, visuals, voice, writer, youtube
 
 FPS = 30
 _queue: "queue.Queue[str]" = queue.Queue()
@@ -305,6 +305,10 @@ def _build(job_id: str) -> None:
         for i, p in writer.match_photos(script["lines"], found["photos"]).items():
             script["lines"][i]["photo"] = found["photos"][p]["file"]
         store.update_job(job_id, script=script)
+    if not job.get("short_of") and not script.get("scenes"):
+        _say(job_id, 9, "Checking what each picture shows")
+        scenes.brief(job["topic"], script)
+        store.update_job(job_id, script=script)
     if not animate:
         script = {**script, "lines": [{k: v for k, v in ln.items() if k != "graphic"} for ln in script["lines"]]}
 
@@ -317,7 +321,7 @@ def _build(job_id: str) -> None:
         with ThreadPoolExecutor(max_workers=2) as pool:
             voice_fut = pool.submit(voice.narrate, script["lines"], job_dir, script.get("music", ""))
             visual_fut = pool.submit(
-                visuals.fetch_all, job_id, script, job_dir,
+                visuals.make_all, job_id, job["topic"], script, job_dir,
                 lambda i, n: _say(job_id, 11 + int(19 * i / n), f"Recording voice & creating visual {i}/{n}"),
                 aspect,
             )

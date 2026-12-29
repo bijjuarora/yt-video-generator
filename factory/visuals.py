@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from . import config, keys, logs, models, store
+from . import config, keys, logs, models, scenes, store
 
 STYLE = ("cinematic digital painting, ultra detailed, dramatic rim light, rich colors, shallow depth of field, "
          "{shape} composition, subject centered, no text, no watermark")
@@ -138,7 +138,8 @@ def fetch_one(job_id: str, line: dict, path: Path):
     line = {**line, "aspect": line.get("aspect", "9:16")}
     # Cloudflare only makes square pictures. They are shown whole, but the camera moves in a little.
     wide = " Whole head in the picture with clear space above it." if line["aspect"] == "16:9" else ""
-    prompt = f"{line.get('show', '')}. {MODEST}. {STYLE.format(shape=SHAPE[line['aspect']])}{wide}"
+    sport = scenes.look(line)  # the model never knows the story: the sport is always named
+    prompt = f"{line.get('show', '')}. {sport + '. ' if sport else ''}{MODEST}. {STYLE.format(shape=SHAPE[line['aspect']])}{wide}"
     for name, provider in providers:
         try:
             ok = provider(job_id, line, prompt, path)
@@ -172,8 +173,52 @@ def thumbnail_picture(job_id: str, scene: str, path: Path) -> bool:
 
 def _line_key(line: dict) -> str:
     """A saved picture is only valid for the exact sentence and description it was made for."""
-    text = "|".join(str(line.get(k, "")) for k in ("say", "show", "stock"))
+    text = "|".join(str(line.get(k, "")) for k in ("say", "show", "stock", "sport") if k != "sport" or line.get(k))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def make_all(job_id: str, topic: str, script: dict, job_dir: Path, progress, aspect: str = "9:16") -> list:
+    """fetch_all, then the AI pictures are looked at and the wrong ones (other sport, wrong kit or flag) made again."""
+    lines = script["lines"]
+    media = fetch_all(job_id, script, job_dir, progress, aspect)
+    todo = [i for i, m in enumerate(media) if m and m["source"] in ("cloudflare", "fal") and scenes.needs_picture(lines[i])
+            and Path(m["file"]).stem.split("_")[0] == f"v{i}"]  # not a neighbour's picture that was borrowed
+    for attempt in (1, 2, 3):
+        try:
+            bad = scenes.wrong(topic, [(i, job_dir / media[i]["file"], lines[i].get("say", ""), lines[i].get("show", ""),
+                                        lines[i].get("sport", "")) for i in todo])
+        except (ImportError, OSError, ValueError, requests.RequestException) as exc:
+            logs.add("pictures", f"The pictures could not be checked: {exc}", level="warning", job=job_id)
+            break
+        for i, show in bad.items():
+            safe = scenes.SAFE.get(lines[i].get("sport") or scenes.guess(f"{topic} {lines[i].get('say', '')}"))
+            if attempt == 3:  # still wrong twice: the sport itself, with nobody and nothing that could be wrong
+                if not safe:
+                    continue
+                show = safe
+            path = job_dir / f"v{i}_{attempt}.jpg"
+            for old in (path, path.with_suffix(".mp4")):
+                old.unlink(missing_ok=True)
+            item = fetch_one(job_id, {**lines[i], "show": show, "aspect": aspect,
+                                      **({"sport": ""} if attempt == 3 else {})}, path)
+            if item:
+                lines[i]["show"], media[i] = show, item
+                _remember(job_dir, i, lines[i], item)
+        todo = list(bad)
+        if not todo:
+            break
+    return media
+
+
+def _remember(job_dir: Path, i: int, line: dict, item: dict) -> None:
+    """Keeps a picture that was made again, so Retry uses it."""
+    record = job_dir / "pictures.json"
+    try:
+        made = json.loads(record.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        made = {}
+    made[str(i)] = {"key": _line_key(line), "item": item}
+    record.write_text(json.dumps(made), encoding="utf-8")
 
 
 def fetch_all(job_id: str, script: dict, job_dir: Path, progress, aspect: str = "9:16") -> list:
