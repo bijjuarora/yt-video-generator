@@ -1,0 +1,63 @@
+{
+ "id": "1798504200",
+ "slot_at": 1798504200.0,
+ "slot": "29 Dec 06:00 IST",
+ "started": 1798503743.1848547,
+ "status": "uploaded",
+ "run": "52399538155",
+ "test": false,
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
+ "stage_at": 1798503780.1602266,
+ "story": "ईशान किशन का विश्व क्रिकेट में डंका! रिजवान को पछाड़ T20I में बनाया महारिकॉर्ड",
+ "story_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPcWV3Z2RUTUhfNzU1Y21TdGtVQ1V6Si1mVWZTR0dYTmtUOWJVODl1YnMzLU5EWTAwcmJsOHBnS2xWZk1YbFBsYndUZ3dHZEFzSXZJeGtrdWZHUEV0ckNkVno4RUJ0X19GS0xaX2VvcEN2c0hVenBqbU40MjVHZU1yMk9HMWpCR0dSRVo4bEYyUWhfS3BQODRfeGZwaThxc3FEclJ0aGVCMTNMTFJ4R3BWemhjNGp4X2lXdGs0V3BTMUo5a1VDaVV5cm5UeUxOMHlRS3FwTGVLRHhIRVBmVmFRSHJaMWNwck5vandiQlZNdG55bjZrVUZzN0d5WVNHY01xOHBQeHdUWjdOTEZMbkt5akhzbXVmUQ?oc=5",
+ "source": "India TV Hindi",
+ "why": "ईशान किशन का विश्व क्रिकेट में नया रिकॉर्ड भारत में सबसे अधिक चर्चा और हाइप बटोर रहा है।",
+ "category": "Cricket",
+ "kind": "news",
+ "job": "144230469d",
+ "render_worker": {
+  "used": false
+ },
+ "title": "Ishan Kishan का T बीस I में नया world record!",
+ "description": "Ishan Kishan ने Sri Lanka के खिलाफ तूफानी batting करके Mohammad Rizwan का सालों पुराना record तोड़ दिया। जानिए कैसे Kishan बने T बीस I के नए king।\n\n#IshanKishan #CricketRecord #TeamIndia\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 44.9,
+ "made": 1798497516.3955796,
+ "video": "/home/runner/work/_temp/data/jobs/144230469d/video.mp4",
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/2TgjIGLLexA",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2188940055052897",
+  "instagram": "https://www.instagram.com/reel/DhgyAaENS7Q/"
+ },
+ "later": [],
+ "scheduled_for": 1798504200.0,
+ "uploaded_at": 1798503852.4396358,
+ "finished": 1798503854.2573316,
+ "metrics": {
+  "machine": "GitHub Actions 1000000208",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 21.5,
+  "cpu_peak_pct": 93.9,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.04,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
+  "gpu": "none",
+  "disk_free_gb": 90.4,
+  "seconds": 74,
+  "steps": []
+ },
+ "logs": [
+  {
+   "time": 1798503854.2567065,
+   "level": "warning",
+   "area": "autopilot",
+   "message": "The 29 Dec 06:00 IST video went online -6 minutes late",
+   "detail": ""
+  }
+ ],
+ "rescue_run": "52415292868",
+ "rescue_started": 1798503780.1602244,
+ "rescued": true
+}

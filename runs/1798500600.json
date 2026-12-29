@@ -1,0 +1,64 @@
+{
+ "id": "1798500600",
+ "slot_at": 1798500600.0,
+ "slot": "29 Dec 05:00 IST",
+ "started": 1798520344.756667,
+ "status": "uploaded",
+ "run": "52389681469",
+ "test": false,
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
+ "stage_at": 1798520373.3675768,
+ "story": "Indian Men's Cricket Team 2026 Report Card: Results, Stats, Top Performers",
+ "story_url": "https://www.msn.com/en-in/news/other/indian-mens-cricket-team-2026-report-card-results-stats-top-performers/ar-AA2ktRG7",
+ "source": "Times Now on MSN",
+ "why": "High interest report card on the Indian Men's Cricket Team with stats and top performers.",
+ "category": "Cricket",
+ "kind": "news",
+ "job": "ddd717b012",
+ "render_worker": {
+  "used": false
+ },
+ "title": "India का दो हज़ार छब्बीस Cricket Report Card: क्या एक Era का end हो गया है?",
+ "description": "क्या Team India बिना senior players के टिक पाएगी? देखिए दो हज़ार छब्बीस का पूरा Report Card और जानिए Shubman Gill का नया record।\n\n#indiancricket #shubmangill #twentytwentyworldcup #teamindia #cricketnews\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 49.2,
+ "made": 1798493773.9084897,
+ "video": "/home/runner/work/_temp/data/jobs/ddd717b012/video.mp4",
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/MFJNknhNAHI",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1121349270899422",
+  "instagram": "https://www.instagram.com/reel/DhhRppigPXu/"
+ },
+ "later": [],
+ "scheduled_for": 1798500600.0,
+ "uploaded_at": 1798520437.6968756,
+ "finished": 1798520439.7062423,
+ "metrics": {
+  "machine": "GitHub Actions 1000000231",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 21.4,
+  "cpu_peak_pct": 91.8,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.03,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.45,
+  "gpu": "none",
+  "disk_free_gb": 90.4,
+  "seconds": 66,
+  "steps": []
+ },
+ "logs": [
+  {
+   "time": 1798520439.7055218,
+   "level": "warning",
+   "area": "autopilot",
+   "message": "The 29 Dec 05:00 IST video went online 331 minutes late",
+   "detail": ""
+  }
+ ],
+ "rescue_run": "52452841866",
+ "rescue_started": 1798520373.367575,
+ "rescued": true,
+ "early": false
+}
