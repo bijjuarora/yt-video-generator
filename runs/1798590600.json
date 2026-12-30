@@ -2,8 +2,8 @@
  "id": "1798590600",
  "slot_at": 1798590600.0,
  "slot": "30 Dec 06:00 IST",
- "started": 1798583508.192419,
- "status": "scheduled",
+ "started": 1798589730.3479526,
+ "status": "rescuing",
  "run": "52627895119",
  "test": false,
  "stage": "Scheduled: YouTube and Facebook go public at 06:00 IST; Instagram is posted at 06:00 IST",
@@ -94,5 +94,6 @@
    "message": "YouTube did not take the thumbnail (403)",
    "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
   }
- ]
+ ],
+ "rescue_run": "52644054702"
 }
