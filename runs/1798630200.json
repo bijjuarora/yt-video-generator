@@ -3,11 +3,11 @@
  "slot_at": 1798630200.0,
  "slot": "30 Dec 17:00 IST",
  "started": 1798623080.2204418,
- "status": "making",
+ "status": "made",
  "run": "52721640738",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798623575.5422342,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798623576.185184,
  "story": "5 Biggest Cricket Controversies In 2026: Bangladesh, Gambhir, Sandpapergate And More",
  "story_url": "https://www.timesnownews.com/sports/cricket/5-biggest-cricket-controversies-in-2026-bangladesh-gambhir-sandpapergate-and-more-article-156740114",
  "source": "Times Now",
@@ -17,5 +17,11 @@
  "job": "5dec872546",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "दो हज़ार छब्बीस Cricket Controversies: Bangladesh Out, Gambhir Angry!",
+ "description": "T-twenty World Cup में Bangladesh का boycott और Gautam Gambhir का गुस्सा! जानिए दो हज़ार छब्बीस के Cricket world की वो stories जो ground के बाहर हुईं।\n\n#Cricketदोहज़ारछब्बीस #GautamGambhir #TtwentyWorldCup #BangladeshCricket\n\nMusic: \"Volatile Reaction\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 53.9,
+ "made": 1798623576.1851683,
+ "video": "/home/runner/work/_temp/data/jobs/5dec872546/video.mp4",
+ "backup": true
 }
