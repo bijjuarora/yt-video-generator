@@ -3,11 +3,11 @@
  "slot_at": 1798635900.0,
  "slot": "30 Dec 18:35 IST",
  "started": 1798630266.502086,
- "status": "making",
+ "status": "made",
  "run": "52740842334",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798630599.9016337,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798630601.6166325,
  "story": "ईशान किशन का विश्व क्रिकेट में डंका! रिजवान को पछाड़ T20I में बनाया महारिकॉर्ड",
  "story_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPcWV3Z2RUTUhfNzU1Y21TdGtVQ1V6Si1mVWZTR0dYTmtUOWJVODl1YnMzLU5EWTAwcmJsOHBnS2xWZk1YbFBsYndUZ3dHZEFzSXZJeGtrdWZHUEV0ckNkVno4RUJ0X19GS0xaX2VvcEN2c0hVenBqbU40MjVHZU1yMk9HMWpCR0dSRVo4bEYyUWhfS3BQODRfeGZwaThxc3FEclJ0aGVCMTNMTFJ4R3BWemhjNGp4X2lXdGs0V3BTMUo5a1VDaVV5cm5UeUxOMHlRS3FwTGVLRHhIRVBmVmFRSHJaMWNwck5vandiQlZNdG55bjZrVUZzN0d5WVNHY01xOHBQeHdUWjdOTEZMbkt5akhzbXVmUdIBmwJBVV95cUxOc3JYMjNFRmYxRzAxMTRVXzd2QzJ5bEUyR1hlY2xZR3ZiYlpET0lxZ2ZYM3JYTTExZEJScHlpTDJkaWhvUTBwM3RfSFFYbmpBYUF3SEFEa1VBWHQ1VTIyTEtQQnAyZVNieGVNc3VwVlJuSVhKdDl6YWt6RG5JZldzN3doMTJWYmM0VXpkT01ZUnAtazZCUlJja1pnNGNFbFlObHVzMmJNUHpWTXBfazBRNkN3MXdNWngzTWJMNFZPQVhlalkxNXRoXy1hdWw2aEM0UWFSXzR3S3RkcnFHRGEwekFvc1lNa0dGbVZ0c1FfWjliWFJPdEFrNE9QeF9PYTB4TTFBUnNRcTRqaklJeGZCMTN6c1dlNEVDejVN?oc=5",
  "source": "India TV Hindi",
@@ -17,5 +17,11 @@
  "job": "77c7ab72bb",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "ईशान किशन का धमाका: तोड़ दिया Mohammad Rizwan का महारिकॉर्ड!",
+ "description": "Sri Lanka के against ईशान किशन ने ऐसी innings खेली कि पूरी world देखती रह गई। रिज़वान का सालों पुराना record अब टूट गया है। देखो ईशान कैसे T-Twenty-I के नए king बने!\n\n#IshanKishan #CricketNews #TTwentyI #TeamIndia #MohammadRizwan\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 38.8,
+ "made": 1798630601.6166208,
+ "video": "/home/runner/work/_temp/data/jobs/77c7ab72bb/video.mp4",
+ "backup": true
 }
