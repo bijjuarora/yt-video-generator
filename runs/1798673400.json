@@ -3,10 +3,10 @@
  "slot_at": 1798673400.0,
  "slot": "31 Dec 05:00 IST",
  "started": 1798672530.570681,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52843932983",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798672562.915666,
  "story": "युजवेंद्र चहल ने रचा इतिहास, टी20 क्रिकेट में 400 विकेट लेने वाले पहले भारतीय बने",
  "story_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQT2loN1Z1LWZnbl9rYTVsbkJKTXZSUHhGMlBFWmctX3Rvdnd3ajlGZ0Z6RU5NMXNxNkw5a1M3bDc1S3NrVjV6RGZocU4xZkpHZEY1QVk0VHlnVUZLQW5fNzE2eGh6WkxhMFppN2xDaDVZYnMzR18wTDF4MksxaW51dmN4RFcwQUNwbE9zZG5jWFlGVU9TNmFlNWRrQjV0SWNtUE5mc09KUXFiS3ZRWnVhUDNlLWlwV3EzdFlCcg?oc=5",
@@ -26,67 +26,38 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/Ja24j2Dxpcs",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/2008109260167153"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2008109260167153",
+  "instagram": "https://www.instagram.com/reel/Dhlz7r2Omnf/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798673400.0,
- "uploaded_at": 1798673400.0,
- "finished": 1798666607.9410477,
+ "uploaded_at": 1798672631.986034,
+ "finished": 1798672634.9364927,
  "metrics": {
-  "machine": "GitHub Actions 1000000403",
+  "machine": "GitHub Actions 1000000411",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 48.4,
-  "cpu_peak_pct": 98.4,
+  "cpu_avg_pct": 18.6,
+  "cpu_peak_pct": 90.3,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 3.43,
-  "app_peak_gb": 0.47,
-  "tools_peak_gb": 0.83,
+  "ram_peak_used_gb": 1.97,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 90.1,
-  "seconds": 334,
-  "steps": [
-   {
-    "name": "Write script",
-    "seconds": 81
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 24
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 18
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 159
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 18
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 24
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 4
-   }
-  ]
+  "disk_free_gb": 90.4,
+  "seconds": 72,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798666602.8819537,
+   "time": 1798672634.9359155,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+   "area": "autopilot",
+   "message": "The 31 Dec 05:00 IST video went online -13 minutes late",
+   "detail": ""
   }
  ],
  "rescue_run": "52860201782",
- "rescue_started": 1798672562.915664
+ "rescue_started": 1798672562.915664,
+ "rescued": true
 }
