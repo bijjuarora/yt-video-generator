@@ -3,11 +3,11 @@
  "slot_at": 1798677000.0,
  "slot": "31 Dec 06:00 IST",
  "started": 1798669882.8398592,
- "status": "making",
+ "status": "made",
  "run": "52853451685",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798670540.1043696,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798670543.0323892,
  "story": "Ravichandran Ashwin wants Jasprit Bumrah to rethink his international cricket priorities",
  "story_url": "https://www.msn.com/en-in/sports/cricket/ravichandran-ashwin-wants-jasprit-bumrah-to-rethink-his-international-cricket-priorities/ar-AA2kCJZ0",
  "source": "NDTV Sports on MSN",
@@ -17,5 +17,11 @@
  "job": "2b700d65a6",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Bumrah को क्यों नहीं मिलनी चाहिए खुद rest चुनने की power?",
+ "description": "Ravichandran Ashwin ने बताया कि क्यों Jasprit Bumrah को अपनी fitness के फैसले खुद नहीं लेने चाहिए और medical team के data पर भरोसा करना चाहिए। जानिए workload management का पूरा सच।\n\n#JaspritBumrah #Ashwin #CricketNews #BorderGavaskarTrophy #TeamIndia\n\nMusic: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 48.0,
+ "made": 1798670543.032373,
+ "video": "/home/runner/work/_temp/data/jobs/2b700d65a6/video.mp4",
+ "backup": true
 }
