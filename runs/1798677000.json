@@ -3,10 +3,10 @@
  "slot_at": 1798677000.0,
  "slot": "31 Dec 06:00 IST",
  "started": 1798669882.8398592,
- "status": "uploading",
+ "status": "scheduled",
  "run": "52853451685",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 06:00 IST; Instagram is posted at 06:00 IST",
  "stage_at": 1798670576.1274076,
  "story": "Ravichandran Ashwin wants Jasprit Bumrah to rethink his international cricket priorities",
  "story_url": "https://www.msn.com/en-in/sports/cricket/ravichandran-ashwin-wants-jasprit-bumrah-to-rethink-his-international-cricket-priorities/ar-AA2kCJZ0",
@@ -23,5 +23,79 @@
  "seconds": 48.0,
  "made": 1798670543.032373,
  "video": "/home/runner/work/_temp/data/jobs/2b700d65a6/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/zPsD-f4vhDM",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/982841418099989"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798677000.0,
+ "uploaded_at": 1798677000.0,
+ "finished": 1798670585.117066,
+ "metrics": {
+  "machine": "GitHub Actions 1000000408",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 25.9,
+  "cpu_peak_pct": 98.8,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.72,
+  "app_peak_gb": 0.59,
+  "tools_peak_gb": 0.84,
+  "gpu": "none",
+  "disk_free_gb": 89.8,
+  "seconds": 702,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 3
+   },
+   {
+    "name": "Write script",
+    "seconds": 360
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 99
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 15
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 174
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 12
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 24
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 9
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798670575.9640524,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (403)",
+   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+  },
+  {
+   "time": 1798670118.5330088,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "detail": ""
+  }
+ ]
 }
