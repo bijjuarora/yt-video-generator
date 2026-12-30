@@ -7,5 +7,11 @@
  "run": "52853451685",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798669882.8412414
+ "stage_at": 1798669882.8412414,
+ "story": "Ravichandran Ashwin wants Jasprit Bumrah to rethink his international cricket priorities",
+ "story_url": "https://www.msn.com/en-in/sports/cricket/ravichandran-ashwin-wants-jasprit-bumrah-to-rethink-his-international-cricket-priorities/ar-AA2kCJZ0",
+ "source": "NDTV Sports on MSN",
+ "why": "Jasprit Bumrah's priorities statement by Ravichandran Ashwin is currently the most engaging topic for Indian cricket fans.",
+ "category": "Cricket",
+ "kind": "news"
 }
