@@ -3,10 +3,10 @@
  "slot_at": 1798635900.0,
  "slot": "30 Dec 18:35 IST",
  "started": 1798635658.8755646,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52740842334",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798635699.659243,
  "story": "ईशान किशन का विश्व क्रिकेट में डंका! रिजवान को पछाड़ T20I में बनाया महारिकॉर्ड",
  "story_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPcWV3Z2RUTUhfNzU1Y21TdGtVQ1V6Si1mVWZTR0dYTmtUOWJVODl1YnMzLU5EWTAwcmJsOHBnS2xWZk1YbFBsYndUZ3dHZEFzSXZJeGtrdWZHUEV0ckNkVno4RUJ0X19GS0xaX2VvcEN2c0hVenBqbU40MjVHZU1yMk9HMWpCR0dSRVo4bEYyUWhfS3BQODRfeGZwaThxc3FEclJ0aGVCMTNMTFJ4R3BWemhjNGp4X2lXdGs0V3BTMUo5a1VDaVV5cm5UeUxOMHlRS3FwTGVLRHhIRVBmVmFRSHJaMWNwck5vandiQlZNdG55bjZrVUZzN0d5WVNHY01xOHBQeHdUWjdOTEZMbkt5akhzbXVmUdIBmwJBVV95cUxOc3JYMjNFRmYxRzAxMTRVXzd2QzJ5bEUyR1hlY2xZR3ZiYlpET0lxZ2ZYM3JYTTExZEJScHlpTDJkaWhvUTBwM3RfSFFYbmpBYUF3SEFEa1VBWHQ1VTIyTEtQQnAyZVNieGVNc3VwVlJuSVhKdDl6YWt6RG5JZldzN3doMTJWYmM0VXpkT01ZUnAtazZCUlJja1pnNGNFbFlObHVzMmJNUHpWTXBfazBRNkN3MXdNWngzTWJMNFZPQVhlalkxNXRoXy1hdWw2aEM0UWFSXzR3S3RkcnFHRGEwekFvc1lNa0dGbVZ0c1FfWjliWFJPdEFrNE9QeF9PYTB4TTFBUnNRcTRqaklJeGZCMTN6c1dlNEVDejVN?oc=5",
@@ -26,81 +26,38 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/dPv1FZH0uAM",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/2453800575428573"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2453800575428573",
+  "instagram": "https://www.instagram.com/reel/DhktncvNuLM/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798635900.0,
- "uploaded_at": 1798635900.0,
- "finished": 1798630643.120724,
+ "uploaded_at": 1798635762.3376992,
+ "finished": 1798635764.267741,
  "metrics": {
-  "machine": "GitHub Actions 1000000360",
+  "machine": "GitHub Actions 1000000366",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 23.1,
+  "cpu_avg_pct": 20.8,
   "cpu_peak_pct": 92.4,
-  "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.88,
-  "app_peak_gb": 0.23,
-  "tools_peak_gb": 0.85,
+  "ram_total_gb": 15.33,
+  "ram_peak_used_gb": 1.99,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 90.1,
-  "seconds": 377,
-  "steps": [
-   {
-    "name": "Write script",
-    "seconds": 171
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 27
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 39
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 90
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 24
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 15
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 4
-   }
-  ]
+  "disk_free_gb": 94.2,
+  "seconds": 65,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798630636.6440523,
+   "time": 1798635764.267322,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
-  },
-  {
-   "time": 1798630454.898702,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
-   "detail": ""
-  },
-  {
-   "time": 1798630268.4627063,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "area": "autopilot",
+   "message": "The 30 Dec 18:35 IST video went online -2 minutes late",
    "detail": ""
   }
  ],
  "rescue_run": "52755207291",
- "rescue_started": 1798635699.659241
+ "rescue_started": 1798635699.659241,
+ "rescued": true
 }
