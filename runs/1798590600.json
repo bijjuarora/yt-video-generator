@@ -3,10 +3,10 @@
  "slot_at": 1798590600.0,
  "slot": "30 Dec 06:00 IST",
  "started": 1798589730.3479526,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52627895119",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798589758.523721,
  "story": "न्यूजीलैंड के खिलाफ सिडनी टेस्ट होगा स्टीव स्मिथ का आखिरी मैच! संन्यास की खबरों ने बढ़ाई ऑस्ट्रेलिया की टेंशन",
  "story_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYXZZX2tLMzZnZFJqZzNvcnhKVWlzdl9kYnFlSllsX3JVbWJWRVJLM1g0RWdUWEhQX1NZekc4dEdFQmlIcGZwUHA5RS1TMVZOcU1YV3ZlMUNZd2llY0hLWWtRc2l3dG9sclpKWm1RbFNmTFNSLVVpNVdqVVhfUTVJN0JDX1Rtb0FPaDVGT2diMnljZUxGcmMtanRsMWZHaHFZQVQ1NFpGTHJzbk5GWEFFUGFQSVFUSFHSAcQBQVVfeXFMT3BsS1hEcVRSdUo4WVhYZ1FaaGxCTmVicGE0V25DZXNpU3pEckhmaVMwTnFIOHpfdkFqZ09HdEJZaFhQLTktU3VCZVVnNkM0dXgyZTZHanc2UklTTjFaR0xEdTVqNUtyTV8zR0k1eTVMN1EtczMycUlpekZ1cHhtNW1XV3BLdXJiU0ZWa2s5TlRFdFVnZTFUVlRjSzRVTWVYdTZLSm5jZWR6UTRZalJSRW5lakZNdWt5a0tvTjlVMzQ2cmd6OA?oc=5",
@@ -26,75 +26,38 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/CLWLKmA7zNw",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/2620408665052561"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2620408665052561",
+  "instagram": "https://www.instagram.com/reel/DhjV_OuBans/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798590600.0,
- "uploaded_at": 1798590600.0,
- "finished": 1798583756.444061,
+ "uploaded_at": 1798589818.8409257,
+ "finished": 1798589820.6354964,
  "metrics": {
-  "machine": "GitHub Actions 1000000306",
+  "machine": "GitHub Actions 1000000313",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 40.1,
-  "cpu_peak_pct": 93.5,
-  "ram_total_gb": 15.33,
-  "ram_peak_used_gb": 3.41,
-  "app_peak_gb": 0.49,
-  "tools_peak_gb": 0.89,
+  "cpu_avg_pct": 19.2,
+  "cpu_peak_pct": 90.3,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.08,
+  "app_peak_gb": 0.09,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 93.9,
-  "seconds": 248,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 69
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 9
-   },
-   {
-    "name": "Place news photos",
-    "seconds": 6
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 27
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 99
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 9
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 15
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 5
-   }
-  ]
+  "disk_free_gb": 90.4,
+  "seconds": 62,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798583751.1083543,
+   "time": 1798589820.634895,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+   "area": "autopilot",
+   "message": "The 30 Dec 06:00 IST video went online -13 minutes late",
+   "detail": ""
   }
  ],
  "rescue_run": "52644054702",
- "rescue_started": 1798589758.523719
+ "rescue_started": 1798589758.523719,
+ "rescued": true
 }
