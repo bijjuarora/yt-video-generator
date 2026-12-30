@@ -7,11 +7,15 @@
  "run": "52721640738",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798623080.2213037,
+ "stage_at": 1798623107.2253454,
  "story": "5 Biggest Cricket Controversies In 2026: Bangladesh, Gambhir, Sandpapergate And More",
  "story_url": "https://www.timesnownews.com/sports/cricket/5-biggest-cricket-controversies-in-2026-bangladesh-gambhir-sandpapergate-and-more-article-156740114",
  "source": "Times Now",
  "why": "controversy list draws high interest",
  "category": "Cricket",
- "kind": "news"
+ "kind": "news",
+ "job": "5dec872546",
+ "render_worker": {
+  "used": false
+ }
 }
