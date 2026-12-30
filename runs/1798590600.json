@@ -6,8 +6,8 @@
  "status": "rescuing",
  "run": "52627895119",
  "test": false,
- "stage": "Scheduled: YouTube and Facebook go public at 06:00 IST; Instagram is posted at 06:00 IST",
- "stage_at": 1798583751.3223035,
+ "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage_at": 1798589758.523721,
  "story": "न्यूजीलैंड के खिलाफ सिडनी टेस्ट होगा स्टीव स्मिथ का आखिरी मैच! संन्यास की खबरों ने बढ़ाई ऑस्ट्रेलिया की टेंशन",
  "story_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYXZZX2tLMzZnZFJqZzNvcnhKVWlzdl9kYnFlSllsX3JVbWJWRVJLM1g0RWdUWEhQX1NZekc4dEdFQmlIcGZwUHA5RS1TMVZOcU1YV3ZlMUNZd2llY0hLWWtRc2l3dG9sclpKWm1RbFNmTFNSLVVpNVdqVVhfUTVJN0JDX1Rtb0FPaDVGT2diMnljZUxGcmMtanRsMWZHaHFZQVQ1NFpGTHJzbk5GWEFFUGFQSVFUSFHSAcQBQVVfeXFMT3BsS1hEcVRSdUo4WVhYZ1FaaGxCTmVicGE0V25DZXNpU3pEckhmaVMwTnFIOHpfdkFqZ09HdEJZaFhQLTktU3VCZVVnNkM0dXgyZTZHanc2UklTTjFaR0xEdTVqNUtyTV8zR0k1eTVMN1EtczMycUlpekZ1cHhtNW1XV3BLdXJiU0ZWa2s5TlRFdFVnZTFUVlRjSzRVTWVYdTZLSm5jZWR6UTRZalJSRW5lakZNdWt5a0tvTjlVMzQ2cmd6OA?oc=5",
  "source": "Navbharat Live",
@@ -95,5 +95,6 @@
    "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
   }
  ],
- "rescue_run": "52644054702"
+ "rescue_run": "52644054702",
+ "rescue_started": 1798589758.523719
 }
