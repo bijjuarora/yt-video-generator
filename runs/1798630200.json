@@ -3,10 +3,10 @@
  "slot_at": 1798630200.0,
  "slot": "30 Dec 17:00 IST",
  "started": 1798623080.2204418,
- "status": "uploading",
+ "status": "scheduled",
  "run": "52721640738",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 17:00 IST; Instagram is posted at 17:00 IST",
  "stage_at": 1798623605.5769446,
  "story": "5 Biggest Cricket Controversies In 2026: Bangladesh, Gambhir, Sandpapergate And More",
  "story_url": "https://www.timesnownews.com/sports/cricket/5-biggest-cricket-controversies-in-2026-bangladesh-gambhir-sandpapergate-and-more-article-156740114",
@@ -23,5 +23,104 @@
  "seconds": 53.9,
  "made": 1798623576.1851683,
  "video": "/home/runner/work/_temp/data/jobs/5dec872546/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/nR7-1K3B8eI",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2341879416380427"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798630200.0,
+ "uploaded_at": 1798630200.0,
+ "finished": 1798623607.3185172,
+ "metrics": {
+  "machine": "GitHub Actions 1000000352",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 28.7,
+  "cpu_peak_pct": 96.0,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 3.3,
+  "app_peak_gb": 0.62,
+  "tools_peak_gb": 0.84,
+  "gpu": "none",
+  "disk_free_gb": 90.1,
+  "seconds": 527,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 3
+   },
+   {
+    "name": "Write script",
+    "seconds": 273
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 9
+   },
+   {
+    "name": "Place news photos",
+    "seconds": 6
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 15
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 162
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 6
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 24
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 2
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798623603.3300352,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (403)",
+   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+  },
+  {
+   "time": 1798623395.714263,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "detail": ""
+  },
+  {
+   "time": 1798623307.9687793,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "detail": ""
+  },
+  {
+   "time": 1798623102.1972675,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.1-flash-lite did not answer (no answer); using another model",
+   "detail": ""
+  },
+  {
+   "time": 1798623082.136269,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "detail": ""
+  }
+ ]
 }
