@@ -2,8 +2,8 @@
  "id": "1798630200",
  "slot_at": 1798630200.0,
  "slot": "30 Dec 17:00 IST",
- "started": 1798623080.2204418,
- "status": "scheduled",
+ "started": 1798629331.61896,
+ "status": "rescuing",
  "run": "52721640738",
  "test": false,
  "stage": "Scheduled: YouTube and Facebook go public at 17:00 IST; Instagram is posted at 17:00 IST",
@@ -122,5 +122,6 @@
    "message": "gemini-3.5-flash-lite did not answer (503); using another model",
    "detail": ""
   }
- ]
+ ],
+ "rescue_run": "52738456010"
 }
