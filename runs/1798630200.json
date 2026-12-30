@@ -3,10 +3,10 @@
  "slot_at": 1798630200.0,
  "slot": "30 Dec 17:00 IST",
  "started": 1798629331.61896,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52721640738",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook",
  "stage_at": 1798629367.1727037,
  "story": "5 Biggest Cricket Controversies In 2026: Bangladesh, Gambhir, Sandpapergate And More",
  "story_url": "https://www.timesnownews.com/sports/cricket/5-biggest-cricket-controversies-in-2026-bangladesh-gambhir-sandpapergate-and-more-article-156740114",
@@ -32,97 +32,55 @@
   "instagram"
  ],
  "scheduled_for": 1798630200.0,
- "uploaded_at": 1798630200.0,
- "finished": 1798623607.3185172,
+ "uploaded_at": 1798629722.593076,
+ "finished": 1798629722.5935915,
  "metrics": {
-  "machine": "GitHub Actions 1000000352",
+  "machine": "GitHub Actions 1000000359",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 28.7,
-  "cpu_peak_pct": 96.0,
+  "cpu_avg_pct": 5.4,
+  "cpu_peak_pct": 93.2,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 3.3,
-  "app_peak_gb": 0.62,
-  "tools_peak_gb": 0.84,
+  "ram_peak_used_gb": 1.85,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 90.1,
-  "seconds": 527,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 273
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 9
-   },
-   {
-    "name": "Place news photos",
-    "seconds": 6
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 15
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 162
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 6
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 24
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 2
-   }
-  ]
+  "disk_free_gb": 90.4,
+  "seconds": 355,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798623603.3300352,
+   "time": 1798629722.5930922,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+   "area": "autopilot",
+   "message": "The 30 Dec 17:00 IST video went online -8 minutes late",
+   "detail": "Instagram: Instagram did not receive the video: Request processing failed"
   },
   {
-   "time": 1798623395.714263,
+   "time": 1798629722.586112,
+   "level": "error",
+   "area": "upload instagram",
+   "message": "Instagram did not receive the video: Request processing failed",
+   "detail": "Traceback (most recent call last):\n  File \"~/work/yt-video-generator/yt-video-generator/factory/pipeline.py\", line 498, in publish\n    result = {\"url\": social.upload_instagram(job_dir / \"video.mp4\", job[\"title\"],\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/work/yt-video-generator/yt-video-generator/factory/social.py\", line 515, in upload_instagram\n    _upload_ig_chunks(box[\"uri\"], token, ready, cancel_check=cancel_check, on_progress=on_progress)\n  File \"~/work/yt-video-generator/yt-video-generator/factory/social.py\", line 365, in _upload_ig_chunks\n    _send(\"POST\", uri, \"Instagram did not receive the video\", timeout=900,\n  File \"~/work/yt-video-generator/yt-video-generator/factory/social.py\", line 69, in _send\n    raise RuntimeError(f\"{what}: {detail}\")\nRuntimeError: Instagram did not receive the video: Request processing failed\n"
+  },
+  {
+   "time": 1798629525.2056859,
    "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "area": "upload instagram",
+   "message": "Upload try 2 failed, trying again: Instagram did not receive the video: {\"success\":false,\"error\":{\"message\":\"The ig container is not in the status to upload a video\"}}",
    "detail": ""
   },
   {
-   "time": 1798623307.9687793,
+   "time": 1798629452.6850345,
    "level": "warning",
-   "area": "gemini",
-   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
-   "detail": ""
-  },
-  {
-   "time": 1798623102.1972675,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.1-flash-lite did not answer (no answer); using another model",
-   "detail": ""
-  },
-  {
-   "time": 1798623082.136269,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "area": "upload instagram",
+   "message": "Upload try 1 failed, trying again: Instagram did not receive the video: {\"success\":false,\"error\":{\"message\":\"The ig container is not in the status to upload a video\"}}",
    "detail": ""
   }
  ],
  "rescue_run": "52738456010",
- "rescue_started": 1798629367.1727018
+ "rescue_started": 1798629367.1727018,
+ "rescued": true,
+ "error": "Instagram: Instagram did not receive the video: Request processing failed"
 }
