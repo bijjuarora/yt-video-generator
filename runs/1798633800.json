@@ -3,10 +3,10 @@
  "slot_at": 1798633800.0,
  "slot": "30 Dec 18:00 IST",
  "started": 1798632942.8342621,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52731273266",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798632988.1566167,
  "story": "भारत के लिए ऐतिहासिक होगा आज का मुकाबला, इंग्लैंड और ऑस्ट्रेलिया के बाद ऐसा करने वाली तीसरी टीम बनेगी",
  "story_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNV3M5bnFpc1JrN19zbG5uX0pLZEJkcDlwLXUxUjRhQkRrYlVHYWlJcnJXNkVqU3VnMzd4X1JuUTgwYUQ3Q3ZoQXFNeVdGak1MUVdlcEcwLTdHX09VcWw4bXh0dVNYOGRkT0xWbUxqVmVsTy1Lb2Ria19HbDIybVAzdzgzQ2dxbHRBblhkamJpejhuTTFHYkxhN0p0dlJxM1pmUldBS2htaUJOeW9RMTAzMVZqZElKaU5IYW5aX1pCOU9NV0duRFhjRzA1UkVQeTh0bzZMTm5hdXVfMEI4OGdnMldhSDVxQ29x0gHuAUFVX3lxTE1oUmZ4dzZQWHZVNGkxZFBjcm53OWltMlFnSzFWUmxRQzMydjAzSjN2RHJNUkJSSW90Qm56T1NxSlJvRW1xX29qcFZLTTM1V3ZjWFpjVmNwNGJscnk1UlItOTRWa3ZNenBHTmdMbjVPUy1xbDRrWlJxSXBBQXZSM0ZZVk9lXzZySnY4akhBdk4tUVppQWY3bTFYUmpxVW1UYUcySGtRbDBseTVWVE5KcGF2ODNTRnJONHpvZnk3YjQ0cUpFYnJkdTBEY2NZcG04N29oU0tjS3Q3Zl94TWRZYkVrbFdILTIxZzZlWVhGa2c?oc=5",
@@ -26,71 +26,38 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/ilQ4OWwFKgE",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/2430946144345716"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2430946144345716",
+  "instagram": "https://www.instagram.com/reel/DhkodB4Oj93/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798633800.0,
- "uploaded_at": 1798633800.0,
- "finished": 1798627171.6909113,
+ "uploaded_at": 1798633058.5368118,
+ "finished": 1798633060.5672884,
  "metrics": {
-  "machine": "GitHub Actions 1000000356",
+  "machine": "GitHub Actions 1000000363",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 47.3,
-  "cpu_peak_pct": 97.2,
-  "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.91,
-  "app_peak_gb": 0.62,
-  "tools_peak_gb": 0.87,
+  "cpu_avg_pct": 23.6,
+  "cpu_peak_pct": 94.3,
+  "ram_total_gb": 15.33,
+  "ram_peak_used_gb": 1.92,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 90.1,
-  "seconds": 427,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 117
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 12
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 15
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 216
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 24
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 30
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 4
-   }
-  ]
+  "disk_free_gb": 94.2,
+  "seconds": 72,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798627166.1516943,
+   "time": 1798633060.566797,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+   "area": "autopilot",
+   "message": "The 30 Dec 18:00 IST video went online -12 minutes late",
+   "detail": ""
   }
  ],
  "rescue_run": "52747891110",
- "rescue_started": 1798632988.156615
+ "rescue_started": 1798632988.156615,
+ "rescued": true
 }
