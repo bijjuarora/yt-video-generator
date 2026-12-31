@@ -3,10 +3,10 @@
  "slot_at": 1798720200.0,
  "slot": "31 Dec 18:00 IST",
  "started": 1798713071.6874897,
- "status": "uploading",
+ "status": "scheduled",
  "run": "52948405952",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 18:00 IST; Instagram is posted at 18:00 IST",
  "stage_at": 1798713594.1735644,
  "story": "\"No one owns Indian cricket\": BCCI selectors sent blunt message on ignored Yashasvi Jaiswal by India great",
  "story_url": "https://www.msn.com/en-in/sports/cricket/no-one-owns-indian-cricket-bcci-selectors-sent-blunt-message-on-ignored-yashasvi-jaiswal-by-india-great/ar-AA2kETGu",
@@ -23,5 +23,75 @@
  "seconds": 39.6,
  "made": 1798713570.1632276,
  "video": "/home/runner/work/_temp/data/jobs/b827f9d98b/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/Hok3zHrfxYE",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1726101185534720"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798720200.0,
+ "uploaded_at": 1798720200.0,
+ "finished": 1798713597.1497746,
+ "metrics": {
+  "machine": "GitHub Actions 1000000457",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 22.5,
+  "cpu_peak_pct": 97.1,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.78,
+  "app_peak_gb": 0.4,
+  "tools_peak_gb": 0.86,
+  "gpu": "none",
+  "disk_free_gb": 90.1,
+  "seconds": 525,
+  "steps": [
+   {
+    "name": "Write script",
+    "seconds": 342
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 12
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 18
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 117
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 9
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 18
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 3
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798713593.1307437,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (403)",
+   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+  },
+  {
+   "time": 1798713336.0978243,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "detail": ""
+  }
+ ]
 }
