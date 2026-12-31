@@ -3,11 +3,11 @@
  "slot_at": 1798722300.0,
  "slot": "31 Dec 18:35 IST",
  "started": 1798716670.4275033,
- "status": "making",
+ "status": "made",
  "run": "52956700133",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798717045.6084638,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798717046.2599976,
  "story": "ODI Cricket 2026: वनडे में गिल का राज, रनों की रेस में रोहित और कोहली को छोड़ा पीछे",
  "story_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaC1pQnR6V0ZzZTlSZ0dKLTZPQ01xZDlZcGlEdXpLc09iYnFxZEQ0YjVhRzViTGEtLWVnaDJxSXRKaE54ZVBfejY0SVRLOWFZenRmTVdYT3EtQzd5d1ZHeUlXcVhzTFBWT21OMVdFYU9PR1V1TUhxSHIwcmlrU29OWHhoY0FwMlUwNE04eVlmS3fSAZ4BQVVfeXFMT2ZMUkQ0T2Q3NXowOWhKdTFFQ1g0U2x2UWU1Nkd4eUtHTS0xSXlDY2x3aTlyRmd1VDlxQjR0Z29yQ1pRMWFfUGp6ajNVUXVZdFpETGh4YzNnVFgwMUFRNTgtRGlZU2pFOXFoZ0tqSE83RlhqMmZjNEhZSjlxNkdzc0JtZE1tUDF4bzlIR0I5VFN2bnM4Wk9ZV2E4X29Sd2c?oc=5",
  "source": "Navbharat Live",
@@ -17,5 +17,11 @@
  "job": "b9dfe0a8fc",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "दो हज़ार छब्बीस में Gill का राज: दिग्गजों को छोड़ा पीछे!",
+ "description": "दो हज़ार छब्बीस में Shubman Gill ने Cricket की दुनिया में तहलका मचा दिया। जानिए कैसे उन्होंने Rohit और Kohli को पीछे छोड़कर बादशाहत हासिल की।\n\n#ShubmanGill #Cricket दो हज़ार छब्बीस #TeamIndia #ViratKohli #RohitSharma\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 42.0,
+ "made": 1798717046.259985,
+ "video": "/home/runner/work/_temp/data/jobs/b9dfe0a8fc/video.mp4",
+ "backup": true
 }
