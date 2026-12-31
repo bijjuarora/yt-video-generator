@@ -7,11 +7,15 @@
  "run": "53048777685",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798756274.1492987,
+ "stage_at": 1798756280.1511106,
  "story": "Exclusive: 'टीम को जरुरत है तो बुला लें', राजनीति में उतरे तेज गेंदबाज मोहम्‍मद शमी ने अपने भविष्‍य पर दिया अहम अपडेट - mohammed shami opens up on his future in cricket after join rld ahead of up election 2027",
  "story_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOS2NJTTdNSGg0aVV2R0Q2MXNrcnF4TXZYZkYtdDRzdnEwX3c5QzBacGNwbXFhVjBaYUM4MXBVQU5TS1UtWC1NRWdLOFZOcDJ6Ty1jMnNMOXBlcnlzQ2hXdkVPa3Z5RnJEdnJjcDI3RlhSVVhxellpN0NiZTVLZnlmdEFwS2xHRzdwQWRNa1RSbkY2RnlEcFpQM2s0UW9pQ21tbjlDb19CUFlLTDlyQXBQS0ZFQU92RDRyNEdUNm1Jc3MwZFl5N2F5aTBCdDVaQkNTNHBJcWw0SXZOZXFH?oc=5",
  "source": "Jagran",
  "why": "Mohammed Shami's major announcement about joining politics and his explosive comments on retirement generate high audience curiosity.",
  "category": "Cricket",
- "kind": "news"
+ "kind": "news",
+ "job": "6b8d5480c7",
+ "render_worker": {
+  "used": false
+ }
 }
