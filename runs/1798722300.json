@@ -6,8 +6,8 @@
  "status": "rescuing",
  "run": "52956700133",
  "test": false,
- "stage": "Scheduled: YouTube and Facebook go public at 18:35 IST; Instagram is posted at 18:35 IST",
- "stage_at": 1798717081.6353285,
+ "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage_at": 1798722081.1864774,
  "story": "ODI Cricket 2026: वनडे में गिल का राज, रनों की रेस में रोहित और कोहली को छोड़ा पीछे",
  "story_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaC1pQnR6V0ZzZTlSZ0dKLTZPQ01xZDlZcGlEdXpLc09iYnFxZEQ0YjVhRzViTGEtLWVnaDJxSXRKaE54ZVBfejY0SVRLOWFZenRmTVdYT3EtQzd5d1ZHeUlXcVhzTFBWT21OMVdFYU9PR1V1TUhxSHIwcmlrU29OWHhoY0FwMlUwNE04eVlmS3fSAZ4BQVVfeXFMT2ZMUkQ0T2Q3NXowOWhKdTFFQ1g0U2x2UWU1Nkd4eUtHTS0xSXlDY2x3aTlyRmd1VDlxQjR0Z29yQ1pRMWFfUGp6ajNVUXVZdFpETGh4YzNnVFgwMUFRNTgtRGlZU2pFOXFoZ0tqSE83RlhqMmZjNEhZSjlxNkdzc0JtZE1tUDF4bzlIR0I5VFN2bnM4Wk9ZV2E4X29Sd2c?oc=5",
  "source": "Navbharat Live",
@@ -101,5 +101,6 @@
    "detail": ""
   }
  ],
- "rescue_run": "52969146271"
+ "rescue_run": "52969146271",
+ "rescue_started": 1798722081.1864755
 }
