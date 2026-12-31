@@ -3,11 +3,11 @@
  "slot_at": 1798716600.0,
  "slot": "31 Dec 17:00 IST",
  "started": 1798709469.2101824,
- "status": "making",
+ "status": "made",
  "run": "52940038024",
  "test": false,
- "stage": "Rendering the video (GitHub)",
- "stage_at": 1798710090.3879209,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798710210.2070925,
  "story": "2027 में कब और किस टीम से भिड़ेगा भारत? रोहित-विराट को खूब एक्शन में देख पाएंगे फैंस, जानें पूरा शेड्यूल - india mens cricket team full schedule for 2027 zimbabwe australia world cup rohit sharma virat kohli",
  "story_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYU45cHdfZWlJak1IS3BLT29wTVZ4bWlZRmZrbUtqdDgzV1paN3VHSmJrLTZoZGxiUGpOVVdUbXRIYnBlTkhpdWxTYVZNMlBTOFk3QmgwZ2IyMzFUTXNGV3pmemdNX3BxS2dubXBBanBsQTlWU3pBaWJsNEo1cThKeGlCa0I1ZHBHQlh3ZnJOaklqRDE5MEFxTGJwQl9ETU9OUGZ5SFR0Y3dyTlNrQjRTZjJBZXdsM21qTlZBaEVtWXd3RTkyNGl2cmpaVUtHTUFRcTdtakZoOGRYS241MFVFSlpjcE4wOVFjTVhJ?oc=5",
  "source": "Jagran",
@@ -17,5 +17,11 @@
  "job": "e08fe0426c",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "दो हज़ार सत्ताईस में Team India का पूरा Schedule!",
+ "description": "दो हज़ार सत्ताईस में Team India के लिए सब कुछ दांव पर है। जानिए Rohit Sharma और Virat Kohli का पूरा Schedule और World Cup का सफर। #TeamIndia #Cricket #WorldCup दो हज़ार सत्ताईस #RohitSharma #ViratKohli\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 50.7,
+ "made": 1798710210.2070792,
+ "video": "/home/runner/work/_temp/data/jobs/e08fe0426c/video.mp4",
+ "backup": true
 }
