@@ -3,10 +3,10 @@
  "slot_at": 1798722300.0,
  "slot": "31 Dec 18:35 IST",
  "started": 1798722046.3955805,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "52956700133",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798722081.1864774,
  "story": "ODI Cricket 2026: वनडे में गिल का राज, रनों की रेस में रोहित और कोहली को छोड़ा पीछे",
  "story_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaC1pQnR6V0ZzZTlSZ0dKLTZPQ01xZDlZcGlEdXpLc09iYnFxZEQ0YjVhRzViTGEtLWVnaDJxSXRKaE54ZVBfejY0SVRLOWFZenRmTVdYT3EtQzd5d1ZHeUlXcVhzTFBWT21OMVdFYU9PR1V1TUhxSHIwcmlrU29OWHhoY0FwMlUwNE04eVlmS3fSAZ4BQVVfeXFMT2ZMUkQ0T2Q3NXowOWhKdTFFQ1g0U2x2UWU1Nkd4eUtHTS0xSXlDY2x3aTlyRmd1VDlxQjR0Z29yQ1pRMWFfUGp6ajNVUXVZdFpETGh4YzNnVFgwMUFRNTgtRGlZU2pFOXFoZ0tqSE83RlhqMmZjNEhZSjlxNkdzc0JtZE1tUDF4bzlIR0I5VFN2bnM4Wk9ZV2E4X29Sd2c?oc=5",
@@ -26,81 +26,45 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/fEPmwgffhHw",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/1588621221006899"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1588621221006899",
+  "instagram": "https://www.instagram.com/reel/DhnSu8su_6k/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798722300.0,
- "uploaded_at": 1798722300.0,
- "finished": 1798717086.9430745,
+ "uploaded_at": 1798722330.1941414,
+ "finished": 1798722332.2020202,
  "metrics": {
-  "machine": "GitHub Actions 1000000462",
+  "machine": "GitHub Actions 1000000468",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 25.7,
-  "cpu_peak_pct": 97.9,
+  "cpu_avg_pct": 8.3,
+  "cpu_peak_pct": 95.0,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.85,
-  "app_peak_gb": 0.43,
-  "tools_peak_gb": 0.85,
+  "ram_peak_used_gb": 1.57,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.43,
   "gpu": "none",
   "disk_free_gb": 90.1,
-  "seconds": 417,
-  "steps": [
-   {
-    "name": "Write script",
-    "seconds": 222
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 9
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 24
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 111
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 21
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 15
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 5
-   }
-  ]
+  "seconds": 251,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798717081.5901608,
+   "time": 1798722332.2013757,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
-  },
-  {
-   "time": 1798716890.683453,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "area": "autopilot",
+   "message": "The 31 Dec 18:35 IST video went online 1 minutes late",
    "detail": ""
   },
   {
-   "time": 1798716828.9025273,
+   "time": 1798722273.9343207,
    "level": "warning",
-   "area": "gemini",
-   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "area": "upload instagram",
+   "message": "Upload try 1 failed, trying again: Instagram did not receive the video: Request processing failed",
    "detail": ""
   }
  ],
  "rescue_run": "52969146271",
- "rescue_started": 1798722081.1864755
+ "rescue_started": 1798722081.1864755,
+ "rescued": true
 }
