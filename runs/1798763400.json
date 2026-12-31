@@ -3,11 +3,11 @@
  "slot_at": 1798763400.0,
  "slot": "01 Jan 06:00 IST",
  "started": 1798756274.1477046,
- "status": "making",
+ "status": "made",
  "run": "53048777685",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798756559.3109877,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798756561.7061093,
  "story": "Exclusive: 'टीम को जरुरत है तो बुला लें', राजनीति में उतरे तेज गेंदबाज मोहम्‍मद शमी ने अपने भविष्‍य पर दिया अहम अपडेट - mohammed shami opens up on his future in cricket after join rld ahead of up election 2027",
  "story_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOS2NJTTdNSGg0aVV2R0Q2MXNrcnF4TXZYZkYtdDRzdnEwX3c5QzBacGNwbXFhVjBaYUM4MXBVQU5TS1UtWC1NRWdLOFZOcDJ6Ty1jMnNMOXBlcnlzQ2hXdkVPa3Z5RnJEdnJjcDI3RlhSVVhxellpN0NiZTVLZnlmdEFwS2xHRzdwQWRNa1RSbkY2RnlEcFpQM2s0UW9pQ21tbjlDb19CUFlLTDlyQXBQS0ZFQU92RDRyNEdUNm1Jc3MwZFl5N2F5aTBCdDVaQkNTNHBJcWw0SXZOZXFH?oc=5",
  "source": "Jagran",
@@ -17,5 +17,11 @@
  "job": "6b8d5480c7",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Mohammed Shami का Cricket Career ख़त्म? जानिए सच",
+ "description": "RLD join करने के बाद क्या Mohammed Shami अब कभी cricket नहीं खेलेंगे? अपने ताज़ा interview में शमी ने future को लेकर क्या साफ़ किया, जानिए इस video में।\n\n#MohammedShami #CricketNews #TeamIndia #RLD\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 32.2,
+ "made": 1798756561.706084,
+ "video": "/home/runner/work/_temp/data/jobs/6b8d5480c7/video.mp4",
+ "backup": true
 }
