@@ -3,11 +3,11 @@
  "slot_at": 1798759800.0,
  "slot": "01 Jan 05:00 IST",
  "started": 1798752669.1491354,
- "status": "making",
+ "status": "made",
  "run": "53041429191",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798752987.3271196,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798752989.3725896,
  "story": "India's men's and women's cricket teams qualify for 2028 Los Angeles Olympics",
  "story_url": "https://www.msn.com/en-in/sports/cricket/india-s-men-s-and-women-s-cricket-teams-qualify-for-2028-los-angeles-olympics/ar-AA2kGAUj",
  "source": "Hindustan Times on MSN",
@@ -17,5 +17,11 @@
  "job": "8257ca4704",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "India ने LA दो हज़ार अट्ठाईस Olympics के लिए direct qualify कर लिया है!",
+ "description": "Team India की men's और women's दोनों teams ने LA दो हज़ार अट्ठाईस Olympics का ticket पक्का कर लिया है। जानिए Pakistan और New Zealand क्यों direct qualify नहीं कर पाए। #Cricket #TeamIndia #Olympics #SportsNews\n\nMusic: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 44.7,
+ "made": 1798752989.372569,
+ "video": "/home/runner/work/_temp/data/jobs/8257ca4704/video.mp4",
+ "backup": true
 }
