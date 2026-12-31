@@ -7,5 +7,11 @@
  "run": "52956700133",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798716670.4299183
+ "stage_at": 1798716670.4299183,
+ "story": "ODI Cricket 2026: वनडे में गिल का राज, रनों की रेस में रोहित और कोहली को छोड़ा पीछे",
+ "story_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaC1pQnR6V0ZzZTlSZ0dKLTZPQ01xZDlZcGlEdXpLc09iYnFxZEQ0YjVhRzViTGEtLWVnaDJxSXRKaE54ZVBfejY0SVRLOWFZenRmTVdYT3EtQzd5d1ZHeUlXcVhzTFBWT21OMVdFYU9PR1V1TUhxSHIwcmlrU29OWHhoY0FwMlUwNE04eVlmS3fSAZ4BQVVfeXFMT2ZMUkQ0T2Q3NXowOWhKdTFFQ1g0U2x2UWU1Nkd4eUtHTS0xSXlDY2x3aTlyRmd1VDlxQjR0Z29yQ1pRMWFfUGp6ajNVUXVZdFpETGh4YzNnVFgwMUFRNTgtRGlZU2pFOXFoZ0tqSE83RlhqMmZjNEhZSjlxNkdzc0JtZE1tUDF4bzlIR0I5VFN2bnM4Wk9ZV2E4X29Sd2c?oc=5",
+ "source": "Navbharat Live",
+ "why": "ODI performance updates for star players like Gill, Rohit, and Kohli have massive viewer interest in India.",
+ "category": "Cricket",
+ "kind": "news"
 }
