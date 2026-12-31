@@ -3,11 +3,11 @@
  "slot_at": 1798720200.0,
  "slot": "31 Dec 18:00 IST",
  "started": 1798713071.6874897,
- "status": "making",
+ "status": "made",
  "run": "52948405952",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798713567.1538997,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798713570.1632507,
  "story": "\"No one owns Indian cricket\": BCCI selectors sent blunt message on ignored Yashasvi Jaiswal by India great",
  "story_url": "https://www.msn.com/en-in/sports/cricket/no-one-owns-indian-cricket-bcci-selectors-sent-blunt-message-on-ignored-yashasvi-jaiswal-by-india-great/ar-AA2kETGu",
  "source": "NDTV Sports on MSN",
@@ -17,5 +17,11 @@
  "job": "b827f9d98b",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Yashasvi Jaiswal के साथ selection में धोखा? दिग्गज ने घेरा BCCI",
+ "description": "चार शतकों के बाद भी Yashasvi Jaiswal को Team India से बाहर क्यों रखा गया? BCCI selectors को मिली कड़क चेतावनी ने सोशल मीडिया पर खलबली मचा दी है।\n\n#YashasviJaiswal #TeamIndia #BCCI #CricketNews #ODI\n\nMusic: \"Volatile Reaction\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 39.6,
+ "made": 1798713570.1632276,
+ "video": "/home/runner/work/_temp/data/jobs/b827f9d98b/video.mp4",
+ "backup": true
 }
