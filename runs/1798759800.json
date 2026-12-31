@@ -6,8 +6,8 @@
  "status": "rescuing",
  "run": "53041429191",
  "test": false,
- "stage": "Scheduled: YouTube and Facebook go public at 05:00 IST; Instagram is posted at 05:00 IST",
- "stage_at": 1798753020.3538098,
+ "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage_at": 1798758958.60258,
  "story": "India's men's and women's cricket teams qualify for 2028 Los Angeles Olympics",
  "story_url": "https://www.msn.com/en-in/sports/cricket/india-s-men-s-and-women-s-cricket-teams-qualify-for-2028-los-angeles-olympics/ar-AA2kGAUj",
  "source": "Hindustan Times on MSN",
@@ -91,5 +91,6 @@
    "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
   }
  ],
- "rescue_run": "53054007764"
+ "rescue_run": "53054007764",
+ "rescue_started": 1798758958.6025777
 }
