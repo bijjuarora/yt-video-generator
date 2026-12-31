@@ -3,10 +3,10 @@
  "slot_at": 1798759800.0,
  "slot": "01 Jan 05:00 IST",
  "started": 1798758929.6676366,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "53041429191",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798758958.60258,
  "story": "India's men's and women's cricket teams qualify for 2028 Los Angeles Olympics",
  "story_url": "https://www.msn.com/en-in/sports/cricket/india-s-men-s-and-women-s-cricket-teams-qualify-for-2028-los-angeles-olympics/ar-AA2kGAUj",
@@ -26,71 +26,45 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/QEdlGEnR6xU",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/1514299860631774"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1514299860631774",
+  "instagram": "https://www.instagram.com/reel/DhoY15JhVir/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798759800.0,
- "uploaded_at": 1798759800.0,
- "finished": 1798753022.0374408,
+ "uploaded_at": 1798759090.3675916,
+ "finished": 1798759092.6846633,
  "metrics": {
-  "machine": "GitHub Actions 1000000505",
+  "machine": "GitHub Actions 1000000512",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 49.0,
-  "cpu_peak_pct": 97.7,
+  "cpu_avg_pct": 12.1,
+  "cpu_peak_pct": 94.9,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.75,
-  "app_peak_gb": 0.32,
-  "tools_peak_gb": 0.86,
+  "ram_peak_used_gb": 2.07,
+  "app_peak_gb": 0.1,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 89.8,
-  "seconds": 353,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 117
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 9
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 15
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 171
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 9
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 24
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 2
-   }
-  ]
+  "disk_free_gb": 90.4,
+  "seconds": 134,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798753017.752016,
+   "time": 1798759092.6840281,
    "level": "warning",
-   "area": "upload youtube",
-   "message": "YouTube did not take the thumbnail (403)",
-   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+   "area": "autopilot",
+   "message": "The 01 Jan 05:00 IST video went online -12 minutes late",
+   "detail": ""
+  },
+  {
+   "time": 1798759031.2509794,
+   "level": "warning",
+   "area": "upload instagram",
+   "message": "Upload try 1 failed, trying again: Instagram did not receive the video: {\"success\":false,\"error\":{\"message\":\"The ig container is not in the status to upload a video\"}}",
+   "detail": ""
   }
  ],
  "rescue_run": "53054007764",
- "rescue_started": 1798758958.6025777
+ "rescue_started": 1798758958.6025777,
+ "rescued": true
 }
