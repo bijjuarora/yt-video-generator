@@ -7,5 +7,11 @@
  "run": "53041429191",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798752669.1504605
+ "stage_at": 1798752669.1504605,
+ "story": "India's men's and women's cricket teams qualify for 2028 Los Angeles Olympics",
+ "story_url": "https://www.msn.com/en-in/sports/cricket/india-s-men-s-and-women-s-cricket-teams-qualify-for-2028-los-angeles-olympics/ar-AA2kGAUj",
+ "source": "Hindustan Times on MSN",
+ "why": "India's cricket teams qualifying for the 2028 Olympics is a massive, highly engaging national sports headline.",
+ "category": "Cricket",
+ "kind": "news"
 }
