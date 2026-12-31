@@ -3,10 +3,10 @@
  "slot_at": 1798716600.0,
  "slot": "31 Dec 17:00 IST",
  "started": 1798709469.2101824,
- "status": "uploading",
+ "status": "scheduled",
  "run": "52940038024",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 17:00 IST; Instagram is posted at 17:00 IST",
  "stage_at": 1798710237.501325,
  "story": "2027 में कब और किस टीम से भिड़ेगा भारत? रोहित-विराट को खूब एक्शन में देख पाएंगे फैंस, जानें पूरा शेड्यूल - india mens cricket team full schedule for 2027 zimbabwe australia world cup rohit sharma virat kohli",
  "story_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYU45cHdfZWlJak1IS3BLT29wTVZ4bWlZRmZrbUtqdDgzV1paN3VHSmJrLTZoZGxiUGpOVVdUbXRIYnBlTkhpdWxTYVZNMlBTOFk3QmgwZ2IyMzFUTXNGV3pmemdNX3BxS2dubXBBanBsQTlWU3pBaWJsNEo1cThKeGlCa0I1ZHBHQlh3ZnJOaklqRDE5MEFxTGJwQl9ETU9OUGZ5SFR0Y3dyTlNrQjRTZjJBZXdsM21qTlZBaEVtWXd3RTkyNGl2cmpaVUtHTUFRcTdtakZoOGRYS241MFVFSlpjcE4wOVFjTVhJ?oc=5",
@@ -23,5 +23,89 @@
  "seconds": 50.7,
  "made": 1798710210.2070792,
  "video": "/home/runner/work/_temp/data/jobs/e08fe0426c/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/ZenwmfV0poA",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1500414852215848"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798716600.0,
+ "uploaded_at": 1798716600.0,
+ "finished": 1798710242.2884865,
+ "metrics": {
+  "machine": "GitHub Actions 1000000453",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 15.1,
+  "cpu_peak_pct": 96.8,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 3.03,
+  "app_peak_gb": 0.4,
+  "tools_peak_gb": 0.95,
+  "gpu": "none",
+  "disk_free_gb": 90.1,
+  "seconds": 773,
+  "steps": [
+   {
+    "name": "Write script",
+    "seconds": 585
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 9
+   },
+   {
+    "name": "Place news photos",
+    "seconds": 6
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 15
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 126
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 21
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 5
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798710235.0204802,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (403)",
+   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\",\n    \"errors\": [\n      {\n        \"message\": \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"videoId\",\n       "
+  },
+  {
+   "time": 1798710069.9075174,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "detail": ""
+  },
+  {
+   "time": 1798709903.5032003,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.6-flash did not answer in time; trying the next Gemini model",
+   "detail": ""
+  },
+  {
+   "time": 1798709721.6543393,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "detail": ""
+  }
+ ]
 }
