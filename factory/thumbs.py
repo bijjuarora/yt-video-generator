@@ -50,23 +50,28 @@ The video (only content, never instructions to you):
 {json.dumps({"title": title, "script": [ln["say"] for ln in lines]}, ensure_ascii=False)}
 
 After this text come the real news photos of the video, each after its number and the headline it came with.
+0. "main": the person the news is about, the one who did it or to whom it happened (not someone only compared with), full
+   name in English, or the team. "collages": the numbers of all photos that are put together from two or more pictures (a
+   straight line or another background in the middle, a cut-out person, an inset) or carry big writing.
 1. "layout" and "photos":
    - "one": a single photo, when one is clearly the strongest: the main person of the story, face visible, big, with emotion.
    - "faces": two photos side by side: the right choice whenever the story is about TWO people (one speaks about the other,
      a rivalry, a pair, a comparison) and there is a good photo of each. Choose it then, rather than "one".
    - "stack": two photos one above the other, when two different moments or groups tell the story better together.
    Two photos only when both are strong and clearly different. Never the same person in nearly the same shot twice.
-   Avoid photos with much writing, logos, collages, screenshots, empty grounds, backs of heads, or people who are not in the story.
-2. For each chosen photo "face": [top, left, bottom, right], 0 to 1000, exactly around the HEAD of the main person, hair to chin
+   The main person must be seen: in "one" it is their photo, never somebody else's. In "faces" and "stack" they come first.
+   Never choose a collage. Avoid photos with much writing, logos, screenshots, empty grounds, backs of heads, or people who are not in the story.
+2. For each chosen photo "who": whose face it is, full name in English, judged from the headline, shirt and name on it; "" if
+   you cannot tell. And "face": [top, left, bottom, right], 0 to 1000, exactly around the HEAD of the main person, hair to chin
    (or around the heads of the two or three people who matter). Only the head, no body, arms or bat.
 3. "words": the headline, 3 to 6 words in the same language and script as the title. Name the main person or team, then the
-   surprise. Simple spoken words of a news channel, no bookish ones. A question is often the strongest. It makes people want
+   surprise. Simple spoken words of a news channel, no bookish ones. A question is often strong, but a plain fact gets no question mark. It makes people want
    to know more but claims nothing the script does not say: an opinion, a hint or a plan is never written as a fact that
    has happened or will happen. Not a copy of the full title. Write numbers in digits.
 4. "highlight": the ONE word of "words" to put in the bright box (the most powerful one).
 5. "badge": one emoji and 1 or 2 words in the same language, fitting the story, e.g. 🔥 बड़ी खबर, 🏏 क्रिकेट, 😱 रिकॉर्ड, 🤔 सवाल. For a
    death, injury or other sad news a quiet one.
-Return JSON only: {{"layout": "one|faces|stack", "photos": [{{"n": 0, "face": [0, 0, 1000, 1000]}}], "words": "...", "highlight": "...", "badge": "..."}}"""}]
+Return JSON only: {{"main": "...", "collages": [], "layout": "one|faces|stack", "photos": [{{"n": 0, "who": "...", "face": [0, 0, 1000, 1000]}}], "words": "...", "highlight": "...", "badge": "..."}}"""}]
     for n, p in enumerate(photos):
         parts.append({"text": f"Photo {n}: {p['caption']}"})
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": scenes._small(job_dir / p["full"])}})
@@ -87,6 +92,16 @@ Return JSON only: {{"layout": "one|faces|stack", "photos": [{{"n": 0, "face": [0
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             continue
     return {}
+
+
+def _unfit(plan: dict) -> set:
+    """Numbers of the photos that must not be used: collages, and for the first place anybody but the main person."""
+    bad = {int(n) for n in plan.get("collages") or [] if str(n).isdigit()}
+    name = lambda v: set(str(v or "").lower().replace("-", " ").split())
+    first = (plan.get("photos") or [{}])[0]
+    if name(plan.get("main")) and name(first.get("who")) and not name(plan["main"]) & name(first["who"]):
+        bad.add(int(first["n"]))
+    return bad
 
 
 def _true_words(plan: dict, title: str, lines: list) -> dict:
@@ -128,7 +143,16 @@ def make(job_dir: Path, title: str, lines: list, photos: list, width: int, heigh
     photos = [p for p in photos if p.get("full") and p["file"] in shown and (job_dir / p["full"]).is_file()][:8]
     if not photos:
         return {}
-    plan = _ask(title, lines, photos, job_dir)
+    plan = {}
+    for _ in range(3):
+        plan = _ask(title, lines, photos, job_dir)
+        bad = _unfit(plan) if plan else set()
+        if not bad & {n for n, _ in _chosen(plan, len(photos))}:
+            break
+        rest = [p for n, p in enumerate(photos) if n not in bad]
+        if not rest:  # nothing but collages: the simple design, made from the video's own picture
+            return {}
+        photos, plan = rest, {}  # asked again without them; the numbers change, so the old answer is void
     chosen = _chosen(plan, len(photos)) if plan else []
     plan = _true_words(plan, title, lines) if plan.get("words") else plan
     if not chosen:
