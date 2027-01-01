@@ -3,10 +3,10 @@
  "slot_at": 1798806600.0,
  "slot": "01 Jan 18:00 IST",
  "started": 1798799479.9528615,
- "status": "uploading",
+ "status": "scheduled",
  "run": "53125889782",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 18:00 IST; Instagram is posted at 18:00 IST",
  "stage_at": 1798799777.1271663,
  "story": "Starc not expecting to play white-ball cricket beyond 2027 World Cup",
  "story_url": "https://www.cricbuzz.com/cricket-news/141488/starc-not-expecting-to-play-white-ball-cricket-beyond-2027-world-cup-cricbuzzcom",
@@ -23,5 +23,76 @@
  "seconds": 35.0,
  "made": 1798799743.8702986,
  "video": "/home/runner/work/_temp/data/jobs/2cb54dae85/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/RnnsUc7F18I",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1184332397569187"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798806600.0,
+ "uploaded_at": 1798806600.0,
+ "finished": 1798799780.8907244,
+ "metrics": {
+  "machine": "GitHub Actions 1000000575",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 40.8,
+  "cpu_peak_pct": 97.0,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.84,
+  "app_peak_gb": 0.47,
+  "tools_peak_gb": 0.88,
+  "gpu": "none",
+  "disk_free_gb": 89.8,
+  "seconds": 301,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 6
+   },
+   {
+    "name": "Write script",
+    "seconds": 99
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 9
+   },
+   {
+    "name": "Place news photos",
+    "seconds": 6
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 12
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 123
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 15
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 21
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 4
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798799775.22529,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (403)",
+   "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"forbidden\",\n        \"location\": \"Authorization\",\n        \"locati"
+  }
+ ]
 }
