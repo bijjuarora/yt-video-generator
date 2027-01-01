@@ -23,7 +23,43 @@
     "Highest individual scores in List A cricket listed: Saim Ayub equals Rohit Sharma's tally, scripts Pakistan record",
     "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
     "Saim Ayub Equals Rohit Sharma’s List A Record With Knock Of 264 Runs In President's Cup"
-   ]
+   ],
+   "hindi": "पाकिस्तान के बल्लेबाज सैम अयूब ने घरेलू लिस्ट ए मैच में नाबाद 264 रन बनाकर रोहित शर्मा के रिकॉर्ड की बराबरी कर ली है।"
   }
- ]
+ ],
+ "verdict": "worth a video: Pakistan's Saim Ayub equals Rohit Sharma record with sensational 264 | Cricket News in English. Pakistan's Saim Ayub equals Rohit Sharma record with sensati: 8/10, Saim Ayub has equaled Rohit Sharma's record by scoring an unbeaten 264 runs in a",
+ "decided": 1798806676.6306298,
+ "suggestion": {
+  "state": "open",
+  "key": "06299d2eeb0ebd041d7d7d0dfb660350a5f076b7c839a0e69e188e6241a9f448",
+  "at": 1798806676.6329377,
+  "until": 1798828276.632938,
+  "title": "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
+  "hindi": "पाकिस्तान के बल्लेबाज सैम अयूब ने घरेलू लिस्ट ए मैच में नाबाद 264 रन बनाकर रोहित शर्मा के रिकॉर्ड की बराबरी कर ली है।",
+  "sources": [
+   "ETV Bharat",
+   "Onmanorama",
+   "Rediff.com",
+   "Sportstar",
+   "Telangana Today",
+   "The Times of India",
+   "Yahoo Sports"
+  ],
+  "url": "https://www.rediff.com/cricket/report/saim-ayub-smashes-264-to-equal-rohit-sharmas-list-a-record/20270101.htm",
+  "job": {
+   "topic": "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
+   "kind": "news",
+   "upload_at": 0,
+   "breaking": true,
+   "news_pick": {
+    "title": "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
+    "url": "https://www.rediff.com/cricket/report/saim-ayub-smashes-264-to-equal-rohit-sharmas-list-a-record/20270101.htm",
+    "source": "Rediff.com",
+    "time": 1798773840.0,
+    "summary": "Pakistan opener Saim Ayub scored an unprecedented 264 runs off 141 balls for Kingsmen Academy, setting a new record for the highest individual List A score by a Pakistani. This monumental innings ...",
+    "thumb": "https://www.bing.com/th?id=ONUT.ghHkDYxvZOUhnyBWGuIxXw&pid=News&w=1280&h=720&c=14",
+    "headline_only": ""
+   }
+  }
+ }
 }
