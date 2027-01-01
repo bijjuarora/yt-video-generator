@@ -9,8 +9,8 @@
  "category": "Breaking news",
  "slot": "Breaking news · 01 Jan 21:06 IST",
  "breaking": true,
- "stage": "Uploading",
- "stage_at": 1798818173.0694063,
+ "stage": "Uploading to YouTube",
+ "stage_at": 1798818174.21358,
  "job": "50d2f93686",
  "render_worker": {
   "used": false
