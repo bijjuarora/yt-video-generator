@@ -267,9 +267,10 @@ def _latin(title: str) -> bool:
 
 def confirmed_by(title: str, topic: str = "") -> set:
     """The trusted newsrooms that report this story within the days the channel allows."""
+    from .breaking import _same, _words
     found = feeds(topic) + _google(_query(title), english=_latin(title))
     return {re.sub(r"\s+on\s+MSN$", "", s["source"]) for s in found if s["time"] >= time.time() - WINDOWS[window()] * 86400
-            and trusted(s["source"]) and _alike(title, s["title"])}
+            and trusted(s["source"]) and _same(_words(title), _words(s["title"]))}
 
 
 def earlier(title: str) -> list:

@@ -376,7 +376,8 @@ def pick_story(at: float = None) -> dict:
 
     def fetch(cat):
         try:
-            return cat, [st for st in news.top(cat, count=40) if news.trusted(st.get("source"))][:20 if len(cats) == 1 else 10]
+            return cat, [st for st in news.top(cat, count=40) if news.trusted(st.get("source"))
+                         and not NOT_NEWS.search(st["title"])][:20 if len(cats) == 1 else 10]
         except RuntimeError as exc:  # one quiet category must not stop the video
             logs.add("autopilot", f"No news for category '{cat}': {exc}", level="warning")
             return cat, []
@@ -444,6 +445,13 @@ def _window_hint() -> str:
             "upcoming": "Prefer news about something that is COMING: an upcoming match, launch, release, event or "
                         "decision, and what to expect from it. ",
             "all": "", "recent": ""}[news.window()]
+
+
+# Articles that are fresh but no news: guides, schedules, lists, quizzes, tips
+NOT_NEWS = re.compile(r"""how\s+to\s+watch|where\s+to\s+watch|when\s+and\s+where|live\s+stream\w*|telecast|live\s+(?:score|updates?|blog|commentary)
+    |full\s+(?:schedule|list|squad)|schedule\s+(?:for\s+)?20\d\d|\bcalendar\b|dream\s?11|fantasy|prediction|horoscope|\bquiz\b|round-?up
+    |in\s+(?:pics|images|photos)|कैसे\s+देखें|कहां\s+देखें|कब\s+और\s+कहां|लाइव\s+(?:स्ट्रीम\S*|स्कोर|अपडेट)|शेड्यूल|तारीख\s+नोट|टॉप[\s-]*\d+|लिस्ट""",
+                      re.I | re.X)
 
 
 def _age(stamp: float) -> str:
