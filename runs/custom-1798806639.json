@@ -3,13 +3,13 @@
  "kind": "custom",
  "slot_at": 1798817787.0706534,
  "started": 1798817787.0706537,
- "status": "uploading",
+ "status": "uploaded",
  "run": "53159634589",
  "story": "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
  "category": "Breaking news",
  "slot": "Breaking news · 01 Jan 21:06 IST",
  "breaking": true,
- "stage": "Uploading to Facebook",
+ "stage": "Online on YouTube, Instagram, Facebook",
  "stage_at": 1798818252.2556887,
  "job": "50d2f93686",
  "render_worker": {
@@ -19,5 +19,73 @@
  "description": "Saim Ayub ने President's Cup में 141 गेंदों पर 264 runs ठोककर Rohit Sharma के List A रिकॉर्ड की बराबरी कर ली। 20 sixes जड़कर उन्होंने नया इतिहास रच दिया। #SaimAyub #RohitSharma #CricketNews #ListA\n\nMusic: \"Ready Aim Fire\" Kevin MacLeod (incompetech.com), CC BY 4.0",
  "seconds": 37.9,
  "made": 1798818167.811833,
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/r6f3lufRm34",
+  "instagram": "https://www.instagram.com/reel/DhqJr0LuPY_/",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1822935272098618"
+ },
+ "uploaded_at": 1798818256.147228,
+ "finished": 1798818257.854987,
+ "metrics": {
+  "machine": "GitHub Actions 1000000607",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 20.8,
+  "cpu_peak_pct": 96.6,
+  "ram_total_gb": 15.33,
+  "ram_peak_used_gb": 2.86,
+  "app_peak_gb": 0.48,
+  "tools_peak_gb": 0.87,
+  "gpu": "none",
+  "disk_free_gb": 93.9,
+  "seconds": 471,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 3
+   },
+   {
+    "name": "Write script",
+    "seconds": 252
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 15
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 15
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 12
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 87
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 18
+   },
+   {
+    "name": "Upload Instagram",
+    "seconds": 60
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 6
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798818032.8766918,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
+   "detail": ""
+  }
+ ]
 }
