@@ -175,7 +175,13 @@ def main(args: list) -> int:
             return 0
         hhmm = due(folder, args[1] if len(args) > 1 else "")
         if not hhmm:
-            print("skip")
+            try:  # nothing is due: has something big just happened? (off unless AUTO_BREAKING is set)
+                from . import breaking
+                found = breaking.claim(folder)
+            except Exception as exc:  # the extra must never disturb the daily videos
+                print(f"breaking: {exc}", file=sys.stderr)
+                found = ""
+            print(f"go {found}" if found else "skip")
             return 0
         args = [hhmm]
     at = nearest(args[0])

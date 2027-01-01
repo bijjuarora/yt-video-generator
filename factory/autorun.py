@@ -119,6 +119,11 @@ def main(args: list) -> int:
             record = autopilot.run_custom(args[1], spec)
             print(json.dumps({k: record.get(k) for k in ("slot", "status", "title", "links", "error")}, ensure_ascii=False, indent=1))
             return 0 if record.get("status") in ("uploaded", "scheduled", "made") else 1
+        if command == "breaking":
+            from . import breaking
+            record = breaking.run(args[1])
+            print(json.dumps({k: record.get(k) for k in ("slot", "status", "title", "links", "error", "verdict")}, ensure_ascii=False, indent=1))
+            return 1 if record.get("status") == "failed" else 0
         if command == "remove":
             from . import autopilot
             record = autopilot.remove(args[1])

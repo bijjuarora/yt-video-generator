@@ -43,6 +43,8 @@ env:
   AUTO_NEWS_MODE: ${{ vars.AUTO_NEWS_MODE }}
   AUTO_NEWS_WHEN: ${{ vars.AUTO_NEWS_WHEN }}
   AUTO_VIDEO_SECONDS: ${{ vars.AUTO_VIDEO_SECONDS }}
+  AUTO_BREAKING: ${{ vars.AUTO_BREAKING }}           # off (default), wait or upload: see factory/breaking.py
+  AUTO_BREAKING_MAX: ${{ vars.AUTO_BREAKING_MAX }}
   DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
   AUTO_CONTENT_CATEGORIES: ${{ vars.AUTO_CONTENT_CATEGORIES }}
   AUTO_NEWS_LEAD_HOURS: ${{ vars.AUTO_NEWS_LEAD_HOURS || '2' }}
@@ -163,6 +165,8 @@ jobs:
             python -m factory.autorun remove "${{ steps.claim.outputs.remove }}"
           elif [ -n "${{ steps.claim.outputs.rescue }}" ]; then
             python -m factory.autorun rescue "${{ steps.claim.outputs.rescue }}"
+          elif [[ "${{ steps.claim.outputs.slot }}" == breaking-* ]]; then
+            python -m factory.autorun breaking "${{ steps.claim.outputs.slot }}"
           elif [ -n "$CUSTOM_JOB" ]; then
             python -m factory.autorun custom "${{ steps.claim.outputs.slot }}"
           elif [ "${{ steps.claim.outputs.mode }}" = "test" ]; then

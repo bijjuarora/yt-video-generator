@@ -14,6 +14,9 @@ import traceback
 from . import cloud_render, config, director, logs, models, motion, music, news, scenes, social, speed, store, upload_times, visuals, voice, writer, youtube
 
 FPS = 30
+BREAKING = """
+- This is BREAKING NEWS of the last hours. The first line, and every option in "hooks", starts with "Breaking News:" and then
+  the headline. Only what is confirmed: say plainly what is not known yet."""
 _queue: "queue.Queue[str]" = queue.Queue()
 
 
@@ -281,7 +284,7 @@ def _build(job_id: str) -> None:
         store.update_job(job_id, script=script)
     if not script:
         _say(job_id, 2, "Writing the news script" if found else "Writing script and testing hooks")
-        with config.override(news_brief=found["brief"] if found else ""):
+        with config.override(news_brief=found["brief"] + (BREAKING if job.get("breaking") else "") if found else ""):
             script = writer.write_script(
                 job["topic"], job.get("duration", 0), aspect, job.get("draft"),
                 keep=lambda draft: store.update_job(job_id, draft=draft),
@@ -299,6 +302,9 @@ def _build(job_id: str) -> None:
         for line in script["lines"]:
             if line.get("promo"):  # the pointer to the full video is always heard over a picture
                 line.pop("graphic", None)
+        store.update_job(job_id, script=script)
+    if job.get("breaking") and script.get("thumb"):
+        script["thumb"]["badge"] = "🔴 ब्रेकिंग न्यूज़"
         store.update_job(job_id, script=script)
     if found and found["photos"] and not any(ln.get("photo") for ln in script["lines"]):
         _say(job_id, 9, "Placing the news photos")
