@@ -9,6 +9,10 @@
  "category": "Breaking news",
  "slot": "Breaking news · 01 Jan 21:06 IST",
  "breaking": true,
- "stage": "Searching the latest news on your topic",
- "stage_at": 1798817787.0709574
+ "stage": "Picking the news story",
+ "stage_at": 1798817790.0725296,
+ "job": "50d2f93686",
+ "render_worker": {
+  "used": false
+ }
 }
