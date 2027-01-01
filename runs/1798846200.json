@@ -7,5 +7,11 @@
  "run": "53202585523",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798839126.7983358
+ "stage_at": 1798839126.7983358,
+ "story": "Kohli frenzy at Eden as fan breaches security, Rohit to miss 1st ODI practice",
+ "story_url": "https://www.indiatoday.in/sports/cricket/story/virat-kohli-fan-frenzy-eden-gardens-rohit-sharma-miss-practice-zimbabwe-odi-3073495-2027-01-01?utm_source=rss",
+ "source": "India Today",
+ "why": "High excitement with Virat Kohli fan security breach at Eden Gardens ahead of the ODI series.",
+ "category": "Cricket",
+ "kind": "news"
 }
