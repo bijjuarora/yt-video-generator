@@ -40,7 +40,7 @@
  "verdict": "worth a video: 20 छक्के-18 चौके, सैम अयूब ने नाबाद 264 रन की पारी खेलकर मचाई तबाही; रोहित शर्मा की बराबरी की. Why KKR Skipper Ben Stokes Defends PSL’s IPL Poaching Strate: 5/10, commentary on PSL poaching; 20 छक्के-18 चौके, सैम अयूब ने नाबाद 264 रन की पारी खेलकर मचा: 10/10, record 264* equals Rohit Sharma's record",
  "decided": 1798801286.251643,
  "suggestion": {
-  "state": "open",
+  "state": "rejected",
   "key": "1df774732743feeb517576842ab4f17756d7b47cc22f2faacb7f69225438fbd6",
   "at": 1798801286.252027,
   "until": 1798822886.2520273,
@@ -68,5 +68,6 @@
     "headline_only": ""
    }
   }
- }
+ },
+ "stage": "breaking news rejected: same story as the accepted one"
 }
