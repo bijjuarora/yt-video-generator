@@ -3,11 +3,11 @@
  "slot_at": 1798846200.0,
  "slot": "02 Jan 05:00 IST",
  "started": 1798839126.7970438,
- "status": "making",
+ "status": "made",
  "run": "53202585523",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798839385.4892793,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798839386.1106665,
  "story": "Kohli frenzy at Eden as fan breaches security, Rohit to miss 1st ODI practice",
  "story_url": "https://www.indiatoday.in/sports/cricket/story/virat-kohli-fan-frenzy-eden-gardens-rohit-sharma-miss-practice-zimbabwe-odi-3073495-2027-01-01?utm_source=rss",
  "source": "India Today",
@@ -17,5 +17,11 @@
  "job": "9a843ddc51",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Virat Kohli के लिए Eden में हंगामा, Rohit खेलेंगे 300th ODI!",
+ "description": "Virat Kohli के लिए Kolkata में दीवानगी की सारी हदें पार हो गईं। Rohit Sharma अपना 300th ODI खेलने के लिए तैयार हैं लेकिन practice मिस की।\n\n#ViratKohli #RohitSharma #TeamIndia #EdenGardens #INDvsZIM\n\nMusic: \"Rynos Theme\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 36.3,
+ "made": 1798839386.1106474,
+ "video": "/home/runner/work/_temp/data/jobs/9a843ddc51/video.mp4",
+ "backup": true
 }
