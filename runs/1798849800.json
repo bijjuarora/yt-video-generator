@@ -3,11 +3,11 @@
  "slot_at": 1798849800.0,
  "slot": "02 Jan 06:00 IST",
  "started": 1798842671.434915,
- "status": "making",
+ "status": "made",
  "run": "53209663899",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798842902.5616562,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798842903.710148,
  "story": "Sports Ministry invites IPL stakeholders for brainstorming session on Jan 13",
  "story_url": "https://www.thehindu.com/sport/cricket/sports-ministry-invites-ipl-stakeholders-for-brainstorming-session-on-jan-13/article71881456.ece",
  "source": "The Hindu",
@@ -17,5 +17,11 @@
  "job": "a176c1c8a9",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Sports Ministry ने 13 January को बुलाई IPL Franchises की अहम Meeting",
+ "description": "Sports Ministry ने 13 January 2027 को New Delhi में IPL franchises और league management की अहम meeting बुलाई है। जानिए क्या है सरकार का masterplan। #IPL2027 #SportsMinistry #CricketNews #IndianSports #MansukhMandaviya\n\nMusic: \"Motherlode\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 33.1,
+ "made": 1798842903.7101288,
+ "video": "/home/runner/work/_temp/data/jobs/a176c1c8a9/video.mp4",
+ "backup": true
 }
