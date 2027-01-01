@@ -3,10 +3,10 @@
  "slot_at": 1798849800.0,
  "slot": "02 Jan 06:00 IST",
  "started": 1798842671.434915,
- "status": "uploading",
+ "status": "scheduled",
  "run": "53209663899",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 06:00 IST; Instagram is posted at 06:00 IST",
  "stage_at": 1798842929.576757,
  "story": "Sports Ministry invites IPL stakeholders for brainstorming session on Jan 13",
  "story_url": "https://www.thehindu.com/sport/cricket/sports-ministry-invites-ipl-stakeholders-for-brainstorming-session-on-jan-13/article71881456.ece",
@@ -23,5 +23,79 @@
  "seconds": 33.1,
  "made": 1798842903.7101288,
  "video": "/home/runner/work/_temp/data/jobs/a176c1c8a9/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/db4LWrUo1bU",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/2335140497343830"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798849800.0,
+ "uploaded_at": 1798849800.0,
+ "finished": 1798842933.7127771,
+ "metrics": {
+  "machine": "GitHub Actions 1000000643",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 45.4,
+  "cpu_peak_pct": 96.9,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.78,
+  "app_peak_gb": 0.29,
+  "tools_peak_gb": 0.86,
+  "gpu": "none",
+  "disk_free_gb": 89.8,
+  "seconds": 262,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 3
+   },
+   {
+    "name": "Write script",
+    "seconds": 54
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 27
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 9
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 12
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 120
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 18
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 4
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798842686.5721602,
+   "level": "warning",
+   "area": "news",
+   "message": "Google News could not be searched: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Sports+Ministry+invites+IPL+stakeholders+for+brainstorming+session+on+when%3A2d&hl=hi&gl=IN&ceid=IN%3Ahi",
+   "detail": ""
+  },
+  {
+   "time": 1798842683.2677424,
+   "level": "warning",
+   "area": "news",
+   "message": "Google News could not be searched: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%E0%A4%97%E0%A5%87%E0%A4%82%E0%A4%A6%E0%A4%AC%E0%A4%BE%E0%A4%9C+%E0%A4%B8%E0%A5%80%E0%A4%B0%E0%A5%80%E0%A4%9C+ind+%E0%A4%96%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A5%9C%E0%A5%80+%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5+when%3A2d&hl=hi&gl=IN&ceid=IN%3Ahi",
+   "detail": ""
+  }
+ ]
 }
