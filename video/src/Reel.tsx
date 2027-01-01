@@ -15,6 +15,7 @@ export interface Shot {
 }
 export type Props = { frames: number; shots: Shot[]; thumbnailText: string; width?: number; height?: number;
   music?: string; musicMood?: string;
+  newsCuts?: boolean; // fast news channel transitions instead of the soft dissolves
   thumbHighlight?: string; thumbBadge?: string; thumbShot?: number; // the thumbnail's bright word, label and picture
   thumbImage?: string; // a picture made only for the thumbnail (content videos)
 };
@@ -42,7 +43,40 @@ const Media: React.FC<{ shot: Shot; style?: React.CSSProperties; still?: boolean
   return <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #5b2a86, #12081f 60%, #05030a)" }} />;
 };
 
-const Scene: React.FC<{ shot: Shot; index: number }> = ({ shot, index }) => {
+// News channel cuts, in turn: white flash with a punch, whip pan, colour stinger, zoom blast. All are over in a third of
+// a second. Cut n is the one into shot n + 1.
+const newsEnter = (cut: number, frame: number): React.CSSProperties => {
+  const go = (to: number) => interpolate(frame, [0, to], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  switch (cut % 4) {
+    case 0: return { scale: `${1.16 - 0.16 * go(10)}`, filter: `brightness(${1 + 1.2 * (1 - go(8))})` };
+    case 1: return { translate: `${(cut % 8 < 4 ? 100 : -100) * (1 - go(9))}% 0`, filter: `blur(${(1 - go(9)) * 14}px)` };
+    case 2: return {}; // the stinger covers the cut itself
+    default: return { scale: `${1.5 - 0.5 * go(10)}`, opacity: go(4), filter: `blur(${(1 - go(10)) * 12}px)` };
+  }
+};
+
+/** What passes over a news cut. Starts STING frames before it, so the stinger's bars cover the frame at the cut. */
+const STING = 8;
+const NewsCut: React.FC<{ cut: number }> = ({ cut }) => {
+  const frame = useCurrentFrame();
+  if (cut % 4 === 2) {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        {["#c8102e", "#0b2a6f", "#ffffff"].map((color, i) => (
+          <div key={color} style={{ position: "absolute", top: "-10%", height: "120%", width: i === 2 ? "14%" : "190%", background: color,
+            transform: "skewX(-16deg)", boxShadow: "0 0 60px rgba(0,0,0,0.5)",
+            left: i === 2 ? `${interpolate(frame, [0, 2 * STING], [-60, 160], clamp)}%`
+              : `${interpolate(frame, [i * 2, STING - 1 + i, STING + 1 + i, 2 * STING + 2 + i], [-230, -45, -45, 145], clamp)}%` }} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  // one short flash at the cut (never a flicker: cuts are seconds apart)
+  const strength = [0.85, 0.25, 0, 0.45][cut % 4];
+  return <AbsoluteFill style={{ background: "#fff", opacity: interpolate(frame, [STING - 2, STING, STING + 7], [0, strength, 0], clamp) }} />;
+};
+
+const Scene: React.FC<{ shot: Shot; index: number; news?: boolean }> = ({ shot, index, news }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const gentle = width > height ? 0.4 : 1; // a wide frame has little height to spare: big zooms cut heads off
@@ -66,7 +100,7 @@ const Scene: React.FC<{ shot: Shot; index: number }> = ({ shot, index }) => {
   const enter = index === 0 ? 1 : spring({ frame, fps, config: { damping: 200 }, durationInFrames: OVERLAP });
   // Smooth, classic light transitions: a soft dissolve out of blur, with a warm glow passing over the cut (LightLeak).
   const soft = (1 - enter) * 8;
-  const transition: React.CSSProperties = [
+  const transition: React.CSSProperties = news && index > 0 ? newsEnter(index - 1, frame) : [
     { opacity: enter, filter: `blur(${soft}px) brightness(${1 + (1 - enter) * 0.35})`, scale: `${1.04 - 0.04 * enter}` },
     { opacity: enter, filter: `blur(${soft}px) brightness(${1 + (1 - enter) * 0.35})` },
     { opacity: enter, filter: `blur(${soft}px) brightness(${1 + (1 - enter) * 0.35})`, translate: `0 ${(1 - enter) * 2}%` },
@@ -155,7 +189,7 @@ const LightLeak: React.FC<{ index: number }> = ({ index }) => {
   );
 };
 
-export const Reel: React.FC<Props> = ({ frames, shots, music = "music.wav", musicMood = "" }) => {
+export const Reel: React.FC<Props> = ({ frames, shots, music = "music.wav", musicMood = "", newsCuts = false }) => {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
   return (
@@ -165,13 +199,19 @@ export const Reel: React.FC<Props> = ({ frames, shots, music = "music.wav", musi
       <Audio src={staticFile("sfx.wav")} volume={0.55} />
       {shots.map((shot, i) => (
         <Sequence key={i} from={shot.from} durationInFrames={shot.to - shot.from + OVERLAP}>
-          <Scene shot={shot} index={i} />
+          <Scene shot={shot} index={i} news={newsCuts} />
         </Sequence>
       ))}
       {shots.slice(1).map((shot, i) => (
-        <Sequence key={`l${i}`} from={Math.max(0, shot.from - 6)} durationInFrames={24}>
-          <LightLeak index={i} />
-        </Sequence>
+        newsCuts ? (
+          <Sequence key={`n${i}`} from={Math.max(0, shot.from - STING)} durationInFrames={22}>
+            <NewsCut cut={i} />
+          </Sequence>
+        ) : (
+          <Sequence key={`l${i}`} from={Math.max(0, shot.from - 6)} durationInFrames={24}>
+            <LightLeak index={i} />
+          </Sequence>
+        )
       ))}
       <AbsoluteFill style={{ boxShadow: "inset 0 0 220px 40px rgba(0,0,0,0.55)" }} />
       {TINTS[musicMood] ? <AbsoluteFill style={{ background: TINTS[musicMood], opacity: 0.16, mixBlendMode: "soft-light" }} /> : null}

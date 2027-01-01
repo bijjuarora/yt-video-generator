@@ -438,6 +438,7 @@ def narrate(lines: list, job_dir: Path, mood: str = "", news: bool = False):
 
 # played in turn on picture changes, so that two cuts in a row never sound the same
 CUTS = ("whoosh", "swish", "shimmer", "thump")
+NEWS_CUTS = ("thump", "swish", "whoosh", "whoosh")  # match the news cuts in Reel.tsx: flash, whip, stinger, zoom
 # Effects support the voice and must never tire the viewer: all are played soft, and never on top of each other.
 SOFTNESS = {"whoosh": 0.55, "swish": 0.45, "shimmer": 0.6, "thump": 0.35, "tick": 0.5, "pop": 0.45, "ding": 0.55, "boom": 0.4,
             "impact": 0.55, "riser": 0.42}

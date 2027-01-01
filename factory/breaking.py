@@ -1,6 +1,6 @@
 """Breaking news: notices when something big has just happened and makes an extra video about it.
 
-Two steps, so that the check every 15 minutes stays free and quick:
+Two steps, so that the check stays free and quick. It runs every EVERY_HOURS hours:
   1. candidates(): standard library only, runs inside the small check (factory/claim.py). It reads the newest headlines
      of the channel's categories and looks for one event that several news sites report at the same time.
   2. run(): on the full machine. An AI decides whether it is really new, confirmed and big for the viewers, and not
@@ -25,7 +25,8 @@ import urllib.request
 from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
-WINDOW_MIN = 120      # only headlines this new count
+EVERY_HOURS = 2       # India time 00:30, 02:30, 04:30 ...
+WINDOW_MIN = 150      # only headlines this new count
 MIN_SOURCES = 4       # different news sites reporting the same thing
 MAX_CHECKS = 12       # full-machine looks a day, however many events there are
 MAX_TIPS = 5          # suggestions mailed a day
@@ -120,9 +121,16 @@ def _read_all(folder: Path) -> list:
     return out
 
 
+def its_turn(now: float) -> bool:
+    """The small check runs every 15 minutes; this one only in the quarter from half past, every other hour. (At the
+    full hour it would meet the daily videos, which are started first.)"""
+    t = datetime.fromtimestamp(now, IST)
+    return t.hour % EVERY_HOURS == 0 and 30 <= t.minute < 45
+
+
 def claim(runs: Path) -> str:
     """Called by the small check when nothing else is due. Notes the new events and returns an id for run(), or ""."""
-    if mode() == "off":
+    if mode() == "off" or not its_turn(time.time()):
         return ""
     from . import claim as day  # standard library only
     if day.full(runs, time.time()):
@@ -194,10 +202,10 @@ def _wake() -> None:
 
 def judge(events: list) -> tuple:
     """(event, why) for the one that deserves a video now, or (None, why not)."""
-    from . import autopilot, writer
-    events = [e for e in events if not autopilot.sensitive(e)]
+    from . import autopilot, news, writer
+    events = [e for e in events if not autopilot.sensitive(e) and sum(map(news.trusted, e["sources"])) >= 2]
     if not events:
-        return None, "only sensitive topics"
+        return None, "only sensitive topics, or not reported by two trusted news sites"
     listing = [{"n": n, "headlines": e["titles"][:6], "news_sites": len(e["sources"]), "sources": e["sources"][:8],
                 "first_seen_minutes_ago": round((time.time() - e["first"]) / 60)} for n, e in enumerate(events)]
     answer = writer._quick(f"""You are the news desk of a Hindi sports news channel for viewers in India. Decide whether one of these events is
@@ -233,18 +241,10 @@ Return JSON only: {{"events": [{{"n": 0, "mark": 5, "confirmed": false, "routine
 
 
 def _article(event: dict) -> dict:
-    """A report of the event that can be read in full: without the facts no video is made."""
+    """A trusted site's report of the event that can be read in full: without the facts no video is made."""
     from . import news
-    lists = [_words(t) for t in event["titles"]]
-    often = sorted(set().union(*lists), key=lambda w: -sum(w in words for words in lists))  # a few key words find the most
-    for query in dict.fromkeys([" ".join(often[:5]), " ".join(often[:3]), news._query(event["title"])]):
-        # Bing gives times up to 16 hours too old; that the event is new is already known from Google's times
-        found = [st for st in news.search(query) if len(st.get("text") or "") > 300
-                 and st.get("time", 0) > time.time() - 30 * 3600 and any(_same(_words(st["title"]), words) for words in lists)]
-        if found:  # the one most like the event's headlines, not one that only mentions it
-            return max(found, key=lambda st: sum(len(_words(st["title"]) & words) / max(1, len(_words(st["title"]) | words))
-                                                 for words in lists))
-    return {}
+    topics = [t.strip() for t in re.split(r"[,;|\n]+", os.environ.get("AUTO_NEWS_TOPIC") or "") if t.strip()][:4]
+    return next((found for found in (news.full_report(event["titles"], topic) for topic in topics or [""]) if found), {})
 
 
 def run(rid: str) -> dict:

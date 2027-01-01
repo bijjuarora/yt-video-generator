@@ -347,7 +347,9 @@ def _build(job_id: str) -> None:
     for i, shot in enumerate(shots):
         shot["to"] = shots[i + 1]["from"] if i + 1 < len(shots) else total_frames
 
-    events = [(shot["from"] / FPS, voice.CUTS[i % len(voice.CUTS)]) for i, shot in enumerate(shots[1:])]
+    fast = bool(job.get("news")) and script.get("music") != "sad"  # news channel cuts, but never on a tragedy
+    cuts = voice.NEWS_CUTS if fast else voice.CUTS
+    events = [(shot["from"] / FPS, cuts[i % len(cuts)]) for i, shot in enumerate(shots[1:])]
     if len(shots) > 4:  # the story beats: a hit when the story starts after the hook, tension rising before the turn
         events.append((shots[1]["from"] / FPS, "impact"))
         events.append((shots[int(len(shots) * 0.7)]["from"] / FPS, "riser"))
@@ -377,7 +379,7 @@ def _build(job_id: str) -> None:
             thumb_image = "thumb_bg.jpg"
     pictured = [i for i, sh in enumerate(shots) if sh["kind"] != "none" and not sh.get("graphic")]
     thumb_shot = thumb.get("from") if thumb.get("from") in pictured else (pictured[0] if pictured else 0)
-    props = {"music": track, "musicMood": mood, "width": width, "height": height, "frames": total_frames, "shots": shots,
+    props = {"newsCuts": fast, "music": track, "musicMood": mood, "width": width, "height": height, "frames": total_frames, "shots": shots,
              "thumbnailText": thumb.get("words") or script.get("thumbnail_text") or job["topic"],
              "thumbHighlight": thumb.get("highlight", ""), "thumbBadge": thumb.get("badge", ""), "thumbShot": thumb_shot,
              "thumbImage": thumb_image}

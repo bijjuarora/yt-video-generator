@@ -29,6 +29,89 @@ MIN_PHOTO_BYTES = 12_000
 SOCIAL = re.compile(r"^(facebook|instagram|youtube|x|twitter|threads|reddit|linkedin|sharechat)\b", re.I)
 
 
+# Known newsrooms, agencies, boards and cricket sites. A video's story comes from one of these, never from a blog, a
+# social post or an unknown site (see trusted). Names as Google and Bing News write them, in lower case.
+TRUSTED = re.compile(r"""^(?:the\s+)?(?:pti|press\s+trust\s+of\s+india|ani(?:\s+news)?|ians|uni|reuters|associated\s+press|ap\s+news|afp|bbc.*|cnn.*
+    |al\s+jazeera|guardian|sky\s+sports|abc\s+news|dd\s+(?:news|sports)|all\s+india\s+radio|news\s+on\s+air|pib|press\s+information\s+bureau
+    |espn.*|cricinfo|cricbuzz|icc|bcci|iplt20.*|olympics?\b.*|wisden|sportstar|crictracker|cricket\.com.*|cricket\s+australia
+    |times\s+of\s+india|hindu|hindu\s+businessline|indian\s+express|hindustan\s+times|india\s+today|ndtv.*|news18.*|cnbc.*|firstpost|mint|livemint
+    |economic\s+times|business\s+standard|moneycontrol.*|outlook\s+india|outlook|deccan\s+(?:herald|chronicle)|telegraph.*|tribune|statesman|print|quint|wire
+    |scroll.*|mid-?day|times\s+now.*|wion|dna\s+india|zee\s+news.*|republic.*|new\s+indian\s+express|free\s+press\s+journal|etv\s+bharat|sports\s+tak
+    |aaj\s*tak|abp.*|india\s+tv.*|tv9.*|dainik\s+(?:bhaskar|jagran).*|jagran.*|amar\s+ujala|navbharat\s+times|live\s*hindustan|hindustan
+    |jansatta|patrika.*|prabhat\s+khabar|lallantop|news24.*|punjab\s+kesari|asianet\s+news.*|newsable.*|webdunia.*|bhaskar.*)$""", re.I | re.X)
+
+
+# The cricket pages of well-known news sites: their own feeds give the newest reports with the true time and a direct
+# link, so the whole article can be read. (ESPNcricinfo, NDTV and Amar Ujala do not let programs read their pages;
+# their headlines still confirm a story.)
+FEEDS = {"cricket": {
+    "ESPNcricinfo": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+    "NDTV Sports": "https://feeds.feedburner.com/ndtvsports-cricket",
+    "Hindustan Times": "https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml",
+    "The Indian Express": "https://indianexpress.com/section/sports/cricket/feed/",
+    "India Today": "https://www.indiatoday.in/rss/1206550",
+    "The Hindu": "https://www.thehindu.com/sport/cricket/feeder/default.rss",
+    "News18": "https://www.news18.com/commonfeeds/v1/eng/rss/cricket.xml",
+    "BBC": "https://feeds.bbci.co.uk/sport/cricket/rss.xml",
+    "Sportstar": "https://sportstar.thehindu.com/cricket/feeder/default.rss",
+    "ABP News": "https://www.abplive.com/sports/cricket/feed",
+    "India TV Hindi": "https://www.indiatv.in/rssnews/topstory-sports.xml",
+    "Amar Ujala": "https://www.amarujala.com/rss/cricket.xml"}}
+_feed_cache: dict = {}
+
+
+def feeds(topic: str) -> list:
+    """The newest stories of the known sites' own feeds for this category, newest first; [] for a category without any."""
+    name = topic.strip().lower()
+    old = _feed_cache.get(name)
+    if old and old[0] > time.time() - 300:
+        return [dict(s) for s in old[1]]
+
+    def one(item):
+        source, url = item
+        try:
+            res = requests.get(url, headers=UA, timeout=12)
+            if not res.ok:
+                return []
+            res.encoding = res.encoding if "charset" in res.headers.get("content-type", "") else "utf-8"
+        except requests.RequestException:
+            return []  # the others are enough
+        return [{"title": _tag(i, "title"), "url": _tag(i, "link"), "source": source, "time": _when(_tag(i, "pubDate")),
+                 "summary": "", "thumb": ""} for i in re.split(r"<item\b", res.text)[1:40]]
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        found = [s for part in pool.map(one, FEEDS.get(name, {}).items()) for s in part]
+    found = sorted((s for s in found if 0 < s["time"] < time.time() + 3600 and s["url"].startswith("http")), key=lambda s: -s["time"])
+    _feed_cache[name] = (time.time(), found)
+    return [dict(s) for s in found]
+
+
+def full_report(titles: list, topic: str = "") -> dict:
+    """A report of this story from a trusted site that could be read in full, or {}: without one the facts would have
+    to be guessed, so no video is made from a headline alone."""
+    from .breaking import _same, _words
+    lists = [_words(t) for t in titles]
+    like = lambda st: max(len(_words(st["title"]) & w) / max(1, len(_words(st["title"]) | w)) for w in lists)
+    fits = lambda st: trusted(st.get("source")) and any(_same(_words(st["title"]), w) for w in lists)
+    limit = time.time() - (WINDOWS[window()] * 24 + 6) * 3600
+    good = lambda found: [st for st in found if len(st.get("text") or "") > 300]
+    near = sorted((st for st in feeds(topic) if st["time"] > limit and fits(st)), key=like, reverse=True)[:4]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        found = good(pool.map(_read, near))
+    if not found:
+        often = sorted(set().union(*lists), key=lambda w: -sum(w in words for words in lists))
+        for query in dict.fromkeys([_query(titles[0]), " ".join(often[:5])]):
+            found = [st for st in good(search(query)) if st["time"] > limit and fits(st)]
+            if found:
+                break
+    return max(found, key=like) if found else {}
+
+
+def trusted(source: str) -> bool:
+    name = re.sub(r"\s+on\s+msn$", "", " ".join(str(source or "").split()), flags=re.I)
+    return bool(TRUSTED.match(re.sub(r"\.(?:com|in|co\.in|org)$", "", name, flags=re.I)) or TRUSTED.match(name))
+
+
 def _tag(item: str, name: str) -> str:
     found = re.search(rf"<{name}[^>]*>(.*?)</{name}>", item, re.S)
     if not found:
@@ -68,11 +151,11 @@ def _bing(topic: str) -> list:
     return out
 
 
-def _google(topic: str, days: int = None) -> list:
+def _google(topic: str, days: int = None, english: bool = False) -> list:
     """Stories on the topic; with no topic, Google's own top stories of the day. `days`: how old they may be (the
     channel's setting when not given, 0: any age)."""
     days = min(MAX_AGE_DAYS, WINDOWS[window()]) if days is None else days
-    m = _market()
+    m = {"hl": "en-IN", "ceid": "IN:en"} if english else _market()
     place = {"hl": m["hl"], "gl": "IN", "ceid": m["ceid"]}
     # Google answers 429 to a browser-like header from a script, and is fine with a short one
     res = requests.get("https://news.google.com/rss/search" if topic else "https://news.google.com/rss",
@@ -156,7 +239,7 @@ def top(topic: str = "", count: int = 6) -> list:
     """Today's top stories, on the topic if one is given, for the creator to choose from. Quick: no page is opened."""
     sources = ([("Google News", lambda: _google(topic)), ("Bing News", lambda: _bing(topic))] if topic.strip()
                else [("Google News", lambda: _google("")), ("Bing News", lambda: _bing("breaking news"))])
-    lists, failed = [], []
+    lists, failed = [feeds(topic)], []
     with ThreadPoolExecutor(max_workers=2) as pool:
         for (name, _), result in zip(sources, pool.map(lambda src: _try(src[1]), sources)):
             if result is None:
@@ -173,14 +256,30 @@ def top(topic: str = "", count: int = 6) -> list:
             for st in stories[:count]]
 
 
+def _alike(a: str, b: str) -> bool:
+    a, b = ({w for w in re.findall(r"[\w\u0900-\u0963]{3,}", t.lower())} for t in (a, b))
+    return len(a & b) >= 0.3 * max(1, min(len(a), len(b)))
+
+
+def _latin(title: str) -> bool:
+    return not re.search(r"[\u0900-\u097f]", title)
+
+
+def confirmed_by(title: str, topic: str = "") -> set:
+    """The trusted newsrooms that report this story within the days the channel allows."""
+    found = feeds(topic) + _google(_query(title), english=_latin(title))
+    return {re.sub(r"\s+on\s+MSN$", "", s["source"]) for s in found if s["time"] >= time.time() - WINDOWS[window()] * 86400
+            and trusted(s["source"]) and _alike(title, s["title"])}
+
+
 def earlier(title: str) -> list:
     """Reports that look like this headline and are older than the channel allows, oldest first: [{title, time}].
     Sites publish old stories again with a new date, so the date of one report alone proves nothing."""
     cut = time.time() - (WINDOWS[window()] + 1) * 86400
-    words = lambda text: {w for w in re.findall(r"[\w\u0900-\u0963]{3,}", text.lower())}
-    mine = words(title)
-    found = [s for s in _google(_query(title), days=0) if s["time"] and s["time"] < cut and s["time"] > time.time() - 400 * 86400
-             and len(words(s["title"]) & mine) >= 0.3 * max(1, min(len(mine), len(words(s["title"]))))]
+    before = time.strftime("%Y-%m-%d", time.gmtime(cut))  # asked for by date, or new reports crowd the old ones out
+    found = [s for s in _google(f"{_query(title)} before:{before}", days=0, english=_latin(title)) if s["time"] and s["time"] < cut and _alike(title, s["title"])]
+    same = lambda s: -len(set(s["title"].lower().split()) & set(title.lower().split()))
+    found = sorted(found, key=same)[:14]  # the most alike ones, then in order of time
     return sorted(({"title": s["title"], "time": s["time"]} for s in found), key=lambda s: s["time"])
 
 
@@ -201,6 +300,8 @@ def search(topic: str) -> list:
         except (requests.RequestException, ValueError) as exc:
             logs.add("news", f"{name} could not be searched: {exc}", level="warning")
     stories = _fresh_unique(found)
+    known = [s for s in stories if trusted(s.get("source"))]
+    stories = known or stories  # the facts come from trusted newsrooms whenever they report it
     readable = [s for s in stories if not s.get("headline_only")][:MAX_STORIES]
     headlines = [s for s in stories if s.get("headline_only")][:8]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -223,6 +324,8 @@ def brief(topic: str, stories: list, picked: bool = False) -> str:
 {chr(10).join(parts)}
 >>>
 {"The creator chose story [1]: the whole video is about that story. Use the others only where they add facts about the same event." + chr(10) if picked else ""}This is a NEWS video. Report what these stories say happened, newest and most important first:
+- A story given as a headline only: say no more about it than the headline itself says. Never fill gaps with guesses
+  or with what you remember: if the stories do not say it, it is not in the video.
 - Use only facts found in these stories: names, numbers, places and dates exactly as written. Invent nothing. Where the
   stories disagree or are unclear, say so plainly ("reports say ...") instead of choosing.
 - Pick the 2-4 developments that matter most to a viewer; you need not use every story. Leave out ads, menus and
