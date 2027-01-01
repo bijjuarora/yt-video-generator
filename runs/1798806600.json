@@ -3,11 +3,11 @@
  "slot_at": 1798806600.0,
  "slot": "01 Jan 18:00 IST",
  "started": 1798799479.9528615,
- "status": "making",
+ "status": "made",
  "run": "53125889782",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798799741.097235,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798799743.8703165,
  "story": "Starc not expecting to play white-ball cricket beyond 2027 World Cup",
  "story_url": "https://www.cricbuzz.com/cricket-news/141488/starc-not-expecting-to-play-white-ball-cricket-beyond-2027-world-cup-cricbuzzcom",
  "source": "Cricbuzz",
@@ -17,5 +17,11 @@
  "job": "2cb54dae85",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Mitchell Starc का संन्यास पर बड़ा ऐलान: 2027 World Cup होगा आखिरी!",
+ "description": "Mitchell Starc ने 2027 World Cup के बाद white-ball cricket को अलविदा कहने का फैसला किया है। अब उनका पूरा focus सिर्फ Test cricket पर रहेगा।\n\n#MitchellStarc #CricketNews #WorldCup2027 #AustraliaCricket\n\nMusic: \"Strength of the Titans\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 35.0,
+ "made": 1798799743.8702986,
+ "video": "/home/runner/work/_temp/data/jobs/2cb54dae85/video.mp4",
+ "backup": true
 }
