@@ -43,6 +43,7 @@ DEFAULTS = {
     "auto_news": "off",                 # on: news videos are made and uploaded by themselves at auto_news_times
     "auto_news_times": "05:00,06:00,17:00,18:00,18:35",  # India time (IST), when each video goes online
     "auto_news_topic": "",              # empty: the day's top news; else news on this topic
+    "news_window": "recent",            # how old a story may be: recent | today | upcoming | all (see news.WINDOWS)
     "auto_mode": "news",                # news: latest news videos | content: fresh topics from the channel's niche
     "auto_content_categories": "mythology, amazing facts, science, technology, AI",
     "auto_news_lead_min": 60,           # making starts this many minutes before its time

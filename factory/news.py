@@ -68,14 +68,16 @@ def _bing(topic: str) -> list:
     return out
 
 
-def _google(topic: str) -> list:
-    """Stories on the topic; with no topic, Google's own top stories of the day."""
+def _google(topic: str, days: int = None) -> list:
+    """Stories on the topic; with no topic, Google's own top stories of the day. `days`: how old they may be (the
+    channel's setting when not given, 0: any age)."""
+    days = min(MAX_AGE_DAYS, WINDOWS[window()]) if days is None else days
     m = _market()
     place = {"hl": m["hl"], "gl": "IN", "ceid": m["ceid"]}
     # Google answers 429 to a browser-like header from a script, and is fine with a short one
     res = requests.get("https://news.google.com/rss/search" if topic else "https://news.google.com/rss",
                        headers={"User-Agent": "Mozilla/5.0"}, timeout=20,
-                       params={"q": f"{topic} when:{MAX_AGE_DAYS}d", **place} if topic else place)
+                       params={"q": f"{topic} when:{days}d" if days else topic, **place} if topic else place)
     res.raise_for_status()
     out = []
     for item in res.text.split("<item>")[1:20]:
@@ -169,6 +171,17 @@ def top(topic: str = "", count: int = 6) -> list:
     stories = _fresh_unique(found)
     return [{k: st.get(k, "") for k in ("title", "url", "source", "time", "summary", "thumb", "headline_only")}
             for st in stories[:count]]
+
+
+def earlier(title: str) -> list:
+    """Reports that look like this headline and are older than the channel allows, oldest first: [{title, time}].
+    Sites publish old stories again with a new date, so the date of one report alone proves nothing."""
+    cut = time.time() - (WINDOWS[window()] + 1) * 86400
+    words = lambda text: {w for w in re.findall(r"[\w\u0900-\u0963]{3,}", text.lower())}
+    mine = words(title)
+    found = [s for s in _google(_query(title), days=0) if s["time"] and s["time"] < cut and s["time"] > time.time() - 400 * 86400
+             and len(words(s["title"]) & mine) >= 0.3 * max(1, min(len(mine), len(words(s["title"]))))]
+    return sorted(({"title": s["title"], "time": s["time"]} for s in found), key=lambda s: s["time"])
 
 
 def _try(fetch):

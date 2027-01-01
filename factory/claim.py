@@ -56,10 +56,12 @@ def _day(stamp: float):
 
 def used(records: list, at: float, besides: str = "") -> int:
     """How many videos the India day of `at` already has: online, scheduled, being made or ready for that day.
-    A video deleted after its upload still counts, a failed one that never went online does not."""
+    A video deleted after it was public still counts; one deleted before that, or a failed one, does not."""
     count = 0
     for r in records:
         rid, status = str(r.get("id", "")), r.get("status")
+        if status == "deleted" and float(r.get("deleted_at") or 0) < float(r.get("uploaded_at") or 0):
+            continue
         if rid == besides or r.get("test") or not (rid.isdigit() or rid.startswith("custom-")) or status == "skipped":
             continue
         when = float(r.get("uploaded_at") or r.get("taken_at") or r.get("upload_at") or r.get("slot_at") or 0)

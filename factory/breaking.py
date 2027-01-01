@@ -223,6 +223,9 @@ Return JSON only: {{"events": [{{"n": 0, "mark": 5, "confirmed": false, "routine
             good.append((mark, n))
     today = autopilot._same_day(time.time())
     for mark, n in sorted(good, reverse=True):
+        if autopilot.old_event(events[n]["title"]):
+            notes.append(f"old news: {events[n]['title'][:60]}")
+            continue
         if autopilot._drop_repeats([dict(events[n])], today):
             return events[n], "; ".join(notes)
         notes.append(f"already covered today: {events[n]['title'][:60]}")
