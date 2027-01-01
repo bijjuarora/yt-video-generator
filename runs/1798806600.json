@@ -2,7 +2,10 @@
  "id": "1798806600",
  "slot_at": 1798806600.0,
  "slot": "01 Jan 18:00 IST",
- "started": 1798799436.5517402,
- "status": "claimed",
- "run": "53125889782"
+ "started": 1798799479.9528615,
+ "status": "making",
+ "run": "53125889782",
+ "test": false,
+ "stage": "Picking the news story",
+ "stage_at": 1798799479.9539661
 }
