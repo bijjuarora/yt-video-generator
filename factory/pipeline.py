@@ -11,7 +11,7 @@ import threading
 import time
 import traceback
 
-from . import cloud_render, config, director, logs, models, motion, music, news, scenes, social, speed, store, upload_times, visuals, voice, writer, youtube
+from . import cloud_render, config, director, logs, models, motion, music, news, scenes, social, speed, store, thumbs, upload_times, visuals, voice, writer, youtube
 
 FPS = 30
 BREAKING = """
@@ -379,7 +379,19 @@ def _build(job_id: str) -> None:
             thumb_image = "thumb_bg.jpg"
     pictured = [i for i, sh in enumerate(shots) if sh["kind"] != "none" and not sh.get("graphic")]
     thumb_shot = thumb.get("from") if thumb.get("from") in pictured else (pictured[0] if pictured else 0)
-    props = {"newsCuts": fast, "music": track, "musicMood": mood, "width": width, "height": height, "frames": total_frames, "shots": shots,
+    real = {}
+    if found and found.get("photos"):  # the real news photos of the video, cut close on the people
+        _say(job_id, 29, "Designing thumbnail")
+        try:
+            real = thumbs.make(job_dir, title, script["lines"], found["photos"], width, height)
+        except Exception as exc:  # the video never waits for its thumbnail: the plain design is used instead
+            logs.add("thumbnail", f"The photo thumbnail failed, the simple one is used: {exc}", traceback.format_exc(),
+                     job=job_id, level="warning")
+    if real:
+        thumb = {**thumb, **{k: real[k] for k in ("words", "highlight", "badge") if real[k]}}
+        if job.get("breaking"):
+            thumb["badge"] = "🔴 ब्रेकिंग न्यूज़"
+    props = {"thumbPhotos": real.get("files", []), "thumbLayout": real.get("layout", ""), "newsCuts": fast, "music": track, "musicMood": mood, "width": width, "height": height, "frames": total_frames, "shots": shots,
              "thumbnailText": thumb.get("words") or script.get("thumbnail_text") or job["topic"],
              "thumbHighlight": thumb.get("highlight", ""), "thumbBadge": thumb.get("badge", ""), "thumbShot": thumb_shot,
              "thumbImage": thumb_image}

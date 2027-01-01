@@ -133,8 +133,12 @@ def upload(video: Path, thumbnail: Path, meta: dict, publish_at: float = 0.0, ca
     video_id = done.json()["id"]
     if thumbnail.is_file():  # needs a phone-verified channel; failure is not fatal
         try:
-            res = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
-                                headers={**_headers(), "Content-Type": "image/jpeg"}, data=thumbnail.read_bytes(), timeout=60)
+            for wait in (0, 5, 15):  # a video that has just arrived is sometimes not ready for its thumbnail yet
+                time.sleep(wait)
+                res = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
+                                    headers={**_headers(), "Content-Type": "image/jpeg"}, data=thumbnail.read_bytes(), timeout=60)
+                if res.ok or res.status_code not in (404, 409, 429, 500, 502, 503):
+                    break
             if not res.ok:
                 logs.add("upload youtube", f"YouTube did not take the thumbnail ({res.status_code})", res.text[:400],
                          level="warning")

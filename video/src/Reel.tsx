@@ -17,6 +17,7 @@ export type Props = { frames: number; shots: Shot[]; thumbnailText: string; widt
   music?: string; musicMood?: string;
   newsCuts?: boolean; // fast news channel transitions instead of the soft dissolves
   thumbHighlight?: string; thumbBadge?: string; thumbShot?: number; // the thumbnail's bright word, label and picture
+  thumbPhotos?: string[]; thumbLayout?: string; // one or two real news photos, cut to size by factory/thumbs.py
   thumbImage?: string; // a picture made only for the thumbnail (content videos)
 };
 // A soft colour wash so that each mood also looks different.
@@ -228,7 +229,98 @@ const BADGE: Record<string, string> = {
   mystery: "#7c3aed", facts: "#e11d48", energetic: "#ef4444", sports: "#ef4444", calm: "#0ea5a4", sad: "#2563eb", devotional: "#f97316",
 };
 
-export const Thumbnail: React.FC<Props> = ({ shots, thumbnailText, thumbHighlight = "", thumbBadge = "", thumbShot, thumbImage = "", musicMood = "" }) => {
+/** The largest size at which the words fit into the space, and their lines. Measured with the real font. */
+const fitWords = (words: string[], maxWidth: number, maxHeight: number, biggest: number): { size: number; lines: number[][] } => {
+  const ctx = document.createElement("canvas").getContext("2d")!;
+  ctx.font = `900 100px ${FONT}`;
+  const wide = words.map((w) => ctx.measureText(w).width / 100);
+  for (let size = biggest; ; size -= 6) {
+    const lines: number[][] = [[]];
+    let used = 0;
+    wide.forEach((w, i) => {
+      const need = w * size + 0.42 * size; // the gaps and the box around the bright word
+      if (used + need > maxWidth && lines[lines.length - 1].length) { lines.push([]); used = 0; }
+      lines[lines.length - 1].push(i);
+      used += need;
+    });
+    const fits = wide.every((w) => w * size + 0.42 * size <= maxWidth) && lines.length * size * 1.28 <= maxHeight;
+    if (fits || size <= 60) return { size, lines };
+  }
+};
+
+/** News thumbnail: one or two real photos, a news panel below them with the headline. Nothing covers a face. */
+const NewsThumbnail: React.FC<{ photos: string[]; layout: string; words: string[]; bright: number; badge: string; accent: string }> = (
+  { photos, layout, words, bright, badge, accent }) => {
+  const { width, height } = useVideoConfig();
+  const tall = height > width * 1.4;
+  const unit = Math.min(width, height) / 1080;
+  const room = tall ? Math.round(height * 0.67) : height; // the photos' part, as in factory/thumbs.py
+  const textTop = tall ? room + 15 * unit : height * 0.6;
+  const textHeight = tall ? 400 * unit : height * 0.34; // ends above the strip that phones cover with the title
+  const { size, lines } = fitWords(words, width - 80 * unit, textHeight, 230 * unit);
+  const side = layout === "faces" || !tall;
+  const slant = 90 * unit;
+  const two = photos.length > 1;
+  const pic = (file: string, style: React.CSSProperties) => <Img src={staticFile(file)} style={{ position: "absolute", objectFit: "cover", ...style }} />;
+  const half = side ? Math.round(width * 0.56) : Math.round(room * 0.54);
+  const mid = side ? width / 2 : room / 2;
+  const edge = (d: number) => side // the slanted line between the photos, moved by d
+    ? [[mid + slant / 2 + d, 0], [mid - slant / 2 + d, room]] : [[0, mid + slant / 2 + d], [width, mid - slant / 2 + d]];
+  const points = (list: number[][]) => list.map(([x, y]) => `${x},${y}`).join(" ");
+  const line = 9 * unit;
+  return (
+    <AbsoluteFill style={{ background: "#070b1f", overflow: "hidden" }}>
+      {two ? (
+        <>
+          <div style={{ position: "absolute", inset: 0 }}>{pic(photos[0], side ? { left: 0, top: 0, width: half, height: room } : { left: 0, top: 0, width, height: half })}</div>
+          <div style={{ position: "absolute", left: 0, top: 0, width, height: room, clipPath: `polygon(${[...edge(0), ...(side ? [[width, room], [width, 0]] : [[width, room], [0, room]])]
+            .map(([x, y]) => `${x}px ${y}px`).join(",")})` }}>
+            {pic(photos[1], side ? { right: 0, top: 0, width: half, height: room } : { left: 0, bottom: 0, width, height: half })}
+          </div>
+          <svg width={width} height={room} style={{ position: "absolute", left: 0, top: 0, filter: "drop-shadow(0 0 14px rgba(0,0,0,0.8))" }}>
+            <polygon points={points([...edge(-line), ...edge(line).reverse()])} fill="#fff" />
+          </svg>
+        </>
+      ) : pic(photos[0], { left: 0, top: 0, width, height: room })}
+      <div style={{ position: "absolute", left: 0, top: 0, width, height: room, boxShadow: `inset 0 0 ${150 * unit}px rgba(0,0,0,0.5)`,
+        background: tall ? "linear-gradient(transparent 78%, rgba(7,11,31,0.75) 100%)" : "linear-gradient(transparent 45%, rgba(7,11,31,0.95) 82%)" }} />
+      {tall ? (
+        <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }}>
+          <defs>
+            <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#14226b" /><stop offset="1" stopColor="#070b1f" />
+            </linearGradient>
+          </defs>
+          <polygon points={points([[0, room - 50 * unit], [width, room - 110 * unit], [width, height], [0, height]])} fill={accent} />
+          <polygon points={points([[0, room - 26 * unit], [width, room - 86 * unit], [width, height], [0, height]])} fill="url(#panel)" />
+        </svg>
+      ) : null}
+      {badge ? (
+        <div style={{ position: "absolute", left: 40 * unit, top: textTop - (tall ? 150 : 120) * unit, transform: "rotate(-3.2deg)", background: accent,
+          color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 62 * unit, lineHeight: 1.3, padding: `${8 * unit}px ${30 * unit}px`,
+          borderRadius: 14 * unit, border: `${5 * unit}px solid #fff`, boxShadow: `0 ${10 * unit}px ${30 * unit}px rgba(0,0,0,0.6)` }}>
+          {badge}
+        </div>
+      ) : null}
+      <div style={{ position: "absolute", left: 0, width, top: textTop, height: textHeight, display: "flex", flexDirection: "column", justifyContent: "center",
+        fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.28, whiteSpace: "nowrap" }}>
+        {lines.map((group, l) => (
+          <div key={l} style={{ display: "flex", justifyContent: "center", gap: size * 0.2 }}>
+            {group.map((i) => (
+              <span key={i} style={i === bright
+                ? { background: YELLOW, color: "#0a0a10", padding: `0 ${size * 0.13}px`, borderRadius: size * 0.1, transform: "rotate(-2deg)", boxShadow: `0 ${size * 0.06}px 0 ${accent}` }
+                : { color: "#fff", ...outline(size * 0.09), textShadow: `0 ${size * 0.05}px ${size * 0.14}px rgba(0,0,0,0.8)` }}>
+                {words[i]}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Thumbnail: React.FC<Props> = ({ thumbPhotos = [], thumbLayout = "one", shots, thumbnailText, thumbHighlight = "", thumbBadge = "", thumbShot, thumbImage = "", musicMood = "" }) => {
   const picked = thumbShot !== undefined ? shots[thumbShot] : undefined;
   const shot = picked && picked.kind !== "none" && !picked.graphic ? picked : shots.find((s) => s.kind !== "none" && !s.graphic) ?? shots[0];
   const words = thumbnailText.split(" ").filter(Boolean);
@@ -241,6 +333,9 @@ export const Thumbnail: React.FC<Props> = ({ shots, thumbnailText, thumbHighligh
   const unit = Math.min(width, height) / 1080;
   const size = (words.length <= 2 ? 205 : words.length === 3 ? 180 : 160) * unit;
   const accent = BADGE[musicMood] ?? "#e11d48";
+  if (thumbPhotos.length) {
+    return <NewsThumbnail photos={thumbPhotos} layout={thumbLayout} words={words} bright={bright} badge={thumbBadge} accent={accent} />;
+  }
   return (
     <AbsoluteFill style={{ background: "#05030a", overflow: "hidden" }}>
       {thumbImage ? (
