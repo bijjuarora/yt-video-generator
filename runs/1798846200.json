@@ -3,10 +3,10 @@
  "slot_at": 1798846200.0,
  "slot": "02 Jan 05:00 IST",
  "started": 1798845326.2419462,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "53202585523",
  "test": false,
- "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage": "Online (late) on YouTube, Facebook, Instagram",
  "stage_at": 1798845361.7542012,
  "story": "Kohli frenzy at Eden as fan breaches security, Rohit to miss 1st ODI practice",
  "story_url": "https://www.indiatoday.in/sports/cricket/story/virat-kohli-fan-frenzy-eden-gardens-rohit-sharma-miss-practice-zimbabwe-odi-3073495-2027-01-01?utm_source=rss",
@@ -26,71 +26,38 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/PS8_IidiI8A",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/30071947615733790"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/30071947615733790",
+  "instagram": "https://www.instagram.com/reel/Dhq9hAhSxsn/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798846200.0,
- "uploaded_at": 1798846200.0,
- "finished": 1798839438.5059524,
+ "uploaded_at": 1798845411.5620332,
+ "finished": 1798845414.1340857,
  "metrics": {
-  "machine": "GitHub Actions 1000000638",
+  "machine": "GitHub Actions 1000000646",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 36.0,
-  "cpu_peak_pct": 95.9,
+  "cpu_avg_pct": 23.8,
+  "cpu_peak_pct": 93.1,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.81,
-  "app_peak_gb": 0.46,
-  "tools_peak_gb": 0.83,
+  "ram_peak_used_gb": 1.57,
+  "app_peak_gb": 0.07,
+  "tools_peak_gb": 0.44,
   "gpu": "none",
-  "disk_free_gb": 89.8,
-  "seconds": 312,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 96
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 18
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 18
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 24
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 115
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 21
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 11
-   }
-  ]
+  "disk_free_gb": 90.1,
+  "seconds": 52,
+  "steps": []
  },
  "logs": [
   {
-   "time": 1798839248.6269662,
+   "time": 1798845414.133461,
    "level": "warning",
-   "area": "gemini",
-   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "area": "autopilot",
+   "message": "The 02 Jan 05:00 IST video went online -13 minutes late",
    "detail": ""
   }
  ],
  "rescue_run": "53214845427",
- "rescue_started": 1798845361.7541986
+ "rescue_started": 1798845361.7541986,
+ "rescued": true
 }
