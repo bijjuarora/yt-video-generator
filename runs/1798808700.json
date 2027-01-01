@@ -2,8 +2,8 @@
  "id": "1798808700",
  "slot_at": 1798808700.0,
  "slot": "01 Jan 18:35 IST",
- "started": 1798802192.6147485,
- "status": "scheduled",
+ "started": 1798808447.6475854,
+ "status": "rescuing",
  "run": "53130634325",
  "test": false,
  "stage": "Scheduled: YouTube and Facebook go public at 18:35 IST; Instagram is posted at 18:35 IST",
@@ -97,5 +97,6 @@
    "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
    "detail": ""
   }
- ]
+ ],
+ "rescue_run": "53141989462"
 }
