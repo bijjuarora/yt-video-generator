@@ -200,6 +200,12 @@ def _wake() -> None:
         pass
 
 
+def _suggested(folder: Path) -> list:
+    """The stories already mailed in the last day, answered or not: each is asked about once, in any language."""
+    tips = [o["suggestion"] for o in _read_all(folder) if o.get("suggestion")]
+    return [{"story": t["title"], "title": t.get("hindi", "")} for t in tips if t.get("title") and t.get("at", 0) > time.time() - 86400]
+
+
 def judge(events: list) -> tuple:
     """(event, why) for the one that deserves a video now, or (None, why not)."""
     from . import autopilot, news, writer
@@ -229,14 +235,14 @@ Return JSON only: {{"events": [{{"n": 0, "mark": 5, "confirmed": false, "routine
         if mark >= GOOD_ENOUGH and item.get("confirmed") is True and item.get("routine") is False:
             events[n]["hindi"] = " ".join(str(item.get("hindi") or "").split())[:200]
             good.append((mark, n))
-    today = autopilot._same_day(time.time())
+    today = autopilot._same_day(time.time()) + _suggested(autopilot._history_dir().parent / "breaking")
     for mark, n in sorted(good, reverse=True):
         if autopilot.old_event(events[n]["title"]):
             notes.append(f"old news: {events[n]['title'][:60]}")
             continue
         if autopilot._drop_repeats([dict(events[n])], today):
             return events[n], "; ".join(notes)
-        notes.append(f"already covered today: {events[n]['title'][:60]}")
+        notes.append(f"already covered or suggested: {events[n]['title'][:60]}")
     return None, "; ".join(notes) or "no answer"
 
 
