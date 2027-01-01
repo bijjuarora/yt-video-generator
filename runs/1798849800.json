@@ -7,5 +7,11 @@
  "run": "53209663899",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798842671.4365976
+ "stage_at": 1798842671.4365976,
+ "story": "Sports Ministry invites IPL stakeholders for brainstorming session on Jan 13",
+ "story_url": "https://www.thehindu.com/sport/cricket/sports-ministry-invites-ipl-stakeholders-for-brainstorming-session-on-jan-13/article71881456.ece",
+ "source": "The Hindu",
+ "why": "Sports Ministry brainstorming session for IPL has a huge national impact for cricket fans.",
+ "category": "Cricket",
+ "kind": "news"
 }
