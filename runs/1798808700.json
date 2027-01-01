@@ -3,11 +3,11 @@
  "slot_at": 1798808700.0,
  "slot": "01 Jan 18:35 IST",
  "started": 1798802192.6147485,
- "status": "making",
+ "status": "made",
  "run": "53130634325",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798802630.778926,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798802633.5665793,
  "story": "Virat Kohli announces major career news outside cricket",
  "story_url": "https://gulfnews.com/sport/cricket/virat-kohli-announces-major-career-news-outside-cricket-1.500802523",
  "source": "Gulf News",
@@ -17,5 +17,11 @@
  "job": "f0b4baadfb",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Virat Kohli का बड़ा ऐलान: 2027 में शुरू किया पहला offline retail store",
+ "description": "Virat Kohli ने 2027 की शुरुआत में अपने brand one8 का पहला offline store Jaipur में launch कर दिया है। जानिए क्यों वो store opening में शामिल नहीं हो पाए और आगे उनका क्या plan है।\n\n#ViratKohli #one8 #BusinessNews #CricketNews #TeamIndia\n\nMusic: \"News Theme\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 36.4,
+ "made": 1798802633.566565,
+ "video": "/home/runner/work/_temp/data/jobs/f0b4baadfb/video.mp4",
+ "backup": true
 }
