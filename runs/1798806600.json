@@ -7,11 +7,15 @@
  "run": "53125889782",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798799479.9539661,
+ "stage_at": 1798799485.955574,
  "story": "Starc not expecting to play white-ball cricket beyond 2027 World Cup",
  "story_url": "https://www.cricbuzz.com/cricket-news/141488/starc-not-expecting-to-play-white-ball-cricket-beyond-2027-world-cup-cricbuzzcom",
  "source": "Cricbuzz",
  "why": "High-impact sports news with a prominent international player discussing his retirement timeline.",
  "category": "Cricket",
- "kind": "news"
+ "kind": "news",
+ "job": "2cb54dae85",
+ "render_worker": {
+  "used": false
+ }
 }
