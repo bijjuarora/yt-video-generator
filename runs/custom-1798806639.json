@@ -3,14 +3,14 @@
  "kind": "custom",
  "slot_at": 1798817787.0706534,
  "started": 1798817787.0706537,
- "status": "made",
+ "status": "uploading",
  "run": "53159634589",
  "story": "Saim Ayub smashes 264 to equal Rohit Sharma's List A record",
  "category": "Breaking news",
  "slot": "Breaking news · 01 Jan 21:06 IST",
  "breaking": true,
- "stage": "Video ready (render complete)",
- "stage_at": 1798818165.2078497,
+ "stage": "Uploading",
+ "stage_at": 1798818173.0694063,
  "job": "50d2f93686",
  "render_worker": {
   "used": false
