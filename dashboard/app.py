@@ -18,6 +18,8 @@ from urllib.parse import urlparse
 import requests
 from flask import Flask, Response, jsonify, redirect, render_template_string, request, session
 
+from factory.claim import DAY_MAX, used  # standard library only
+
 REPO = os.environ.get("GITHUB_REPO", "").strip()  # owner/name of the repo that makes the videos (set on Render)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PASSWORD = os.environ.get("DASHBOARD_PASSWORD", "")
@@ -169,7 +171,7 @@ def _records(problems: list) -> list:
                         ("Add a GITHUB_TOKEN on Render to raise GitHub's limit." if res.status_code in (403, 429) else ""))
         return [rec for _, rec in _cache["files"].values()]
     wanted = {i["path"]: i["sha"] for i in res.json().get("tree", [])
-              if i["path"].startswith("runs/") and i["path"].endswith(".json")}
+              if i["path"].startswith(("runs/", "breaking/")) and i["path"].endswith(".json")}
     kept = {}
     for path, sha in wanted.items():
         old = _cache["files"].get(path)
@@ -308,6 +310,19 @@ def _own_machine() -> dict:
     return info
 
 
+def _open_tip(note: dict, now: float) -> bool:
+    """A breaking news topic that factory/breaking.py suggested and nobody has answered yet."""
+    tip = note.get("suggestion") or {}
+    return str(note.get("id", "")).startswith("breaking-") and tip.get("state") == "open" and tip.get("until", 0) > now
+
+
+def _day_full(at: float, besides: str = "") -> bool:
+    """Never more than DAY_MAX videos a day. The run checks it again; here it is only to say so at once."""
+    with _lock:
+        _cache["at"] = 0
+    return used(data()["all"], at, besides) >= DAY_MAX
+
+
 _started: list = []  # Create requests sent to GitHub, until their run shows up
 
 
@@ -319,11 +334,13 @@ def data() -> dict:
         problems: list = []
         now = time.time()
         try:
-            records = [r for r in _records(problems)  # videos only, not the mail notes
+            notes = _records(problems)
+            records = [r for r in notes  # videos only, not the mail notes
                        if str(r.get("id", "")).isdigit() or str(r.get("id", "")).startswith(("test-", "custom-"))]
         except requests.RequestException as exc:
             problems.append(f"GitHub could not be reached: {exc}")
-            records = []
+            records, notes = [], []
+        tips = sorted((dict(n["suggestion"], id=n["id"]) for n in notes if _open_tip(n, now)), key=lambda t: -t["at"])
         try:
             runs = [r for r in _actions(problems)
                     if not (r["conclusion"] == "success" and (r["minutes"] or 0) < 2.5)]  # quick checks: nothing due
@@ -373,7 +390,7 @@ def data() -> dict:
         upcoming = [s["at"] for s in slots if s["at"] > now] or [s["at"] + 86400 for s in slots]
         result = {
             "health": health, "why": why, "problems": problems, "now": now, "next": min(upcoming) if upcoming else 0,
-            "slots": slots, "records": records[:40], "runs": runs, "errors": errors[:30], "making": making, "started": started,
+            "tips": tips, "slots": slots, "records": records[:40], "all": records, "runs": runs, "errors": errors[:30], "making": making, "started": started,
             "week": {"total": len(week), "uploaded": sum(r.get("status") == "uploaded" for r in week),
                      "failed": sum(r.get("status") == "failed" for r in week),
                      "avg_make_min": round(sum(r["made"] - r["started"] for r in made) / len(made) / 60, 1) if made else None,
@@ -394,7 +411,7 @@ _tries: dict = {}  # address -> [failed login times], to slow down password gues
 
 @app.before_request
 def guard():
-    if request.path in ("/healthz", "/login", "/manifest.webmanifest", "/sw.js", "/offline") or request.path.startswith("/static/"):
+    if request.path in ("/healthz", "/login", "/manifest.webmanifest", "/sw.js", "/offline") or request.path.startswith(("/static/", "/approve/")):
         return None  # the app files a phone needs to install the dashboard; they hold no data
     if not PASSWORD:
         return Response("Set DASHBOARD_PASSWORD in Render's environment settings to open the dashboard.", 503)
@@ -549,7 +566,7 @@ def healthz():
 
 @app.get("/api/data")
 def api_data():
-    return jsonify(data())
+    return jsonify({k: v for k, v in data().items() if k != "all"})
 
 
 def _page(tab: str, body: str, title: str, **ctx):
@@ -564,6 +581,9 @@ def _page(tab: str, body: str, title: str, **ctx):
 
 @app.get("/")
 def home():
+    if request.args.get("fresh"):  # from the breaking news mail: the suggestion is only seconds old
+        with _lock:
+            _cache["at"] = 0
     return _page("overview", OVERVIEW, "Overview", refresh=True, msg=request.args.get("msg", ""))
 
 
@@ -634,17 +654,17 @@ def _same_site() -> bool:
     return urlparse(origin).netloc == request.host
 
 
-def _update_record(rid: str, **changes) -> bool:
+def _update_record(rid: str, folder: str = "runs", **changes) -> bool:
     """Changes one run record in the autopilot-data branch (the runs and the checker read it)."""
     import base64 as b64
     for _ in range(3):
-        res = _api("GET", f"/contents/runs/{rid}.json", params={"ref": "autopilot-data"})
+        res = _api("GET", f"/contents/{folder}/{rid}.json", params={"ref": "autopilot-data"})
         if not res.ok:
             return False
         meta = res.json()
         rec = json.loads(b64.b64decode(meta["content"]))
         rec.update(changes)
-        put = _api("PUT", f"/contents/runs/{rid}.json", json={
+        put = _api("PUT", f"/contents/{folder}/{rid}.json", json={
             "message": f"Dashboard: {changes.get('stage', 'change')}", "sha": meta["sha"], "branch": "autopilot-data",
             "content": b64.b64encode(json.dumps(rec, ensure_ascii=False, indent=1).encode()).decode()})
         if put.ok:
@@ -684,7 +704,9 @@ def waiting_action(rid: str, action: str):
     item = _known(rid)
     if not item:
         return redirect("/waiting?fresh=1&msg=That video is not waiting any more.", 303)
-    if action == "upload":
+    if action == "upload" and not (item.get("record") or {}).get("links") and _day_full(time.time(), rid):
+        msg = f"Today already has {DAY_MAX} videos online or being made. Post it tomorrow."
+    elif action == "upload":
         res = _api("POST", f"/actions/workflows/{WORKFLOW}/dispatches",
                    json={"ref": "main", "inputs": {"slot": f"rescue:{rid}", "mode": "upload"}})
         msg = ("Upload started: it is online in about 3 minutes." if res.status_code == 204
@@ -765,6 +787,8 @@ def create_video():
             return redirect("/create?msg=Choose a time in the future, or Upload now.", 303)
     elif when == "keep":
         upload_at = -1
+    if upload_at != -1 and _day_full(upload_at or time.time(), rid):
+        return redirect(f"/create?msg=That day already has {DAY_MAX} videos. Choose another day, or keep it waiting.", 303)
     job = {"topic": topic, "kind": "news" if request.form.get("kind") == "news" else "content",
            "instructions": str(request.form.get("instructions") or "")[:3000], "upload_at": upload_at,
            "duration": _number(request.form.get("length"), 60, 30, 120)}
@@ -779,6 +803,73 @@ def create_video():
            "at": "Started: it goes online at the time you chose.", "keep": "Started: it appears in the Waiting tab in about 25 minutes.",
            }.get(when, "Started: it goes online in about 25 minutes.")
     return redirect(f"/?msg={requests.utils.quote(msg)}", 303)
+
+
+def _tip_note(rid: str) -> dict:
+    """The newest copy of a breaking news note, straight from GitHub."""
+    if not re.fullmatch(r"breaking-\d+", rid):
+        return {}
+    try:
+        res = _api("GET", f"/contents/breaking/{rid}.json", params={"ref": "autopilot-data"})
+        return json.loads(base64.b64decode(res.json()["content"])) if res.ok else {}
+    except (requests.RequestException, ValueError, KeyError):
+        return {}
+
+
+def _answer_tip(rid: str, note: dict, accept: bool) -> str:
+    """Accept: the suggested breaking news is made into a video and uploaded at once. Reject: nothing is made."""
+    if not _open_tip(note, time.time()):
+        return "This suggestion was already answered or is too old."
+    tip = note["suggestion"]
+    if accept and _day_full(time.time()):
+        return f"Today already has {DAY_MAX} videos online or being made, so this one cannot be added."
+    if not accept:
+        ok = _update_record(rid, "breaking", suggestion={**tip, "state": "rejected"}, stage="breaking news rejected")
+        return "Rejected: no video is made." if ok else "GitHub did not save it. Please try again."
+    # answered first, so a second click cannot start it twice; the id is fixed too, and a claimed id is never made again
+    if not _update_record(rid, "breaking", suggestion={**tip, "state": "accepted"}, stage="breaking news accepted"):
+        return "GitHub did not save it. Please try again."
+    try:
+        code = _api("POST", f"/actions/workflows/{WORKFLOW}/dispatches", json={"ref": "main", "inputs": {
+            "slot": f"custom:{rid.replace('breaking', 'custom')}", "mode": "upload",
+            "job": json.dumps(tip["job"], ensure_ascii=False)}}).status_code
+    except requests.RequestException:
+        code = 0
+    if code != 204:
+        _update_record(rid, "breaking", suggestion=tip, stage="breaking news could not start")
+        return f"GitHub did not start it ({code}). Please try again."
+    with _lock:
+        _started.append({"topic": tip["title"], "at": time.time()})
+    return "Approved: the video is being made and goes online in about 25 minutes."
+
+
+@app.post("/breaking/<rid>/<action>")
+def breaking_answer(rid: str, action: str):
+    if not _same_site() or action not in ("accept", "reject"):
+        return Response("Refused.", 403)
+    text = _answer_tip(rid, _tip_note(rid), action == "accept")
+    return redirect(f"/?fresh=1&msg={requests.utils.quote(text)}", 303)
+
+
+@app.route("/approve/<rid>/<key>", methods=["GET", "POST"])
+def approve(rid: str, key: str):
+    """The button in the breaking news mail. No login: the long key is only in that mail, works for one story and a few
+    hours. Opening the page changes nothing (mail programs open links by themselves); only its buttons do."""
+    note = _tip_note(rid)
+    tip = note.get("suggestion") or {}
+    if not hmac.compare_digest(hashlib.sha256(key.encode()).hexdigest(), str(tip.get("key") or "")):
+        return Response("This link is not valid, or the news is too old.", 404)
+    done = ""
+    if request.method == "POST":
+        done = _answer_tip(rid, note, request.form.get("answer") == "accept")
+    elif not _open_tip(note, time.time()):
+        done = {"accepted": "Already approved: the video is being made or is online.",
+                "rejected": "Already rejected: no video is made."}.get(tip.get("state"), "Too old: no video is made.")
+    retry = "try again" in done
+    res = Response(render_template_string(APPROVE, tip=tip, done=done, retry=retry, safe=_safe, when=_when))
+    res.headers["Referrer-Policy"] = "no-referrer"
+    res.headers["Cache-Control"] = "no-store"
+    return res
 
 
 @app.post("/skip/<rid>")
@@ -804,6 +895,23 @@ def skip_slot(rid: str):
         _cache["at"] = 0
     return redirect("/", 303)
 
+
+APPROVE = """<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Breaking news</title><style>
+:root{--bg:#f4f6fa;--card:#fff;--line:#e2e6ee;--text:#151a26;--mute:#5d6678;--red:#cc2f35}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--line:#2a2f3d;--text:#e6e8ee;--mute:#9aa1b2;--red:#e5484d}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,'Nirmala UI',sans-serif}
+main{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+h1{font-size:22px;line-height:1.35;margin:4px 0 8px}p{margin:0 0 12px}.m{color:var(--mute);font-size:14px}.r{color:var(--red);font-weight:700;margin:0}
+a{color:inherit}button{width:100%;min-height:50px;border-radius:10px;font:700 16px system-ui;cursor:pointer;margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.go{background:var(--red);border-color:var(--red);color:#fff}.done{font-weight:700;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><main><p class="r">Breaking news</p><h1>{{ tip.hindi or tip.title }}</h1>{% if tip.hindi %}<p>{{ tip.title }}</p>{% endif %}
+<p class="m">{{ tip.sources | length }} news sites: {{ tip.sources[:6] | join(', ') }}{% if safe(tip.url) %} · <a href="{{ safe(tip.url) }}" rel="noreferrer">Khabar padhein</a>{% endif %}</p>
+{% if done %}<p class="done" role="status">{{ done }}</p>{% endif %}
+{% if not done or retry %}<form method="post" onsubmit="var f=this;setTimeout(function(){f.querySelectorAll('button').forEach(function(b){b.disabled=true});f.querySelector('.go').textContent='Ruk jaiye...'},0)">
+<button class="go" name="answer" value="accept">Approve: video banao aur post karo</button><button name="answer" value="reject">Reject</button></form>
+<p class="m" style="margin:14px 0 0">{{ when(tip.until) }} IST tak jawab na dein to video nahi banega.</p>{% endif %}
+</main></body></html>"""
 
 LOGIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Log in · News videos</title>%%PWA%%
@@ -1091,6 +1199,14 @@ OVERVIEW = """
 <h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Today</h1>
 <p class="mute" style="margin:0">{{ d.why }}{% if d.next %} Next video goes online {{ when(d.next) }} IST.{% endif %}</p>
 {% if msg %}<div class="note">{{ msg }}</div>{% endif %}
+{% for t in d.tips %}<div class="card" style="border-color:var(--red)"><h2>Breaking news: make a video?</h2>
+ <div style="font-size:17px;font-weight:700">{{ t.hindi or t.title }}</div>
+ {% if t.hindi %}<div style="margin-top:2px">{{ t.title }}</div>{% endif %}
+ <div class="mute" style="font-size:12px;margin-top:4px">Found {{ when(t.at) }} · {{ t.sources | length }} news sites: {{ t.sources[:6] | join(', ') }}{% if safe(t.url) %} · <a href="{{ safe(t.url) }}" target="_blank" rel="noreferrer">Read the news</a>{% endif %}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+  <form method="post" action="/breaking/{{ t.id }}/accept" onsubmit="return confirm('Make this video and post it on YouTube, Facebook and Instagram as soon as it is ready?')"><button>Accept: make and post</button></form>
+  <form method="post" action="/breaking/{{ t.id }}/reject"><button class="alt">Reject</button></form></div>
+ <div class="mute" style="font-size:12px;margin-top:8px">No answer by {{ when(t.until) }} IST: no video is made.</div></div>{% endfor %}
 {% if d.making or d.started %}<div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Making now</h2>
  {% for x in d.started %}<div class="mk"><div class="mk-top"><b>{{ x.topic }}</b><span class="tag t-blue">Starting</span></div>
   <div class="pbar"><span style="width:3%"></span></div><div class="mute" style="font-size:12px">Waiting for GitHub to start it (about 1 minute)…</div></div>{% endfor %}

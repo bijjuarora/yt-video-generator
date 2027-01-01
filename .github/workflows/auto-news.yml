@@ -43,7 +43,7 @@ env:
   AUTO_NEWS_MODE: ${{ vars.AUTO_NEWS_MODE }}
   AUTO_NEWS_WHEN: ${{ vars.AUTO_NEWS_WHEN }}
   AUTO_VIDEO_SECONDS: ${{ vars.AUTO_VIDEO_SECONDS }}
-  AUTO_BREAKING: ${{ vars.AUTO_BREAKING }}           # off (default), wait or upload: see factory/breaking.py
+  AUTO_BREAKING: ${{ vars.AUTO_BREAKING }}           # off (default), ask or upload: see factory/breaking.py
   AUTO_BREAKING_MAX: ${{ vars.AUTO_BREAKING_MAX }}
   DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
   AUTO_CONTENT_CATEGORIES: ${{ vars.AUTO_CONTENT_CATEGORIES }}
@@ -80,6 +80,7 @@ jobs:
         env:
           AUTOPILOT_DIR: autopilot-data/runs
           GITHUB_TOKEN: ${{ github.token }}   # to see whether the run that holds a video is still alive
+          CUSTOM_JOB: ${{ inputs.job }}
         run: |
           MODE="${{ inputs.mode }}"; [ -z "$MODE" ] && MODE=upload
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"

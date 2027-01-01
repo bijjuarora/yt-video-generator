@@ -47,6 +47,53 @@ def nearest(hhmm: str, now: float = None) -> float:
 
 
 ACTIVE = ("claimed", "making", "made", "waiting", "rescuing")
+DAY_MAX = 5  # never more videos online in one India day than this, whoever asked for them
+
+
+def _day(stamp: float):
+    return datetime.fromtimestamp(stamp, IST).date()
+
+
+def used(records: list, at: float, besides: str = "") -> int:
+    """How many videos the India day of `at` already has: online, scheduled, being made or ready for that day.
+    A video deleted after its upload still counts, a failed one that never went online does not."""
+    count = 0
+    for r in records:
+        rid, status = str(r.get("id", "")), r.get("status")
+        if rid == besides or r.get("test") or not (rid.isdigit() or rid.startswith("custom-")) or status == "skipped":
+            continue
+        when = float(r.get("uploaded_at") or r.get("taken_at") or r.get("upload_at") or r.get("slot_at") or 0)
+        if not when or _day(when) != _day(at):
+            continue
+        if not (r.get("links") or r.get("backup") or status == "uploaded"):
+            if status in ("failed", "deleted") or time.time() - float(r.get("started") or 0) > CLAIM_HOURS * 3600:
+                continue
+        elif status in ("failed", "deleted") and not r.get("links") and not r.get("uploaded_at"):
+            continue
+        count += 1
+    return count
+
+
+def _all(folder: Path) -> list:
+    return [r for r in (_record(folder, p.stem) for p in folder.glob("*.json")) if r]
+
+
+def full(folder: Path, at: float, besides: str = "") -> bool:
+    return used(_all(folder), at, besides) >= DAY_MAX
+
+
+def make_room(folder: Path, at: float, text: str) -> None:
+    """After an extra video was claimed: the day's last times that nobody has started yet give way to it. They are
+    only marked, so that nothing is reported as missed; if the extra video fails, the time is used after all."""
+    now = time.time()
+    free = [t for t in (nearest(hhmm, now) for hhmm in times(text))
+            if t > now and _day(t) == _day(at) and not _record(folder, str(int(t)))]
+    over = used(_all(folder), at) + len(free) - DAY_MAX
+    for t in sorted(free, reverse=True)[:max(0, over)]:
+        (folder / f"{int(t)}.json").write_text(json.dumps({
+            "id": f"{int(t)}", "slot_at": t, "slot": datetime.fromtimestamp(t, IST).strftime("%d %b %H:%M IST"),
+            "status": "skipped", "gave_way": True, "started": now,
+            "stage": f"Skipped: another video took its place ({DAY_MAX} a day at most)"}, indent=1), encoding="utf-8")
 
 
 def _alive(run_id) -> bool:
@@ -85,8 +132,8 @@ def _dead(record: dict) -> bool:
 def taken(folder: Path, at: float) -> bool:
     """True when this time needs no new video: it is online, or a live run has it, or a backup will be rescued."""
     record = _record(folder, str(int(at)))
-    if not record or record.get("status") == "failed":
-        return False
+    if not record or record.get("status") == "failed" or record.get("gave_way"):
+        return full(folder, at, str(int(at)))  # free, but only while the day has room
     if record.get("status") == "uploaded" or record.get("status") not in ACTIVE:
         return True
     if not _dead(record):
@@ -107,6 +154,8 @@ def stuck(folder: Path, now: float = None) -> str:
         rid = str(record.get("id", ""))
         if not ((rid.isdigit() or rid.startswith("custom-")) and record.get("backup") and now - 86400 < due):
             continue
+        if not record.get("links") and full(folder, now, rid):
+            continue  # the day is full: it stays in the Waiting tab
         if (not record.get("links") and record.get("status") in ("made", "waiting", "rescuing")
                 and due <= now and _dead(record)):
             return record["id"]  # its run died before uploading it
@@ -143,12 +192,22 @@ def main(args: list) -> int:
         if record and (record.get("status") in ("uploaded", "scheduled") or (record.get("status") in ACTIVE and not _dead(record))):
             print("skip")
             return 0
-        at = float(rid) if rid.isdigit() else time.time()
+        try:
+            when = float(json.loads(os.environ.get("CUSTOM_JOB") or "{}").get("upload_at") or 0)  # -1: it waits for you
+        except (ValueError, TypeError, AttributeError):
+            when = 0.0
+        at = float(rid) if rid.isdigit() else when if when > 0 else time.time()
         folder.mkdir(parents=True, exist_ok=True)
+        if when != -1 and full(folder, at, rid):
+            print(f"{DAY_MAX} videos already that day: not made", file=sys.stderr)
+            print("skip")
+            return 0
         (folder / f"{rid}.json").write_text(json.dumps({
             "id": rid, "slot_at": at, "slot": datetime.fromtimestamp(at, IST).strftime("%d %b %H:%M IST"),
-            "started": time.time(), "status": "claimed", "kind": "custom", "run": os.environ.get("GITHUB_RUN_ID", "")},
-            indent=1), encoding="utf-8")
+            "started": time.time(), "status": "claimed", "kind": "custom", "run": os.environ.get("GITHUB_RUN_ID", ""),
+            **({"upload_at": time.time() + 30 * 86400} if when == -1 else {})}, indent=1), encoding="utf-8")
+        if when != -1:
+            make_room(folder, at, os.environ.get("AUTO_NEWS_TIMES", ""))
         print(f"go {rid}")
         return 0
     if args and args[0] == "remove":  # "Delete" on the dashboard for a video already scheduled online
@@ -160,9 +219,14 @@ def main(args: list) -> int:
         if not record or record.get("status") in ("uploaded", "deleted") or not record.get("backup"):
             print("skip")
             return 0
-        record.update(status="rescuing", rescue_run=os.environ.get("GITHUB_RUN_ID", ""), started=time.time(),
+        if not record.get("links") and full(folder, time.time(), args[1]):
+            print(f"{DAY_MAX} videos already today: not uploaded", file=sys.stderr)
+            print("skip")
+            return 0
+        record.update(status="rescuing", rescue_run=os.environ.get("GITHUB_RUN_ID", ""), started=time.time(), taken_at=time.time(),
                       early=time.time() < record.get("slot_at", 0))
         (folder / f"{args[1]}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        make_room(folder, time.time(), os.environ.get("AUTO_NEWS_TIMES", ""))
         print(f"rescue {args[1]}")
         return 0
     if args and args[0] == "next":
