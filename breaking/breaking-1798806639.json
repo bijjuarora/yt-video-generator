@@ -30,7 +30,7 @@
  "verdict": "worth a video: Pakistan's Saim Ayub equals Rohit Sharma record with sensational 264 | Cricket News in English. Pakistan's Saim Ayub equals Rohit Sharma record with sensati: 8/10, Saim Ayub has equaled Rohit Sharma's record by scoring an unbeaten 264 runs in a",
  "decided": 1798806676.6306298,
  "suggestion": {
-  "state": "open",
+  "state": "accepted",
   "key": "06299d2eeb0ebd041d7d7d0dfb660350a5f076b7c839a0e69e188e6241a9f448",
   "at": 1798806676.6329377,
   "until": 1798828276.632938,
@@ -61,5 +61,6 @@
     "headline_only": ""
    }
   }
- }
+ },
+ "stage": "breaking news accepted"
 }
