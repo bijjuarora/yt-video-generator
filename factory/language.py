@@ -43,6 +43,19 @@ def numbers_to_words(text: str) -> str:
     return re.sub(r" +([।,.?!])", r"\1", re.sub(r"[ \t]{2,}", " ", text)).strip()
 
 
+_YEARS = {hindi_number(n): str(n) for n in range(2000, 2100)}
+_YEAR = re.compile("(?<![ऀ-ॿ])(" + "|".join(sorted((w.replace("ज़", "ज़?").replace("ज़", "ज़?") for w in _YEARS),
+                                                             key=len, reverse=True)) + ")(?![ऀ-ॿ])")
+
+
+def for_reading(text: str) -> str:
+    """Titles and descriptions: a year or T20 written as it is spoken becomes digits again (people search "2027")."""
+    text = text.translate(_DIGITS)
+    text = re.sub(r"\bT[\s-]*(?:बीस|twenty)(?![ऀ-ॿ])", "T20", text, flags=re.I)
+    text = _YEAR.sub(lambda m: _YEARS.get(m.group(1)) or _YEARS.get(re.sub("हजार", "हज़ार", m.group(1)), m.group(1)), text)
+    return re.sub(r"(#[A-Za-z]\w*) (20\d\d)(?!\d)", r"\1\2", text)
+
+
 def rule(language: str) -> str:
     """Instruction given to the script AI."""
     if language == "hi":
@@ -52,8 +65,10 @@ def rule(language: str) -> str:
                 "use that word, not a formal Hindi one. EVERY English word MUST be spelled in English letters, never in "
                 "Devanagari, however common it is (phone, battery, screen, app, video, office, time, tension): write "
                 "\"phone की battery\", NOT \"फ़ोन की बैटरी\"; \"screen की brightness\", NOT \"स्क्रीन की चमक\". "
-                "Never write Hindi words in English letters. No digits anywhere: write every number "
-                "as Hindi words (2 -> दो, 2030 -> दो हज़ार तीस, 50% -> पचास प्रतिशत). "
+                "Never write Hindi words in English letters. No digits in \"say\" and \"keyword\", they are read aloud: write "
+                "every number there as Hindi words (2 -> दो, 2030 -> दो हज़ार तीस, 50% -> पचास प्रतिशत). In \"title\", "
+                "\"thumbnail_text\" and \"description\" it is the other way round: people read and search them, so "
+                "every number is digits (2027, T20, 100, 50%) and never a word. "
                 "Only \"show\", \"stock\", \"mood\" and \"tags\" are fully English.")
     return ("LANGUAGE (strict): \"say\", \"keyword\", \"title\", \"thumbnail_text\" and \"description\" are English only. "
             "No Devanagari or any other script.")

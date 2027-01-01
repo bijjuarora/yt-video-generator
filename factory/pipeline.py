@@ -314,12 +314,12 @@ def _build(job_id: str) -> None:
 
     if job.get("short_of"):
         _say(job_id, 10, "Recording voice")
-        total, timings = voice.narrate(script["lines"], job_dir, script.get("music", ""))
+        total, timings = voice.narrate(script["lines"], job_dir, script.get("music", ""), bool(job.get("news")))
         media = _borrow_pictures(job["short_of"], script["lines"], job_dir)
     else:
         _say(job_id, 10, "Recording voice & creating visuals")
         with ThreadPoolExecutor(max_workers=2) as pool:
-            voice_fut = pool.submit(voice.narrate, script["lines"], job_dir, script.get("music", ""))
+            voice_fut = pool.submit(voice.narrate, script["lines"], job_dir, script.get("music", ""), bool(job.get("news")))
             visual_fut = pool.submit(
                 visuals.make_all, job_id, job["topic"], script, job_dir,
                 lambda i, n: _say(job_id, 11 + int(19 * i / n), f"Recording voice & creating visual {i}/{n}"),

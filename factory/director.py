@@ -1,8 +1,9 @@
 """Decides the music mood and which sentences are better shown as an animation than a picture."""
 import json
+import random
 import re
 
-from . import language, logs, music, writer
+from . import language, logs, music, scenes, writer
 from .voice import TONES
 
 MOODS = ("devotional", "mystery", "energetic", "calm", "sad")
@@ -44,6 +45,8 @@ You are a video editor. {title_line}Sentences of one video, numbered:
 
 1. "mood": pick the single best music category for this title and script from ONLY these categories:
 {music_menu}
+   News and sports stories (matches, players, teams, records, gaming) use "sports" when it is in the list. A death, an
+   accident or another tragedy always uses "sad".
 2. "music_track": if your chosen category lists tracks above, pick the single filename from that list whose note
    best fits what the title is about and how the video should feel (a horror story gets creepy music, a fun fact
    playful music, a cricket match action music). Return the exact filename without the note; otherwise "".
@@ -85,6 +88,10 @@ Return JSON only: {{"mood": "...", "music_track": "...", "thumbnail": {{...}}, "
         wanted_track = str(plan.get("music_track") or "").strip()
         avail_tracks = [p.name for p in music.tracks_in(mood)]
         track = wanted_track if wanted_track in avail_tracks else ""
+        if "sports" in cat_names and mood not in ("sad", "devotional"):
+            if mood == "sports" or scenes.guess(title + " " + listing):
+                mood = "sports"  # any of its songs fits, so each video gets another one
+                track = random.choice([p.name for p in music.tracks_in("sports")])
         wanted = dict(plan.get("graphics") or {})
         tones = dict(plan.get("tones") or {})
         thumb = plan.get("thumbnail") if isinstance(plan.get("thumbnail"), dict) else {}

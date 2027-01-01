@@ -309,7 +309,23 @@ Pacing: natural short pauses only between sentences; never restart the tone on a
 #### TRANSCRIPT
 """,
 }
-FEEL = {"mystery": "mysterious and dramatic", "sad": "emotional and heartfelt", "energetic": "excited and energetic",
+NEWS_DIRECTION = {
+    "hi": """# AUDIO PROFILE: A top Hindi TV news and sports anchor
+## THE SCENE: Breaking sports news, live from the studio, for a popular Indian YouTube Short.
+### DIRECTOR'S NOTES
+Style: {feel}, confident and urgent like a news headline, punchy stress on names and numbers. Never sound like a storyteller.
+Pacing: brisk and crisp, the first line hits hard, short pauses only between sentences.
+#### TRANSCRIPT
+""",
+    "en": """# AUDIO PROFILE: A top TV news and sports anchor
+## THE SCENE: Breaking sports news, live from the studio, for a popular YouTube Short.
+### DIRECTOR'S NOTES
+Style: {feel}, confident and urgent like a news headline, punchy stress on names and numbers. Never sound like a storyteller.
+Pacing: brisk and crisp, the first line hits hard, short pauses only between sentences.
+#### TRANSCRIPT
+""",
+}
+FEEL = {"sports": "high energy and excited", "mystery": "mysterious and dramatic", "sad": "emotional and heartfelt", "energetic": "excited and energetic",
         "calm": "warm and calm", "devotional": "reverent and awe-struck", "facts": "curious and surprising"}
 
 
@@ -370,12 +386,12 @@ def _sentence_cuts(clip: np.ndarray, lines: list) -> list:
     return [c * hop for c in cuts] + [len(clip)]
 
 
-def _narrate_whole(lines: list, job_dir: Path, s: dict, mood: str = ""):
+def _narrate_whole(lines: list, job_dir: Path, s: dict, mood: str = "", news: bool = False):
     """Gemini reads the whole script in one go, so it sounds like one story told in one breath, not separate lines."""
     speak = _gemini_speaker({**s, "voice_speed": s["voice_speed"]})
     lang = "hi" if any(re.search(r"[\u0900-\u097F]", str(ln["say"])) for ln in lines) else "en"
     script = "\n".join(str(ln["say"]).strip() for ln in lines)
-    clip = _trim(speak(DIRECTION[lang].format(feel=FEEL.get(mood, "curious and dramatic")) + script, ""))
+    clip = _trim(speak((NEWS_DIRECTION if news else DIRECTION)[lang].format(feel=FEEL.get(mood, "curious and dramatic")) + script, ""))
     clip = (clip / (np.max(np.abs(clip)) or 1) * 0.92).astype(np.float32)
     cuts = _sentence_cuts(clip, lines)
     if not cuts:
@@ -392,12 +408,12 @@ def _narrate_whole(lines: list, job_dir: Path, s: dict, mood: str = ""):
     return len(audio) / SR, timings
 
 
-def narrate(lines: list, job_dir: Path, mood: str = ""):
+def narrate(lines: list, job_dir: Path, mood: str = "", news: bool = False):
     """Returns (total_seconds, per-line timing) and writes narration.wav."""
     s = config.settings()
     if s["voice_engine"] == "gemini" and s.get("voice_flow", "story") == "story":
         try:
-            return _narrate_whole(lines, job_dir, s, mood)
+            return _narrate_whole(lines, job_dir, s, mood, news)
         except RuntimeError as exc:  # sentence by sentence still makes a good video
             logs.add("voice", f"One-go narration did not work, reading sentence by sentence: {exc}", level="warning")
     speak = _speaker(s)

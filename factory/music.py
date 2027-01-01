@@ -190,13 +190,30 @@ def _low_cut(audio: np.ndarray, low_hz: float = 150.0, high_hz: float = 260.0) -
     return np.fft.irfft(np.fft.rfft(audio.astype(np.float32)) * gain, n=len(audio)).astype(np.float32)
 
 
-def _bed_mix(audio: np.ndarray, seconds: float, target_rms: float = 0.08) -> np.ndarray:
+def _strong_part(audio: np.ndarray, seconds: float) -> np.ndarray:
+    """The song from where it gets powerful: many start slowly, and a short video would only hear the quiet opening."""
+    block = SR // 2
+    level = np.array([float(np.sqrt(np.mean(audio[i: i + block] ** 2))) for i in range(0, len(audio) - block + 1, block)])
+    if len(level) < 4:
+        return audio
+    loud = np.nonzero(level > 0.35 * level.max())[0]
+    level = level[: loud[-1] + 1]  # without the fade-out, so a song that is repeated goes straight on
+    audio = audio[: len(level) * block]
+    window = min(len(level), max(1, int(seconds * 2)))
+    means = np.convolve(level, np.ones(window) / window, "valid")
+    for start in range(len(means)):  # the earliest place that is nearly as strong as the strongest, and starts strongly
+        if means[start] >= 0.9 * means.max() and level[start] >= 0.7 * means[start]:
+            return audio[start * block:]
+    return audio[int(means.argmax()) * block:]
+
+
+def _bed_mix(audio: np.ndarray, seconds: float, target_rms: float = 0.08, low_cut: tuple = (150.0, 260.0)) -> np.ndarray:
     """Loop/trim to `seconds`, apply low-cut filter, soft RMS normalization, and gentle fade-in/out."""
     total = max(1, int(seconds * SR) + 1)
     if len(audio) < total:
         audio = np.tile(audio, total // max(1, len(audio)) + 1)
     audio = audio[:total].astype(np.float32)
-    audio = _low_cut(audio)
+    audio = _low_cut(audio, *low_cut)
     active = audio[np.abs(audio) > 0.002]
     rms = float(np.sqrt(np.mean(active ** 2))) if len(active) else 0.0
     if rms > 1e-6:
@@ -236,7 +253,10 @@ def make(mood: str, seconds: float, job_dir: Path, track_name: str = "") -> str:
         song = next((p for p in own if p.name == track_name), None) or random.choice(own)
         (job_dir / "music_used.txt").write_text(song.name, encoding="utf-8")
         try:
-            bed = _bed_mix(_load_audio(song), seconds)
+            if mood == "sports":  # news and sports: in full swing from the first second, louder and with its drums
+                bed = _bed_mix(_strong_part(_load_audio(song), seconds), seconds, 0.11, (70.0, 130.0))
+            else:
+                bed = _bed_mix(_load_audio(song), seconds)
             if len(bed):
                 _write(job_dir / "music_own.wav", bed)
                 return "music_own.wav"

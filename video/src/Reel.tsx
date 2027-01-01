@@ -20,7 +20,7 @@ export type Props = { frames: number; shots: Shot[]; thumbnailText: string; widt
 };
 // A soft colour wash so that each mood also looks different.
 const TINTS: Record<string, string> = {
-  devotional: "#ff9d2e", mystery: "#3b3bd6", energetic: "#ff2e6c", calm: "#2ec4b6", sad: "#4a6fa5",
+  devotional: "#ff9d2e", mystery: "#3b3bd6", energetic: "#ff2e6c", sports: "#2e6cff", calm: "#2ec4b6", sad: "#4a6fa5",
 }
 
 const FONT = "'Nirmala UI', 'Noto Sans Devanagari', 'Segoe UI', sans-serif";
@@ -185,7 +185,7 @@ export const Reel: React.FC<Props> = ({ frames, shots, music = "music.wav", musi
 
 // Colours of the thumbnail's label and glow, per music mood.
 const BADGE: Record<string, string> = {
-  mystery: "#7c3aed", facts: "#e11d48", energetic: "#ef4444", calm: "#0ea5a4", sad: "#2563eb", devotional: "#f97316",
+  mystery: "#7c3aed", facts: "#e11d48", energetic: "#ef4444", sports: "#ef4444", calm: "#0ea5a4", sad: "#2563eb", devotional: "#f97316",
 };
 
 export const Thumbnail: React.FC<Props> = ({ shots, thumbnailText, thumbHighlight = "", thumbBadge = "", thumbShot, thumbImage = "", musicMood = "" }) => {
