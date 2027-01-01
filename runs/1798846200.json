@@ -3,10 +3,10 @@
  "slot_at": 1798846200.0,
  "slot": "02 Jan 05:00 IST",
  "started": 1798839126.7970438,
- "status": "uploading",
+ "status": "scheduled",
  "run": "53202585523",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 05:00 IST; Instagram is posted at 05:00 IST",
  "stage_at": 1798839427.5121622,
  "story": "Kohli frenzy at Eden as fan breaches security, Rohit to miss 1st ODI practice",
  "story_url": "https://www.indiatoday.in/sports/cricket/story/virat-kohli-fan-frenzy-eden-gardens-rohit-sharma-miss-practice-zimbabwe-odi-3073495-2027-01-01?utm_source=rss",
@@ -23,5 +23,72 @@
  "seconds": 36.3,
  "made": 1798839386.1106474,
  "video": "/home/runner/work/_temp/data/jobs/9a843ddc51/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/PS8_IidiI8A",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/30071947615733790"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798846200.0,
+ "uploaded_at": 1798846200.0,
+ "finished": 1798839438.5059524,
+ "metrics": {
+  "machine": "GitHub Actions 1000000638",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 36.0,
+  "cpu_peak_pct": 95.9,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.81,
+  "app_peak_gb": 0.46,
+  "tools_peak_gb": 0.83,
+  "gpu": "none",
+  "disk_free_gb": 89.8,
+  "seconds": 312,
+  "steps": [
+   {
+    "name": "Search news",
+    "seconds": 3
+   },
+   {
+    "name": "Write script",
+    "seconds": 96
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 18
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 18
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 24
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 115
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 21
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 11
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798839248.6269662,
+   "level": "warning",
+   "area": "gemini",
+   "message": "gemini-3.5-flash-lite did not answer (503); using another model",
+   "detail": ""
+  }
+ ]
 }
