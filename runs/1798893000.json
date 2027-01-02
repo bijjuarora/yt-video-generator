@@ -3,11 +3,11 @@
  "slot_at": 1798893000.0,
  "slot": "02 Jan 18:00 IST",
  "started": 1798885868.5389729,
- "status": "making",
+ "status": "made",
  "run": "53284907412",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798886237.7152307,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798886238.0972712,
  "story": "What's special about Rohit Sharma's 300th ODI at Eden Gardens against Zimbabwe?",
  "story_url": "https://www.cnbctv18.com/sports/whats-special-about-rohit-sharmas-300th-odi-at-eden-gardens-against-zimbabwe-20064464.htm",
  "source": "CNBCTV18",
@@ -17,5 +17,11 @@
  "job": "edad5f457d",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Rohit Sharma का 300th ODI: Eden Gardens में नया इतिहास!",
+ "description": "Rohit Sharma Kolkata के Eden Gardens में Zimbabwe के खिलाफ अपना 300th ODI खेलने उतर रहे हैं। 400 ODI sixes के world record से बस 2 steps दूर! देखिए पूरी रिपोर्ट।\n\n#RohitSharma #TeamIndia #EdenGardens #CricketNews #IndiaVsZimbabwe\n\nMusic: \"Highlight Reel\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 37.4,
+ "made": 1798886238.097259,
+ "video": "/home/runner/work/_temp/data/jobs/edad5f457d/video.mp4",
+ "backup": true
 }
