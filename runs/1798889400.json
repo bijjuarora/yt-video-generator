@@ -3,11 +3,11 @@
  "slot_at": 1798889400.0,
  "slot": "02 Jan 17:00 IST",
  "started": 1798882271.3187492,
- "status": "making",
+ "status": "made",
  "run": "53278685817",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798882775.5281878,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798882777.3126907,
  "story": "Yashasvi Jaiswal smashes 66-ball ton for Mumbai against Uttar Pradesh in Vijay Hazare Trophy quarterfinal",
  "story_url": "https://sportstar.thehindu.com/cricket/domestic/yashasvi-jaiswal-century-mumbai-vs-uttar-pradesh-vijay-hazare-trophy-2026-27-quarterfinals/article71883023.ece",
  "source": "Sportstar",
@@ -17,5 +17,11 @@
  "job": "93ce8be3a4",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Yashasvi Jaiswal ने 66 गेंदों में ठोका शतक, Jagadeesan का रिकॉर्ड बराबर",
+ "description": "Yashasvi Jaiswal ने Vijay Hazare Trophy के quarterfinal में UP के खिलाफ 66 गेंदों में शतक जड़ा और 5 शतकों का रिकॉर्ड बराबर किया। जानिए वो सेमीफाइनल क्यों नहीं खेलेंगे। #YashasviJaiswal #VijayHazareTrophy #CricketNews\n\nMusic: \"Motherlode\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 33.2,
+ "made": 1798882777.3126702,
+ "video": "/home/runner/work/_temp/data/jobs/93ce8be3a4/video.mp4",
+ "backup": true
 }
