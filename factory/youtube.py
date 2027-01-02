@@ -147,6 +147,40 @@ def upload(video: Path, thumbnail: Path, meta: dict, publish_at: float = 0.0, ca
     return video_id
 
 
+def has_shorts_cover(video_id: str) -> bool:
+    """Whether the Shorts page has our thumbnail. YouTube keeps an upright copy of it at this address; without it the
+    Shorts page shows a frame from the middle of the video."""
+    try:
+        return requests.get(f"https://i.ytimg.com/vi/{video_id}/sardefault.jpg", params={"t": int(time.time())}, timeout=20).ok
+    except requests.RequestException:
+        return False
+
+
+def shorts_cover(video_id: str, thumbnail: Path, patience: int = 300, tries: int = 2) -> bool:
+    """Sends the thumbnail again once YouTube has processed the video. One sent right after the upload only reaches the
+    wide preview: YouTube does not know yet that the video is a Short. Each try costs 50 quota units."""
+    end = time.time() + patience
+    while tries and not has_shorts_cover(video_id):
+        item = {}
+        try:
+            res = requests.get(f"{API}/videos", headers=_headers(), timeout=30, params={"part": "status", "id": video_id})
+            item = (res.json().get("items") or [{}])[0] if res.ok else {}
+            if item.get("status", {}).get("uploadStatus") == "processed":
+                tries -= 1
+                requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
+                              headers={**_headers(), "Content-Type": "image/jpeg"}, data=thumbnail.read_bytes(), timeout=60)
+                for _ in range(6):
+                    time.sleep(5)
+                    if has_shorts_cover(video_id):
+                        return True
+        except (requests.RequestException, ValueError, OSError):
+            pass
+        if time.time() > end:
+            break
+        time.sleep(20)
+    return has_shorts_cover(video_id)
+
+
 def trending(niche: str) -> list:
     """Most viewed recent Shorts for the niche (search costs 100 quota units)."""
     if not connected() or not niche:

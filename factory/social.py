@@ -111,6 +111,21 @@ def upload_facebook(video: Path, title: str, description: str, publish_at: float
     return f"https://www.facebook.com/{page}/videos/{data['id']}"
 
 
+def facebook_cover(video_id: str, thumbnail: Path, patience: int = 120) -> None:
+    """Makes the designed picture the video's cover. The one sent with the upload is sometimes replaced by a frame
+    when Facebook has processed the video, so it is set once more after that."""
+    _, token = _account("facebook")
+    head, end = {"Authorization": f"Bearer {token}"}, time.time() + patience
+    while time.time() < end:
+        state = _send("GET", f"{GRAPH}/{video_id}", "Facebook could not be asked about the video", headers=head,
+                      params={"fields": "status"}, timeout=30)
+        if (state.get("status") or {}).get("video_status") == "ready":
+            break
+        time.sleep(10)
+    _send("POST", f"{GRAPH}/{video_id}/thumbnails", "Facebook did not take the cover", headers=head,
+          data={"is_preferred": "true"}, files={"source": ("thumb.jpg", thumbnail.read_bytes(), "image/jpeg")}, timeout=60)
+
+
 def _encode_1080p(video: Path, out: Path, crf: int = 18, max_kbps: int = 4500, audio_kbps: int = 192) -> Path:
     """Re-encode to Instagram's exact 1080p High-profile yuv420p +faststart spec while preserving crisp quality."""
     ffmpeg = motion._ffmpeg()

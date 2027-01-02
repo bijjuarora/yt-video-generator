@@ -235,7 +235,8 @@ def main(args: list) -> int:
         late = stuck(folder)
         if late:  # takes it over, so the next check does not rescue it again
             record = _record(folder, late)
-            record.update(status="rescuing", rescue_run=os.environ.get("GITHUB_RUN_ID", ""), started=time.time())
+            record.update(planned=record.get("status") == "scheduled",  # Instagram's turn, not a video that is late
+                          status="rescuing", rescue_run=os.environ.get("GITHUB_RUN_ID", ""), started=time.time())
             (folder / f"{late}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"rescue {late}")
             return 0

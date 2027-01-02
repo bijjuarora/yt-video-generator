@@ -795,7 +795,7 @@ def rescue(record_id: str) -> dict:
     path = _history_dir() / f"{record_id}.json"
     record = json.loads(path.read_text(encoding="utf-8"))
     sampler = metrics.Sampler().start()
-    planned = record.get("status") == "scheduled"  # Instagram's turn, not a rescue
+    planned = record.pop("planned", False) or record.get("status") == "scheduled"  # Instagram's turn, not a rescue
     due = float(record.get("upload_at") or record.get("slot_at") or 0)
     record.update(status="rescuing", rescue_run=os.environ.get("GITHUB_RUN_ID", ""), rescue_started=time.time())
     if planned and due > time.time():
@@ -830,6 +830,10 @@ def rescue(record_id: str) -> dict:
                              + ", ".join(pipeline.PLATFORMS[p] for p in record["links"]))
                       if record["links"] else "Upload failed")
         record.pop("error", None)
+        if have:  # those went public by themselves at this time: now their thumbnails can be checked for good
+            _save(record)  # what is posted is noted before the wait
+            time.sleep(min(600, max(0, due + 20 - time.time())) if planned else 0)
+            pipeline.set_covers(job["id"], have, last=True)
         if failed:
             record["error"] = "; ".join(f"{pipeline.PLATFORMS[p]}: {e}" for p, e in failed.items())
         if record["links"] and not record["later"]:

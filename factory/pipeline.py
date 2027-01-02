@@ -537,6 +537,28 @@ def publish(job_id: str) -> None:
         if failed:
             message += f". Failed: {', '.join(failed)} (see below)"
     store.update_job(job_id, status="uploaded" if done else "review", progress=100, publish_at=0.0, action="", message=message)
+    if not cancelled:
+        set_covers(job_id, {p: posts(job)[p]["url"] for p in wanted if posts(job).get(p, {}).get("url")}, last=not publish_at)
+
+
+def set_covers(job_id: str, links: dict, last: bool = False) -> None:
+    """Puts the thumbnail on the finished uploads, after the platforms have processed them. `last`: the video is public
+    now, so a cover that is still missing is worth a warning. Never stops anything else."""
+    job, thumb = store.get_job(job_id), config.JOBS / job_id / "thumb.jpg"
+    if not thumb.is_file():
+        return
+    number = lambda url: re.split(r"[/=?]", url.rstrip("/"))[-1]
+    try:
+        if links.get("youtube") and (job.get("aspect") or "9:16") == "9:16":
+            if not youtube.shorts_cover(number(links["youtube"]), thumb) and last:
+                logs.add("upload youtube", "The Shorts page does not show the thumbnail yet", job=job_id, level="warning")
+    except Exception as exc:
+        logs.add("upload youtube", f"The Shorts thumbnail could not be set: {exc}", job=job_id, level="warning")
+    try:
+        if links.get("facebook"):
+            social.facebook_cover(number(links["facebook"]), thumb)
+    except Exception as exc:
+        logs.add("upload facebook", f"The cover could not be set again: {exc}", job=job_id, level="warning")
 
 
 def submit(topic: str, action: str = "build", job_id: str = "", instructions: str = "", news: bool = False,
