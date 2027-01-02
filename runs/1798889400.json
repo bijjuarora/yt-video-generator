@@ -2,8 +2,8 @@
  "id": "1798889400",
  "slot_at": 1798889400.0,
  "slot": "02 Jan 17:00 IST",
- "started": 1798882271.3187492,
- "status": "scheduled",
+ "started": 1798888525.3249414,
+ "status": "rescuing",
  "run": "53278685817",
  "test": false,
  "stage": "Scheduled: YouTube and Facebook go public at 17:00 IST; Instagram is posted at 17:00 IST",
@@ -104,5 +104,7 @@
    "message": "News list could not be loaded: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Cricket+when%3A2d&hl=hi&gl=IN&ceid=IN%3Ahi",
    "detail": ""
   }
- ]
+ ],
+ "planned": true,
+ "rescue_run": "53289583438"
 }
