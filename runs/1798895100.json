@@ -7,5 +7,11 @@
  "run": "53291186510",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798889471.9064195
+ "stage_at": 1798889471.9064195,
+ "story": "Australia pacer Mitchell Starc hints at retirement from ODIs after World Cup: Don't expect to be playing past it",
+ "story_url": "https://www.hindustantimes.com/cricket/australia-pacer-mitchell-starc-hints-at-retirement-from-odis-after-world-cup-dont-expect-to-be-playing-past-it-101798776199976.html",
+ "source": "Hindustan Times",
+ "why": "Major upcoming match update from VHT quarterfinals with a stellar player performance.",
+ "category": "Cricket",
+ "kind": "news"
 }
