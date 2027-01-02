@@ -3,10 +3,10 @@
  "slot_at": 1798895100.0,
  "slot": "02 Jan 18:35 IST",
  "started": 1798889471.9050393,
- "status": "uploading",
+ "status": "scheduled",
  "run": "53291186510",
  "test": false,
- "stage": "Uploading to Facebook",
+ "stage": "Scheduled: YouTube and Facebook go public at 18:35 IST; Instagram is posted at 18:35 IST",
  "stage_at": 1798889748.092679,
  "story": "Australia pacer Mitchell Starc hints at retirement from ODIs after World Cup: Don't expect to be playing past it",
  "story_url": "https://www.hindustantimes.com/cricket/australia-pacer-mitchell-starc-hints-at-retirement-from-odis-after-world-cup-dont-expect-to-be-playing-past-it-101798776199976.html",
@@ -23,5 +23,68 @@
  "seconds": 36.6,
  "made": 1798889702.4274735,
  "video": "/home/runner/work/_temp/data/jobs/7c2cf9c397/video.mp4",
- "backup": true
+ "backup": true,
+ "links": {
+  "youtube": "https://youtu.be/KdPkIbGSkFw",
+  "facebook": "https://www.facebook.com/1540749779124724/videos/1497751922571557"
+ },
+ "later": [
+  "instagram"
+ ],
+ "scheduled_for": 1798895100.0,
+ "uploaded_at": 1798895100.0,
+ "finished": 1798889874.7677784,
+ "metrics": {
+  "machine": "GitHub Actions 1000000700",
+  "os": "ubuntu26",
+  "cpu_count": 4,
+  "cpu_avg_pct": 29.6,
+  "cpu_peak_pct": 96.8,
+  "ram_total_gb": 15.61,
+  "ram_peak_used_gb": 2.8,
+  "app_peak_gb": 0.44,
+  "tools_peak_gb": 0.85,
+  "gpu": "none",
+  "disk_free_gb": 89.8,
+  "seconds": 403,
+  "steps": [
+   {
+    "name": "Write script",
+    "seconds": 63
+   },
+   {
+    "name": "Plan music & graphics",
+    "seconds": 12
+   },
+   {
+    "name": "Voice & pictures",
+    "seconds": 12
+   },
+   {
+    "name": "Thumbnail",
+    "seconds": 12
+   },
+   {
+    "name": "Render (this machine)",
+    "seconds": 120
+   },
+   {
+    "name": "Upload YouTube",
+    "seconds": 39
+   },
+   {
+    "name": "Upload Facebook",
+    "seconds": 127
+   }
+  ]
+ },
+ "logs": [
+  {
+   "time": 1798889745.9541032,
+   "level": "warning",
+   "area": "upload youtube",
+   "message": "YouTube did not take the thumbnail (429)",
+   "detail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the request again later.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has uploaded too many thumbnails recently. Please try the request again later.\",\n        \"domain\": \"youtube.thumbnail\",\n        \"reason\": \"uploadRateLimitExceeded\"\n      }\n    ]\n  }\n}\n"
+  }
+ ]
 }
