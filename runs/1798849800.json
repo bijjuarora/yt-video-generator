@@ -6,8 +6,8 @@
  "status": "rescuing",
  "run": "53209663899",
  "test": false,
- "stage": "Scheduled: YouTube and Facebook go public at 06:00 IST; Instagram is posted at 06:00 IST",
- "stage_at": 1798842929.576757,
+ "stage": "Late: its run stopped, uploading the backup copy now",
+ "stage_at": 1798848989.7190852,
  "story": "Sports Ministry invites IPL stakeholders for brainstorming session on Jan 13",
  "story_url": "https://www.thehindu.com/sport/cricket/sports-ministry-invites-ipl-stakeholders-for-brainstorming-session-on-jan-13/article71881456.ece",
  "source": "The Hindu",
@@ -98,5 +98,6 @@
    "detail": ""
   }
  ],
- "rescue_run": "53221547476"
+ "rescue_run": "53221547476",
+ "rescue_started": 1798848989.7190835
 }
