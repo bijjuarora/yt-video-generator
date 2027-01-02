@@ -7,5 +7,11 @@
  "run": "53278685817",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798882271.3204985
+ "stage_at": 1798882271.3204985,
+ "story": "Yashasvi Jaiswal smashes 66-ball ton for Mumbai against Uttar Pradesh in Vijay Hazare Trophy quarterfinal",
+ "story_url": "https://sportstar.thehindu.com/cricket/domestic/yashasvi-jaiswal-century-mumbai-vs-uttar-pradesh-vijay-hazare-trophy-2026-27-quarterfinals/article71883023.ece",
+ "source": "Sportstar",
+ "why": "Yashasvi Jaiswal's 66-ball ton in the Vijay Hazare quarterfinal is a major domestic cricket achievement with high viewer interest.",
+ "category": "Cricket",
+ "kind": "news"
 }
