@@ -3,10 +3,10 @@
  "slot_at": 1798889400.0,
  "slot": "02 Jan 17:00 IST",
  "started": 1798888525.3249414,
- "status": "rescuing",
+ "status": "uploaded",
  "run": "53278685817",
  "test": false,
- "stage": "Waiting to post on Instagram at 17:00 IST",
+ "stage": "Online on YouTube, Facebook, Instagram",
  "stage_at": 1798888559.5810564,
  "story": "Yashasvi Jaiswal smashes 66-ball ton for Mumbai against Uttar Pradesh in Vijay Hazare Trophy quarterfinal",
  "story_url": "https://sportstar.thehindu.com/cricket/domestic/yashasvi-jaiswal-century-mumbai-vs-uttar-pradesh-vijay-hazare-trophy-2026-27-quarterfinals/article71883023.ece",
@@ -26,85 +26,30 @@
  "backup": true,
  "links": {
   "youtube": "https://youtu.be/EsrZeXLI5k8",
-  "facebook": "https://www.facebook.com/1540749779124724/videos/3370401223148034"
+  "facebook": "https://www.facebook.com/1540749779124724/videos/3370401223148034",
+  "instagram": "https://www.instagram.com/reel/DhsRc7cJ1bX/"
  },
- "later": [
-  "instagram"
- ],
+ "later": [],
  "scheduled_for": 1798889400.0,
- "uploaded_at": 1798889400.0,
- "finished": 1798882947.3182366,
+ "uploaded_at": 1798889417.488508,
+ "finished": 1798889445.2876508,
  "metrics": {
-  "machine": "GitHub Actions 1000000692",
+  "machine": "GitHub Actions 1000000699",
   "os": "ubuntu26",
   "cpu_count": 4,
-  "cpu_avg_pct": 18.5,
-  "cpu_peak_pct": 99.1,
+  "cpu_avg_pct": 1.7,
+  "cpu_peak_pct": 93.1,
   "ram_total_gb": 15.61,
-  "ram_peak_used_gb": 2.78,
-  "app_peak_gb": 0.48,
-  "tools_peak_gb": 0.86,
+  "ram_peak_used_gb": 1.35,
+  "app_peak_gb": 0.07,
+  "tools_peak_gb": 0.43,
   "gpu": "none",
-  "disk_free_gb": 89.8,
-  "seconds": 676,
-  "steps": [
-   {
-    "name": "Search news",
-    "seconds": 3
-   },
-   {
-    "name": "Write script",
-    "seconds": 189
-   },
-   {
-    "name": "Plan music & graphics",
-    "seconds": 162
-   },
-   {
-    "name": "Voice & pictures",
-    "seconds": 15
-   },
-   {
-    "name": "Thumbnail",
-    "seconds": 24
-   },
-   {
-    "name": "Render (this machine)",
-    "seconds": 126
-   },
-   {
-    "name": "Upload YouTube",
-    "seconds": 21
-   },
-   {
-    "name": "Upload Facebook",
-    "seconds": 130
-   }
-  ]
+  "disk_free_gb": 90.1,
+  "seconds": 886,
+  "steps": []
  },
- "logs": [
-  {
-   "time": 1798882618.9645143,
-   "level": "warning",
-   "area": "gemini",
-   "message": "gemini-flash-latest did not answer in time; trying the next Gemini model",
-   "detail": ""
-  },
-  {
-   "time": 1798882276.8657646,
-   "level": "warning",
-   "area": "news",
-   "message": "Google News could not be searched: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Yashasvi+Jaiswal+smashes+66-ball+ton+for+Mumbai+against+Uttar+when%3A2d&hl=hi&gl=IN&ceid=IN%3Ahi",
-   "detail": ""
-  },
-  {
-   "time": 1798882272.7263334,
-   "level": "warning",
-   "area": "news",
-   "message": "News list could not be loaded: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Cricket+when%3A2d&hl=hi&gl=IN&ceid=IN%3Ahi",
-   "detail": ""
-  }
- ],
+ "logs": [],
  "rescue_run": "53289583438",
- "rescue_started": 1798888559.5810199
+ "rescue_started": 1798888559.5810199,
+ "rescued": false
 }
