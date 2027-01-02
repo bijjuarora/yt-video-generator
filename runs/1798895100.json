@@ -3,11 +3,11 @@
  "slot_at": 1798895100.0,
  "slot": "02 Jan 18:35 IST",
  "started": 1798889471.9050393,
- "status": "making",
+ "status": "made",
  "run": "53291186510",
  "test": false,
- "stage": "Making the thumbnail",
- "stage_at": 1798889700.0611296,
+ "stage": "Video ready (render complete)",
+ "stage_at": 1798889702.4274893,
  "story": "Australia pacer Mitchell Starc hints at retirement from ODIs after World Cup: Don't expect to be playing past it",
  "story_url": "https://www.hindustantimes.com/cricket/australia-pacer-mitchell-starc-hints-at-retirement-from-odis-after-world-cup-dont-expect-to-be-playing-past-it-101798776199976.html",
  "source": "Hindustan Times",
@@ -17,5 +17,11 @@
  "job": "7c2cf9c397",
  "render_worker": {
   "used": false
- }
+ },
+ "title": "Mitchell Starc का संन्यास? 2027 World Cup होगा आखिरी!",
+ "description": "Mitchell Starc ने ODI क्रिकेट से संन्यास के संकेत दे दिए हैं। जानिए क्यों 2027 World Cup उनका आखिरी टूर्नामेंट होगा और क्या है उनका Test करियर प्लान।\n\n#MitchellStarc #CricketNews #WorldCup2027 #AustraliaCricket #ODI #TestCricket\n\nMusic: \"Rynos Theme\" Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 36.6,
+ "made": 1798889702.4274735,
+ "video": "/home/runner/work/_temp/data/jobs/7c2cf9c397/video.mp4",
+ "backup": true
 }
