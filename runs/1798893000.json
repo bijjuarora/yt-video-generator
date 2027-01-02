@@ -7,5 +7,11 @@
  "run": "53284907412",
  "test": false,
  "stage": "Picking the news story",
- "stage_at": 1798885868.5400941
+ "stage_at": 1798885868.5400941,
+ "story": "What's special about Rohit Sharma's 300th ODI at Eden Gardens against Zimbabwe?",
+ "story_url": "https://www.cnbctv18.com/sports/whats-special-about-rohit-sharmas-300th-odi-at-eden-gardens-against-zimbabwe-20064464.htm",
+ "source": "CNBCTV18",
+ "why": "Rohit's 300th ODI and Zimbabwe's historic tour opener is a major upcoming event with high viewer interest.",
+ "category": "Cricket",
+ "kind": "news"
 }
